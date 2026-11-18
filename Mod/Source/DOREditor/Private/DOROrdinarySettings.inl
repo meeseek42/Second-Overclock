@@ -50,6 +50,13 @@ UK2Node_CallFunction* DOROrdinaryInsert(UEdGraphPin* Out,UClass* C,const TCHAR* 
     if(Target)Connect(Target,FindPin(Call,UEdGraphSchema_K2::PN_Self));Connect(Out,Call->GetExecPin());for(auto* P:Next)Connect(Call->GetThenPin(),P);return Call;
 }
 
+const TArray<FName> DORPreferenceFields={TEXT("Enabled"),TEXT("Rewards"),TEXT("Reward2"),TEXT("Reward2Explicit"),TEXT("Wave"),TEXT("DeepDive"),TEXT("HideHighLoad"),TEXT("DetailedDiagnostics"),TEXT("Progress1"),TEXT("Progress2"),TEXT("DDStage1"),TEXT("DDStage2")};
+
+template<class Graph> UEdGraphPin* DORLoadPreferencesCompatible(Graph& F,UClass* C)
+{
+    return DORLoadSmallSave(F,DORSafeString(F,TEXT("Mods/SecondOverclock/LocalPreferences")),DORSafeString(F,TEXT("Mods/DOR_LocalPreferences")),C,DORPreferenceFields,TEXT("preferences-migrate-or-load"));
+}
+
 bool BuildDOROrdinarySettings(UBlueprint* Master,UBlueprint* MenuHost,UWidgetBlueprint* Page,UBlueprint*& Preferences)
 {
     Preferences=CreateObjectBlueprint(FString(RuntimeRoot)/TEXT("Blueprints/SG_DOR_LocalPreferences"),TEXT("SG_DOR_LocalPreferences"),USaveGame::StaticClass());
@@ -63,7 +70,7 @@ bool BuildDOROrdinarySettings(UBlueprint* Master,UBlueprint* MenuHost,UWidgetBlu
     for(const TCHAR* N:{TEXT("Progress1"),TEXT("Progress2")})FindFProperty<FIntProperty>(Preferences->GeneratedClass,N)->SetPropertyValue_InContainer(Defaults,100);
     FindFProperty<FIntProperty>(Preferences->GeneratedClass,TEXT("DDStage1"))->SetPropertyValue_InContainer(Defaults,2);
     FindFProperty<FIntProperty>(Preferences->GeneratedClass,TEXT("DDStage2"))->SetPropertyValue_InContainer(Defaults,3);
-    for(auto* BP:{Master,MenuHost})AddTypedVariable(BP,TEXT("LocalPreferences"),MakeObjectPinType(Preferences->GeneratedClass));
+    for(auto* BP:{Master,MenuHost}){AddTypedVariable(BP,TEXT("LocalPreferences"),MakeObjectPinType(Preferences->GeneratedClass));AddTypedVariable(BP,TEXT("DOR_StorageFailed"),MakeBoolPinType());}
     AddTypedVariable(Page,TEXT("PreferencesRefreshing"),MakeBoolPinType());
     AddTypedVariable(Master,TEXT("OrdinarySnapshotReady"),MakeBoolPinType());
     for(const TCHAR* N:{TEXT("ActiveModEnabled"),TEXT("ActiveRewards"),TEXT("ActiveReward2"),TEXT("ActiveWave"),TEXT("ActiveHideHighLoad"),TEXT("ManualRewardBlocked")})AddTypedVariable(Master,N,MakeBoolPinType());
@@ -73,10 +80,8 @@ bool BuildDOROrdinarySettings(UBlueprint* Master,UBlueprint* MenuHost,UWidgetBlu
     {
         FDOROrdinaryGraph F(BP,TEXT("DOR_LoadPreferences"),Master->GeneratedClass);
         auto* Have=F.Branch(F.IsValid(F.Get(TEXT("LocalPreferences"))));F.Return(nullptr,TEXT("true"));F.Tail=Have->GetElsePin();
-        auto* Exists=F.Call(UGameplayStatics::StaticClass(),TEXT("DoesSaveGameExist"));FindPin(Exists,TEXT("SlotName"))->DefaultValue=TEXT("Mods/DOR_LocalPreferences");
-        auto* Saved=F.Branch(Exists->GetReturnValuePin());auto* Load=F.Call(UGameplayStatics::StaticClass(),TEXT("LoadGameFromSlot"));FindPin(Load,TEXT("SlotName"))->DefaultValue=TEXT("Mods/DOR_LocalPreferences");
-        F.Set(TEXT("LocalPreferences"),F.Cast(Load->GetReturnValuePin(),Preferences->GeneratedClass));F.Return(F.IsValid(F.Get(TEXT("LocalPreferences"))));F.Tail=Saved->GetElsePin();
-        auto* Create=F.Call(UGameplayStatics::StaticClass(),TEXT("CreateSaveGameObject"));FindPin(Create,TEXT("SaveGameClass"))->DefaultObject=Preferences->GeneratedClass;F.Set(TEXT("LocalPreferences"),F.Cast(Create->GetReturnValuePin(),Preferences->GeneratedClass));F.Return(F.IsValid(F.Get(TEXT("LocalPreferences"))));F.Compile();
+        F.QuietRequire(F.Not(F.Get(TEXT("DOR_StorageFailed"))));
+        F.Set(TEXT("LocalPreferences"),DORLoadPreferencesCompatible(F,Preferences->GeneratedClass));F.Return(F.IsValid(F.Get(TEXT("LocalPreferences"))));F.Compile();
     }
     // Read only the local cached object. Optional producers never load or search.
     {
@@ -85,7 +90,7 @@ bool BuildDOROrdinarySettings(UBlueprint* Master,UBlueprint* MenuHost,UWidgetBlu
         F.Return(F.Field(P,Preferences->GeneratedClass,TEXT("DetailedDiagnostics")));F.Compile();
     }
     {
-        FDOROrdinaryGraph F(MenuHost,TEXT("DOR_SavePreferences"),Master->GeneratedClass);F.QuietRequire(F.IsValid(F.Get(TEXT("LocalPreferences"))));auto* Save=F.Call(UGameplayStatics::StaticClass(),TEXT("SaveGameToSlot"));Connect(F.Get(TEXT("LocalPreferences")),FindPin(Save,TEXT("SaveGameObject")));FindPin(Save,TEXT("SlotName"))->DefaultValue=TEXT("Mods/DOR_LocalPreferences");
+        FDOROrdinaryGraph F(MenuHost,TEXT("DOR_SavePreferences"),Master->GeneratedClass);F.QuietRequire(F.Not(F.Get(TEXT("DOR_StorageFailed"))));F.QuietRequire(F.IsValid(F.Get(TEXT("LocalPreferences"))));auto* Save=F.Call(UGameplayStatics::StaticClass(),TEXT("SaveGameToSlot"));Connect(F.Get(TEXT("LocalPreferences")),FindPin(Save,TEXT("SaveGameObject")));FindPin(Save,TEXT("SlotName"))->DefaultValue=TEXT("Mods/SecondOverclock/LocalPreferences");
         auto* Result=F.Cache(TEXT("Saved"),Save->GetReturnValuePin());auto* Failed=F.Branch(F.Not(Result));F.Note(TEXT("preferences-save-failed"));F.Merge(Failed->GetElsePin());F.Return(Result);F.Compile();
     }
     // Cache desired settings before the cave's readiness waits. UI edits

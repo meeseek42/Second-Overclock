@@ -1,7 +1,7 @@
 // Single intentional update point for the accepted current artifact identity.
-export const ACCEPTED_BUILD_TAG = "0.93.14-alpha170-contributor-reviewed16-nonrelease";
+export const ACCEPTED_BUILD_TAG = "0.93.15-alpha171-storage-namespace";
 export const EXPECTED_PACKAGE_FILENAME =
-  `DualOverclockReward-${ACCEPTED_BUILD_TAG.slice(ACCEPTED_BUILD_TAG.indexOf("alpha"))}-final.pak`;
+  `SecondOverclock-${ACCEPTED_BUILD_TAG.slice(ACCEPTED_BUILD_TAG.indexOf("alpha"))}-final.pak`;
 
 function capture(pattern, value, description) {
   const match = value.match(pattern);

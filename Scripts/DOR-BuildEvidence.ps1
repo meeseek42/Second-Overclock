@@ -1,7 +1,7 @@
 # Maintained evidence helpers. Inventories compare paths/hashes, never timestamps.
 function Assert-DORReadbackEvidence {
     param([string]$Directory,[string]$Kind,[string]$BuildTag)
-    foreach($name in @("$Kind-containment-validation.json","$Kind-build-readback.json")){
+    foreach($name in @("$Kind-containment-validation.json","$Kind-build-readback.json","$Kind-storage-readback.json")){
         $report=Read-DORJsonFile -LiteralPath (Join-Path $Directory $name) -Description 'serialized build readback'
         if(-not $report.passed -or $report.build -ne $BuildTag){throw "Missing successful current readback: $name"}
     }

@@ -56,13 +56,16 @@ if ($OutputRoot.Equals($GameRoot, [StringComparison]::OrdinalIgnoreCase) -or
 }
 
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
-$runDirectory = Join-Path $OutputRoot ("DOR-diagnostics-{0}-{1}-{2}" -f $stamp, $roleLabel, $phaseLabel)
+$runDirectory = Join-Path $OutputRoot ("SecondOverclock-diagnostics-{0}-{1}-{2}" -f $stamp, $roleLabel, $phaseLabel)
 if (Test-Path -LiteralPath $runDirectory) {
     $runDirectory = "$runDirectory-$([Guid]::NewGuid().ToString('N').Substring(0, 8))"
 }
 $null = New-Item -ItemType Directory -Path $runDirectory
 $runDirectory = (Resolve-Path -LiteralPath $runDirectory).Path
 
+$currentCandidates = @(for ($index = 0; $index -lt 16; $index++) {
+    [pscustomobject]@{ Id=('normal-current-{0:d2}' -f $index); Kind='text'; Priority=($index-48); Path=(Join-Path $GameRoot ('FSD\Mods\SecondOverclock\normal-{0:d2}.txt' -f $index)) }
+})
 $candidates = @(for ($index = 0; $index -lt 16; $index++) {
     [pscustomobject]@{
         Id = 'normal-{0:d2}' -f $index
@@ -108,6 +111,16 @@ $candidates += @(
     }
 )
 
+# Batch/coverage remain outside the 16 x 1MiB normal budget. Collect both namespaces.
+foreach ($namespace in @('SecondOverclock','DualOverclockReward')) {
+    $folder=Join-Path $GameRoot ('FSD/Mods/'+$namespace)
+    if (Test-Path -LiteralPath $folder -PathType Container) {
+        foreach ($file in Get-ChildItem -LiteralPath $folder -File | Where-Object { $_.Name -like 'batch-*' -or $_.Name -like 'coverage-*' }) {
+            $currentCandidates += [pscustomobject]@{Id=($namespace+'-'+$file.BaseName);Kind='batch-text';Priority=100;Path=$file.FullName}
+        }
+    }
+}
+$candidates = $currentCandidates + $candidates
 $results = foreach ($candidate in $candidates) {
     $exists = Test-Path -LiteralPath $candidate.Path -PathType Leaf
     $size = $null
@@ -119,10 +132,12 @@ $results = foreach ($candidate in $candidates) {
         $source = Get-Item -LiteralPath $candidate.Path
         $size = $source.Length
         $lastWriteUtc = $source.LastWriteTimeUtc.ToString('o')
-        if ($candidate.Kind -eq 'text') {
+        if ($candidate.Kind -in @('text','batch-text')) {
             try {
                 $content = Get-Content -LiteralPath $source.FullName -Raw
-                if ($candidate.Id -like 'normal-*') {
+                if ($candidate.Kind -eq 'batch-text') {
+                    $validSnapshot=$source.Length -gt 0; $validation='batch-outside-normal-budget'
+                } elseif ($candidate.Id -like 'normal-*') {
                     $validSnapshot = $source.Length -gt 0 -and $source.Length -le 1048576 -and
                         $content.StartsWith('[DOR-NORMAL]|schema=2|')
                     $validation = if ($validSnapshot) { 'normal-schema-header-ok' } else { 'invalid-normal-header-or-size' }
@@ -177,7 +192,7 @@ foreach ($result in $results) {
     } elseif (-not $result.validSnapshot) {
         Write-Host "INVALID $($result.id) [$($result.validation)]: $($result.path)"
     } else {
-        $copiedName = if ($result.kind -eq 'text') {
+        $copiedName = if ($result.kind -in @('text','batch-text')) {
             "$($result.id).txt"
         } else {
             "$($result.id)-DOR_Diagnostics_v1.sav"
@@ -188,7 +203,7 @@ foreach ($result in $results) {
         Write-Host "COPY   $($result.id) -> $copiedName [$($result.lastWriteUtc)]"
         Write-Host "       source: $($result.path)"
         if ($null -ne $selected -and $result.path -eq $selected.path) {
-            $selectedName = if ($result.kind -eq 'text') {
+            $selectedName = if ($result.kind -in @('text','batch-text')) {
                 'selected-diagnostic-current.txt'
             } else {
                 'selected-DOR_Diagnostics_v1.sav'

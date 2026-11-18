@@ -46,7 +46,10 @@ bool InstallDORNativeOpeningReceipts(UBlueprint* Master,UBlueprint* Request,UBlu
         auto* G=FindFunctionGraph(BP,Name);if(!G)return false;int32 Index=0;
         for(auto* Node:TArray<UEdGraphNode*>(G->Nodes))if(auto* Result=Cast<UK2Node_FunctionResult>(Node))
         {
-            auto* V=FindPin(Result,TEXT("ReturnValue"));if(V->DefaultValue==TEXT("true")&&!V->LinkedTo.Num())continue;if(Index>=Gates.Num()){if(PrefixOnly)continue;return false;}
+            // Storage guards already emit their exact stage/path and latch failure.
+            // Only explicitly tagged new guards bypass the legacy positional labels.
+            if(BP==Safety&&FString(Name)==TEXT("DOR_Initialize")&&Result->NodeComment.StartsWith(TEXT("DOR-STORAGE-GATE:")))continue;
+            auto* V=FindPin(Result,TEXT("ReturnValue"));if(V->DefaultValue==TEXT("true")&&!V->LinkedTo.Num())continue;if(Index>=Gates.Num()){if(PrefixOnly)continue;UE_LOG(LogTemp,Error,TEXT("DOR-OPENING-INSTALL untagged-return-overflow function=%s expected=%d"),Name,Gates.Num());return false;}
             auto* In=FindPin(Result,UEdGraphSchema_K2::PN_Execute);UEdGraphPin* Condition=V->LinkedTo.Num()?V->LinkedTo[0]:nullptr;auto* Walk=In;for(int32 X=0;X<6&&Walk->LinkedTo.Num();++X){auto* Up=Walk->LinkedTo[0];if(auto* Branch=Cast<UK2Node_IfThenElse>(Up->GetOwningNode())){if(Up==Branch->GetElsePin()){Condition=Branch->GetConditionPin();break;}}Walk=Up->GetOwningNode()->FindPin(UEdGraphSchema_K2::PN_Execute);if(!Walk)break;}
             auto* N=AddSelfCall(G,BP==Master?TEXT("DOR_NativeOpeningFailure"):TEXT("DOR_OpeningFailure"),0,0);FindPin(N,TEXT("Stage"))->DefaultValue=FString(Name)+TEXT(":")+Gates[Index++];Connect(Details(G,Condition),FindPin(N,TEXT("Details")));
             if(V->LinkedTo.Num()){auto Incoming=In->LinkedTo;In->BreakAllPinLinks();auto* FalseOnly=AddNode<UK2Node_IfThenElse>(G,0,0);FalseOnly->AllocateDefaultPins();Connect(V->LinkedTo[0],FalseOnly->GetConditionPin());for(auto* P:Incoming)Connect(P,FalseOnly->GetExecPin());Connect(FalseOnly->GetThenPin(),In);Connect(FalseOnly->GetElsePin(),N->GetExecPin());Connect(N->GetThenPin(),In);}else Splice(In,N);

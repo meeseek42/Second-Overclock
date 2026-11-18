@@ -78,7 +78,7 @@ foreach ($sourceName in @('classification', 'families', 'runtime', 'implementati
     }
 }
 }
-$expectedBuild = '0.93.14-alpha170-contributor-reviewed16-nonrelease'
+$expectedBuild = '0.93.15-alpha171-storage-namespace'
 $auditPath = Join-Path $script:FSDTemplate 'Saved\DORGraphAudit.json'
 $generationStartedUtc = [DateTime]::UtcNow
 if(-not $PreparedInputs){

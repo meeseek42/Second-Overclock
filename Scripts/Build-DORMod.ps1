@@ -69,7 +69,7 @@ Assert-DORReadbackEvidence -Directory $EvidenceDirectory -Kind 'cooked' -BuildTa
 Invoke-DORStage 'Package' {
     & (Join-Path $PSScriptRoot 'Package-DOR.ps1') -PreparedInputs $PreparedInputs -OutputDirectory $OutputDirectory -StagingDirectory (Join-Path $EvidenceDirectory 'staging') *> (Join-Path $EvidenceDirectory 'pak-create.log')
     Copy-Item -LiteralPath (Join-Path $EvidenceDirectory 'staging/DOR-pak-response.txt') -Destination (Join-Path $EvidenceDirectory 'pak-response.txt')
-    $pak=Join-Path $OutputDirectory ('DualOverclockReward-'+$buildTag.Substring($buildTag.IndexOf('alpha'))+'-final.pak')
+    $pak=Join-Path $OutputDirectory ('SecondOverclock-'+$buildTag.Substring($buildTag.IndexOf('alpha'))+'-final.pak')
     foreach($action in @('Verify','List')){& $script:UnrealPak $pak "-$action" *> (Join-Path $EvidenceDirectory "pak-$($action.ToLowerInvariant()).log");if($LASTEXITCODE -ne 0){throw "PAK $action failed"}}
     $copy=Join-Path $EvidenceDirectory 'member-proof.pak';$extract=Join-Path $EvidenceDirectory 'member-proof'
     if((Test-Path -LiteralPath $copy) -or (Test-Path -LiteralPath $extract)){throw 'Disposable member proof already exists.'}

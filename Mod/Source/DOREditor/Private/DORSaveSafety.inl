@@ -401,6 +401,61 @@ UEdGraphPin* DORSafeConcat(FDORSafeGraph& F,const FString& Prefix,UEdGraphPin* V
     FindPin(N,TEXT("A"))->DefaultValue=Prefix; Connect(Value,FindPin(N,TEXT("B"))); return N->GetReturnValuePin();
 }
 
+// Outward slot names only. SourceSlot, serialized classes and identity remain unchanged.
+UEdGraphPin* DORProfileAuxiliarySlot(FDORSafeGraph& F,const TCHAR* Kind,UEdGraphPin* SafeSource,bool Legacy=false)
+{
+    return DORSafeConcat(F,FString(Legacy?TEXT("Mods/DOR_"):TEXT("Mods/SecondOverclock/"))+Kind+TEXT("_"),SafeSource);
+}
+
+// Bounded compatibility for preferences, manual reservations and disable markers.
+// Never use this for a full first-install backup or an active transaction journal.
+template<class Graph> void DORStorageRequire(Graph& F,UEdGraphPin* Condition,const TCHAR* Stage,UEdGraphPin* Path=nullptr,bool OriginalOpeningGate=false)
+{
+    auto* B=F.Branch(Condition);F.Tail=B->GetElsePin();
+    F.Set(TEXT("DOR_StorageFailed"),nullptr,TEXT("true"));
+    auto* Log=F.Call(UKismetSystemLibrary::StaticClass(),TEXT("PrintString"));
+    const FString Message=FString::Printf(TEXT("[DOR-STORAGE]|stage=%s|result=blocked|legacy=preserved-on-error|path="),Stage);
+    if(Path)Connect(DORSafeConcat(F,Message,Path),FindPin(Log,TEXT("InString")));else FindPin(Log,TEXT("InString"))->DefaultValue=Message+TEXT("Mods/SecondOverclock");
+    FindPin(Log,TEXT("bPrintToScreen"))->DefaultValue=TEXT("false");
+    F.Return();CastChecked<UK2Node_FunctionResult>(F.G->Nodes.Last())->NodeComment=FString(OriginalOpeningGate?TEXT("DOR-STORAGE-ORIGINAL-GATE:"):TEXT("DOR-STORAGE-GATE:"))+Stage;F.Tail=B->GetThenPin();
+}
+template<class Graph> void DORCompareSmallSave(Graph& F,UEdGraphPin* A,UEdGraphPin* B,UClass* C,const TArray<FName>& Fields,const TCHAR* Stage,UEdGraphPin* Path=nullptr)
+{
+    for(const auto& N:Fields)
+    {
+        auto* P=FindFProperty<FProperty>(C,N);check(P);
+        auto* X=F.Field(A,C,N);auto* Y=F.Field(B,C,N);
+        UEdGraphPin* Same=nullptr;
+        if(CastField<FArrayProperty>(P))Same=F.SameArray(X,Y);
+        else Same=F.Equal(X,Y,CastField<FBoolProperty>(P)?TEXT("EqualEqual_BoolBool"):CastField<FIntProperty>(P)?TEXT("EqualEqual_IntInt"):TEXT("EqualEqual_StrStr"),CastField<FStrProperty>(P)?UKismetStringLibrary::StaticClass():UKismetMathLibrary::StaticClass());
+        DORStorageRequire(F,Same,Stage,Path);
+    }
+}
+template<class Graph> UEdGraphPin* DORLoadSmallSave(Graph& F,UEdGraphPin* NewSlot,UEdGraphPin* OldSlot,UClass* C,const TArray<FName>& Fields,const TCHAR* Stage,bool Identity=false)
+{
+    auto Validate=[&](UEdGraphPin* O){DORStorageRequire(F,F.IsValid(O),Stage,NewSlot);if(Identity){auto* Check=F.Self(TEXT("DOR_CheckIdentity"));Connect(O,FindPin(Check,TEXT("Record")));DORStorageRequire(F,Check->GetReturnValuePin(),Stage,NewSlot);DORStorageRequire(F,F.Field(O,C,TEXT("Disabled")),Stage,NewSlot);}};
+    auto* NewExists=F.Branch(DORSafeExists(F,NewSlot));
+    auto* Result=DORSafeLoad(F,NewSlot,C);Validate(Result);
+    auto* OldAlso=F.Branch(DORSafeExists(F,OldSlot));
+    auto* Old=DORSafeLoad(F,OldSlot,C);Validate(Old);
+    DORCompareSmallSave(F,Result,Old,C,Fields,Stage,NewSlot);
+    auto DeleteOld=[&](){auto* Delete=F.Call(UGameplayStatics::StaticClass(),TEXT("DeleteGameInSlot"));Connect(OldSlot,FindPin(Delete,TEXT("SlotName")));DORStorageRequire(F,Delete->GetReturnValuePin(),Stage,NewSlot);DORStorageRequire(F,F.Not(DORSafeExists(F,OldSlot)),Stage,NewSlot);};
+    DeleteOld();auto* BothTail=F.Tail;F.Tail=OldAlso->GetElsePin();
+    auto* NewTail=F.Tail;F.Tail=NewExists->GetElsePin();
+    auto* LegacyExists=F.Branch(DORSafeExists(F,OldSlot));
+    auto* Legacy=DORSafeLoad(F,OldSlot,C);Validate(Legacy);
+    DORStorageRequire(F,DORSafeSave(F,Legacy,NewSlot),Stage,NewSlot);
+    auto* Read=DORSafeLoad(F,NewSlot,C);Validate(Read);DORCompareSmallSave(F,Legacy,Read,C,Fields,Stage,NewSlot);
+    DeleteOld();F.Set(CastChecked<UK2Node_VariableGet>(Result->GetOwningNode())->VariableReference.GetMemberName(),Read);auto* Migrated=F.Tail;
+    F.Tail=LegacyExists->GetElsePin();
+    auto* Create=F.Call(UGameplayStatics::StaticClass(),TEXT("CreateSaveGameObject"));FindPin(Create,TEXT("SaveGameClass"))->DefaultObject=C;
+    auto* Cast=AddNode<UK2Node_DynamicCast>(F.G,0,0);Cast->TargetType=C;Cast->SetPurity(true);Cast->AllocateDefaultPins();ForcePinType(Cast->GetCastSourcePin(),MakeObjectPinType(UObject::StaticClass()));Connect(Create->GetReturnValuePin(),Cast->GetCastSourcePin());F.Set(CastChecked<UK2Node_VariableGet>(Result->GetOwningNode())->VariableReference.GetMemberName(),Cast->GetCastResultPin());
+    // A real join node is required: pure source pins must be evaluated only on their branch.
+    const FName Joined(*FString::Printf(TEXT("%s_StorageJoined_%d"),*F.G->GetName(),++F.Serial));AddTypedVariable(F.BP,Joined,MakeBoolPinType());
+    auto* Join=AddVariableSet(F.G,Joined,0,0);FindPin(Join,Joined)->DefaultValue=TEXT("true");F.Run(Join);Connect(BothTail,Join->GetExecPin());Connect(NewTail,Join->GetExecPin());Connect(Migrated,Join->GetExecPin());
+    return Result;
+}
+
 bool BuildDORPersistenceComparison(UBlueprint* BP)
 {
     const auto Characters=MakeStructPinType(FCharacterSave::StaticStruct(),true);
@@ -436,10 +491,11 @@ bool BuildDORPersistenceComparison(UBlueprint* BP)
 bool BuildDORSafetyActor(UBlueprint* BP,UClass* JournalClass,
     const TArray<TSharedPtr<FJsonObject>>& Pairs)
 {
+    AddTypedVariable(BP,TEXT("DOR_StorageFailed"),MakeBoolPinType());
     const auto GuidArray=MakeStructPinType(TBaseStructure<FGuid>::Get(),true);
     for(const TCHAR* N:{TEXT("DOR_Ready"),TEXT("DOR_Blocked"),TEXT("DOR_Disabled"),TEXT("DOR_Active")})
         AddTypedVariable(BP,N,MakeBoolPinType());
-    for(const TCHAR* N:{TEXT("DOR_SourceSlot"),TEXT("DOR_AnonymousId"),TEXT("DOR_JournalSlot"),TEXT("DOR_BackupSlot"),TEXT("DOR_SettingsSlot"),TEXT("DOR_LastError")})
+    for(const TCHAR* N:{TEXT("DOR_SourceSlot"),TEXT("DOR_AnonymousId"),TEXT("DOR_JournalSlot"),TEXT("DOR_BackupSlot"),TEXT("DOR_SettingsSlot"),TEXT("DOR_SafeSourceSlot"),TEXT("DOR_LastError")})
         AddTypedVariable(BP,N,MakeStringPinType());
     AddTypedVariable(BP,TEXT("DOR_SourceIndex"),MakeIntPinType());
     AddTypedVariable(BP,TEXT("DOR_SourceLiveObject"),MakeObjectPinType(UFSDSaveGame::StaticClass()));
@@ -613,11 +669,15 @@ bool BuildDORSafetyActor(UBlueprint* BP,UClass* JournalClass,
         F.Put(Marker,JournalClass,TEXT("SourceAnonymousId"),F.Get(TEXT("DOR_AnonymousId")));
         F.Require(DORSafeSave(F,Marker,F.Get(TEXT("DOR_SettingsSlot"))));auto* Read=DORSafeLoad(F,F.Get(TEXT("DOR_SettingsSlot")),JournalClass);
         auto* Check=F.Self(TEXT("DOR_CheckIdentity"));Connect(Read,FindPin(Check,TEXT("Record")));F.Require(Check->GetReturnValuePin());F.Require(F.Field(Read,JournalClass,TEXT("Disabled")));
-        auto* Manual=F.Call(UKismetStringLibrary::StaticClass(),TEXT("Replace"));Connect(F.Get(TEXT("DOR_BackupSlot")),FindPin(Manual,TEXT("SourceString")));
-        FindPin(Manual,TEXT("From"))->DefaultValue=TEXT("Mods/DOR_FirstInstallBackup_");FindPin(Manual,TEXT("To"))->DefaultValue=TEXT("Mods/DOR_Manual_");
-        auto* Exists=F.Branch(DORSafeExists(F,Manual->GetReturnValuePin()));
-        auto* Delete=F.Call(UGameplayStatics::StaticClass(),TEXT("DeleteGameInSlot"));Connect(Manual->GetReturnValuePin(),FindPin(Delete,TEXT("SlotName")));F.Require(Delete->GetReturnValuePin());F.Require(F.Not(DORSafeExists(F,Manual->GetReturnValuePin())));
-        F.Return(nullptr,TEXT("true"));F.Tail=Exists->GetElsePin();F.Return(nullptr,TEXT("true"));F.Compile();
+        for(bool Legacy:{false,true})
+        {
+            auto* Manual=DORProfileAuxiliarySlot(F,TEXT("Manual"),F.Get(TEXT("DOR_SafeSourceSlot")),Legacy);
+            auto* Exists=F.Branch(DORSafeExists(F,Manual));
+            auto* Delete=F.Call(UGameplayStatics::StaticClass(),TEXT("DeleteGameInSlot"));Connect(Manual,FindPin(Delete,TEXT("SlotName")));F.Require(Delete->GetReturnValuePin());F.Require(F.Not(DORSafeExists(F,Manual)));
+            auto* Good=F.Tail;F.Tail=Exists->GetElsePin();
+            auto* Join=F.Self(TEXT("DOR_LoadOwnedIds"));Connect(Good,Join->GetExecPin());
+        }
+        F.Return(nullptr,TEXT("true"));F.Compile();
     }
     {
         FDORSafeGraph F(BP,TEXT("DOR_RestoreJournal"));
@@ -678,6 +738,7 @@ bool BuildDORSafetyActor(UBlueprint* BP,UClass* JournalClass,
     }
     {
         FDORSafeGraph F(BP,TEXT("DOR_Initialize"));
+        auto* StorageFailed=F.Branch(F.Get(TEXT("DOR_StorageFailed")));F.Return();CastChecked<UK2Node_FunctionResult>(F.G->Nodes.Last())->NodeComment=TEXT("DOR-STORAGE-GATE:storage-failed-latched");F.Tail=StorageFailed->GetElsePin();
         auto* Save=F.Cache(TEXT("Save"),F.SaveGame()); F.Require(F.IsValid(Save));
         auto* Bound=F.Branch(F.IsValid(F.Get(TEXT("DOR_SourceLiveObject"))));
         F.Require(F.Equal(Save,F.Get(TEXT("DOR_SourceLiveObject")),TEXT("EqualEqual_ObjectObject"),UKismetMathLibrary::StaticClass()));
@@ -718,36 +779,54 @@ bool BuildDORSafetyActor(UBlueprint* BP,UClass* JournalClass,
             FindPin(Replace,TEXT("From"))->DefaultValue=Bad; FindPin(Replace,TEXT("To"))->DefaultValue=TEXT("_"); SafeName=Replace->GetReturnValuePin();
         }
         SafeName=F.Cache(TEXT("SafeName"),SafeName);
-        // All DOR auxiliary saves live under the game's existing mod-save
-        // folder. They never belong beside pak files or native player slots.
-        F.Set(TEXT("DOR_JournalSlot"),DORSafeConcat(F,TEXT("Mods/DOR_TransactionV2_"),SafeName));
-        F.Set(TEXT("DOR_BackupSlot"),DORSafeConcat(F,TEXT("Mods/DOR_FirstInstallBackup_"),SafeName));
-        F.Set(TEXT("DOR_SettingsSlot"),DORSafeConcat(F,TEXT("Mods/DOR_Disabled_"),SafeName));
+        F.Set(TEXT("DOR_SafeSourceSlot"),SafeName);
+        F.Set(TEXT("DOR_JournalSlot"),DORProfileAuxiliarySlot(F,TEXT("TransactionV2"),SafeName));
+        F.Set(TEXT("DOR_BackupSlot"),DORProfileAuxiliarySlot(F,TEXT("FirstInstallBackup"),SafeName));
+        F.Set(TEXT("DOR_SettingsSlot"),DORProfileAuxiliarySlot(F,TEXT("Disabled"),SafeName));
+        // Full backups retain their original bytes; runtime must never replace an old first backup.
+        auto* LegacyBackup=DORProfileAuxiliarySlot(F,TEXT("FirstInstallBackup"),SafeName,true);
+        auto* HasOldBackup=F.Branch(DORSafeExists(F,LegacyBackup));
+        DORStorageRequire(F,F.Not(DORSafeExists(F,F.Get(TEXT("DOR_BackupSlot")))),TEXT("first-backup-both-aliases-preserved"),F.Get(TEXT("DOR_BackupSlot")));
+        F.Set(TEXT("DOR_BackupSlot"),LegacyBackup);auto* OldBackupTail=F.Tail;F.Tail=HasOldBackup->GetElsePin();
+        auto* BackupJoin=F.Self(TEXT("DOR_LoadOwnedIds"));Connect(OldBackupTail,BackupJoin->GetExecPin());
         F.Self(TEXT("DOR_LoadOwnedIds"));
         auto* Exists=F.Branch(DORSafeExists(F,F.Get(TEXT("DOR_BackupSlot"))));
-        auto* Backup=DORSafeLoad(F,F.Get(TEXT("DOR_BackupSlot")),UFSDSaveGame::StaticClass()); F.Require(F.IsValid(Backup),TEXT("[DOR-SAVE] 已有首次备份无法读取；禁止覆盖，已阻止 DOR 写入。"));
-        F.Require(F.Equal(F.Field(Backup,UFSDSaveGame::StaticClass(),TEXT("AnonymousID")),F.Get(TEXT("DOR_AnonymousId")),TEXT("EqualEqual_StrStr"),UKismetStringLibrary::StaticClass()));
-        F.Require(F.Equal(F.Field(Backup,UFSDSaveGame::StaticClass(),TEXT("Index")),F.Get(TEXT("DOR_SourceIndex")),TEXT("EqualEqual_IntInt"),UKismetMathLibrary::StaticClass()));
+        auto* Backup=DORSafeLoad(F,F.Get(TEXT("DOR_BackupSlot")),UFSDSaveGame::StaticClass()); DORStorageRequire(F,F.IsValid(Backup),TEXT("first-backup-verify"),F.Get(TEXT("DOR_BackupSlot")),true);
+        DORStorageRequire(F,F.Equal(F.Field(Backup,UFSDSaveGame::StaticClass(),TEXT("AnonymousID")),F.Get(TEXT("DOR_AnonymousId")),TEXT("EqualEqual_StrStr"),UKismetStringLibrary::StaticClass()),TEXT("first-backup-verify"),F.Get(TEXT("DOR_BackupSlot")),true);
+        DORStorageRequire(F,F.Equal(F.Field(Backup,UFSDSaveGame::StaticClass(),TEXT("Index")),F.Get(TEXT("DOR_SourceIndex")),TEXT("EqualEqual_IntInt"),UKismetMathLibrary::StaticClass()),TEXT("first-backup-verify"),F.Get(TEXT("DOR_BackupSlot")),true);
         auto* ExistingTail=F.Tail; F.Tail=Exists->GetElsePin();
-        F.Require(DORSafeSave(F,Save,F.Get(TEXT("DOR_BackupSlot"))),TEXT("[DOR-SAVE] 首次备份保存失败，尚未允许 DOR 修改存档。请检查磁盘空间和目录权限。"));
-        auto* NewBackup=DORSafeLoad(F,F.Get(TEXT("DOR_BackupSlot")),UFSDSaveGame::StaticClass()); F.Require(F.IsValid(NewBackup));
+        DORStorageRequire(F,DORSafeSave(F,Save,F.Get(TEXT("DOR_BackupSlot"))),TEXT("first-backup-verify"),F.Get(TEXT("DOR_BackupSlot")),true);
+        auto* NewBackup=DORSafeLoad(F,F.Get(TEXT("DOR_BackupSlot")),UFSDSaveGame::StaticClass()); DORStorageRequire(F,F.IsValid(NewBackup),TEXT("first-backup-verify"),F.Get(TEXT("DOR_BackupSlot")),true);
         for(const TCHAR* Name:{TEXT("CharacterSaves"),TEXT("ItemUpgradeLoadouts"),TEXT("PurchasedItemUpgrades")})
         {
             auto* A=F.Field(Save,UFSDSaveGame::StaticClass(),Name);auto* B=F.Field(NewBackup,UFSDSaveGame::StaticClass(),Name);
-            F.Require(FString(Name)==TEXT("CharacterSaves")?F.SamePersistentCharacters(A,B):F.SameArray(A,B));
+            DORStorageRequire(F,FString(Name)==TEXT("CharacterSaves")?F.SamePersistentCharacters(A,B):F.SameArray(A,B),TEXT("first-backup-verify"),F.Get(TEXT("DOR_BackupSlot")),true);
         }
-        F.Print(TEXT("[DOR-SAVE] 首次完整存档对象备份已保存并回读验证：Saved/SaveGames/Mods/DOR_FirstInstallBackup_*.sav；不会自动覆盖。"));
+        F.Print(TEXT("[DOR-SAVE] 首次完整存档对象备份已保存并回读验证：Saved/SaveGames/Mods/SecondOverclock/FirstInstallBackup_*.sav；不会自动覆盖。"));
         auto* Join=F.Self(TEXT("DOR_LoadOwnedIds")); Connect(ExistingTail,FindPin(Join,UEdGraphSchema_K2::PN_Execute));
         // An identity-less legacy journal cannot be safely guessed or discarded.
         auto* LegacyRoot=DORSafeExists(F,DORSafeString(F,TEXT("DOR_PresetRecovery_v1")));
         auto* LegacyMods=DORSafeExists(F,DORSafeString(F,TEXT("Mods/DOR_PresetRecovery_v1")));
         auto* AnyLegacy=F.Call(UKismetMathLibrary::StaticClass(),TEXT("BooleanOR"));Connect(LegacyRoot,FindPin(AnyLegacy,TEXT("A")));Connect(LegacyMods,FindPin(AnyLegacy,TEXT("B")));
-        F.Require(F.Not(AnyLegacy->GetReturnValuePin()),TEXT("[DOR-SAVE] 检测到无存档身份的旧版 DOR_PresetRecovery_v1。已阻止 DOR 写入；请保留文件，先核查来源，不自动套用或删除。"));
+        DORStorageRequire(F,F.Not(AnyLegacy->GetReturnValuePin()),TEXT("identityless-DOR_PresetRecovery_v1-preserved"),DORSafeString(F,TEXT("DOR_PresetRecovery_v1 or Mods/DOR_PresetRecovery_v1")),true);
+        auto* LegacyJournal=DORProfileAuxiliarySlot(F,TEXT("TransactionV2"),SafeName,true);
+        auto* HasOldJournal=F.Branch(DORSafeExists(F,LegacyJournal));
+        DORStorageRequire(F,F.Not(DORSafeExists(F,F.Get(TEXT("DOR_JournalSlot")))),TEXT("journal-both-aliases-preserved"),F.Get(TEXT("DOR_JournalSlot")));
+        F.Set(TEXT("DOR_JournalSlot"),LegacyJournal);auto* LegacyJournalTail=F.Tail;F.Tail=HasOldJournal->GetElsePin();
+        auto* JournalJoin=F.Self(TEXT("DOR_LoadOwnedIds"));Connect(LegacyJournalTail,JournalJoin->GetExecPin());
         auto* Pending=F.Branch(DORSafeExists(F,F.Get(TEXT("DOR_JournalSlot"))));
-        auto* Restore=F.Self(TEXT("DOR_RestoreJournal")); F.Require(Restore->GetReturnValuePin()); auto* RestoredTail=F.Tail;
+        auto* Restore=F.Self(TEXT("DOR_RestoreJournal")); DORStorageRequire(F,Restore->GetReturnValuePin(),TEXT("pending-journal-restore"),F.Get(TEXT("DOR_JournalSlot")),true); auto* RestoredTail=F.Tail;
         F.Tail=Pending->GetElsePin(); F.Set(TEXT("DOR_Blocked"),nullptr,TEXT("false"));
         auto* SetReady=AddVariableSet(F.G,TEXT("DOR_Ready"),0,0); FindPin(SetReady,TEXT("DOR_Ready"))->DefaultValue=TEXT("true");
         F.Run(SetReady); Connect(RestoredTail,SetReady->GetExecPin());
+        // Only after checked recovery/deletion may a future transaction use the new slot.
+        F.Set(TEXT("DOR_JournalSlot"),DORProfileAuxiliarySlot(F,TEXT("TransactionV2"),SafeName));
+        auto* LegacyDisabled=DORProfileAuxiliarySlot(F,TEXT("Disabled"),SafeName,true);
+        // Preserve a legacy cleaned-profile marker, with typed readback before deletion.
+        auto* LegacyMarker=F.Branch(DORSafeExists(F,LegacyDisabled));
+        auto* MigratedMarker=DORLoadSmallSave(F,F.Get(TEXT("DOR_SettingsSlot")),LegacyDisabled,JournalClass,{TEXT("Schema"),TEXT("Disabled"),TEXT("SourceSlot"),TEXT("SourceIndex"),TEXT("SourceAnonymousId")},TEXT("disabled-marker-migrate"),true);
+        auto* MarkerIdentity=F.Self(TEXT("DOR_CheckIdentity"));Connect(MigratedMarker,FindPin(MarkerIdentity,TEXT("Record")));DORStorageRequire(F,MarkerIdentity->GetReturnValuePin(),TEXT("disabled-marker-identity"));
+        auto* MarkerTail=F.Tail;F.Tail=LegacyMarker->GetElsePin();auto* MarkerJoin=F.Self(TEXT("DOR_LoadOwnedIds"));Connect(MarkerTail,MarkerJoin->GetExecPin());
         auto* Disabled=F.Branch(DORSafeExists(F,F.Get(TEXT("DOR_SettingsSlot"))));
         F.Set(TEXT("DOR_Blocked"),nullptr,TEXT("true"));
         auto* Marker=DORSafeLoad(F,F.Get(TEXT("DOR_SettingsSlot")),JournalClass); auto* Identity=F.Self(TEXT("DOR_CheckIdentity"));

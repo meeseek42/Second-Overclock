@@ -18,16 +18,15 @@ This repository does not include original game assets, Unreal Engine, third-part
 
 - **Requirements:** Windows, PowerShell 7, Node.js 22, .NET 8 SDK, Unreal Engine 4.27.2, and a compatible FSD template at the pinned version.
 - **Build entry point:** For a new environment, follow the public preparation route in `PUBLIC-TOOLCHAIN.md`. `npm run build:mod` is for the legacy input directory layout, not a fresh-setup build command.
-- **Version identities:** The published player version is **0.93.14**. The source tag `alpha170-contributor-reviewed16-nonrelease` identifies build-tool validation only.
+- **Version identities:** The published player version is **0.93.14**. The source tag `0.93.15-alpha171-storage-namespace` is a storage migration candidate awaiting game testing.
 
 ## Development plans (TODO)
 
 - Random starting original Overclocks, and single-Overclock drafts for weapons with none equipped.
-- Consistent public file and log names, moving settings and backups into a dedicated mod directory while preserving existing data.
+- Validate the implemented file/log naming and settings migration. Existing full first-install backups remain in their original location and continue to be used; players need no script.
 - Investigate connection reuse across maps and reduce visible initial handshake messages while maintaining multiplayer reliability.
 - Automatically enable detailed diagnostics after a failure, until game exit, replacing the current manual switch.
 - Add an “All” scope to Debug batch testing.
-- Evaluate moving the Shard Diffractor's Automated Beam Controller + Overdrive Booster from its separate equipment-preparation order to the shared route, retaining necessary beam adaptations.
 
 ## Feedback and log collection
 
@@ -39,7 +38,7 @@ See [Known issues and unimplemented combinations](Docs/KNOWN_ISSUES.en.md) for c
 
 For faults or crashes, collect files from the following locations. For multiplayer issues, logs from both the host and the affected client in the same session are recommended:
 
-- **Mod diagnostics:** `<Game Directory>\FSD\Mods\DualOverclockReward`. Use “Copy Log Folder Path” under `ModHub → Debug`, then ZIP the folder.
+- **Mod diagnostics:** `<Game Directory>\FSD\Mods\SecondOverclock` (alpha171 onward; older builds use `DualOverclockReward`). Use “Copy Log Folder Path” under `ModHub → Debug`, then ZIP the folder.
 - **Native game log and crash directory:** `<Game Directory>\FSD\Saved\Logs\FSD.log` and `<Game Directory>\FSD\Saved\Crashes`.
 
 ## License

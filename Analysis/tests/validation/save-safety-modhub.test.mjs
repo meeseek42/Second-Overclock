@@ -13,7 +13,7 @@ test("current safety keeps profile, journal and transaction identity fields", ()
 });
 
 test("current native backup and legacy recovery namespaces stay distinct", () => {
-  for (const name of ["DOR_FirstInstallBackup_", "Mods/DOR_FirstInstallBackup_", "DOR_PresetRecovery_v1", "Mods/DOR_PresetRecovery_v1"])
+  for (const name of ["Mods/DOR_", "Mods/SecondOverclock/", 'TEXT("FirstInstallBackup")', "DOR_PresetRecovery_v1", "Mods/DOR_PresetRecovery_v1"])
     assert.ok(safety.includes(name));
 });
 

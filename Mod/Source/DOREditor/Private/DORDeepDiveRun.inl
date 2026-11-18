@@ -8,7 +8,8 @@ bool BuildDORDeepDiveRun(UBlueprint* Master,UBlueprint* Safety,UBlueprint* Prefe
     Run=CreateObjectBlueprint(FString(RuntimeRoot)/TEXT("Blueprints/SG_DOR_DeepDiveRun"),TEXT("SG_DOR_DeepDiveRun"),USaveGame::StaticClass());
     if(!Run)return false;
 
-    const TCHAR* Slot=TEXT("Mods/DOR_DeepDiveRun");
+    const TCHAR* Slot=TEXT("Mods/SecondOverclock/DeepDiveRun");
+    const TCHAR* LegacySlot=TEXT("Mods/DOR_DeepDiveRun");
 
     const TArray<FName> Strings={TEXT("RunId")};
 
@@ -264,10 +265,9 @@ bool BuildDORDeepDiveRun(UBlueprint* Master,UBlueprint* Safety,UBlueprint* Prefe
         F.Return();
         F.Tail=Fresh->GetElsePin();
 
-        auto* Load=F.Call(UGameplayStatics::StaticClass(),TEXT("LoadGameFromSlot"));
-        FindPin(Load,TEXT("SlotName"))->DefaultValue=Slot;
-        FindPin(Load,TEXT("UserIndex"))->DefaultValue=TEXT("0");
-        F.Set(TEXT("DDRun"),F.Cast(Load->GetReturnValuePin(),RC));
+        auto* ReadSlot=F.Cache(TEXT("RunReadSlot"),F.Str(Slot));
+        auto* HasNew=F.Branch(DORSafeExists(F,ReadSlot));auto* NewTail=F.Tail;F.Tail=HasNew->GetElsePin();F.Set(F.Variable(ReadSlot),F.Str(LegacySlot));F.Merge(NewTail);
+        F.Set(TEXT("DDRun"),DORSafeLoad(F,ReadSlot,RC));
         auto* Valid=F.Branch(F.IsValid(F.Get(TEXT("DDRun"))));
         auto* Previous=F.Field(F.Get(TEXT("DDRun")),RC,TEXT("EntryStage"));
         auto* Compatible=F.Branch(F.And(F.Eq(F.Field(F.Get(TEXT("DDRun")),RC,TEXT("Schema")),F.Int(1)),F.Or(F.Eq(Previous,Stage),F.Eq(F.Math(TEXT("Add_IntInt"),Previous,F.Int(1)),Stage))));
@@ -511,15 +511,21 @@ bool BuildDORDeepDiveRun(UBlueprint* Master,UBlueprint* Safety,UBlueprint* Prefe
         auto* Existing=F.Call(UGameplayStatics::StaticClass(),TEXT("GetActorOfClass"));FindPin(Existing,TEXT("ActorClass"))->DefaultObject=Master->GeneratedClass;
         auto* M=F.Cache(TEXT("ExistingMaster"),F.Cast(Existing->GetReturnValuePin(),Master->GeneratedClass));
         auto* HaveMaster=F.Branch(F.IsValid(M));F.Put(M,Master->GeneratedClass,TEXT("DDRunRetired"),nullptr,TEXT("true"));F.Merge(HaveMaster->GetElsePin());
-        auto* Exists=F.Call(UGameplayStatics::StaticClass(),TEXT("DoesSaveGameExist"));FindPin(Exists,TEXT("SlotName"))->DefaultValue=Slot;FindPin(Exists,TEXT("UserIndex"))->DefaultValue=TEXT("0");
+        auto* AllDeleted=F.Cache(TEXT("AllDeleted"),F.Eq(F.Int(0),F.Int(0)));
+        for(const TCHAR* DeleteSlot:{Slot,LegacySlot})
+        {
+        auto* Exists=F.Call(UGameplayStatics::StaticClass(),TEXT("DoesSaveGameExist"));FindPin(Exists,TEXT("SlotName"))->DefaultValue=DeleteSlot;FindPin(Exists,TEXT("UserIndex"))->DefaultValue=TEXT("0");
         auto* Before=F.Cache(TEXT("Existed"),Exists->GetReturnValuePin());
         auto* Deleted=F.Cache(TEXT("Deleted"),F.Not(Before));auto* Have=F.Branch(Before);
-        auto* Delete=F.Call(UGameplayStatics::StaticClass(),TEXT("DeleteGameInSlot"));FindPin(Delete,TEXT("SlotName"))->DefaultValue=Slot;FindPin(Delete,TEXT("UserIndex"))->DefaultValue=TEXT("0");F.Set(F.Variable(Deleted),Delete->GetReturnValuePin());F.Merge(Have->GetElsePin());
-        auto* ExistsAfter=F.Call(UGameplayStatics::StaticClass(),TEXT("DoesSaveGameExist"));FindPin(ExistsAfter,TEXT("SlotName"))->DefaultValue=Slot;FindPin(ExistsAfter,TEXT("UserIndex"))->DefaultValue=TEXT("0");auto* After=F.Cache(TEXT("Remains"),ExistsAfter->GetReturnValuePin());
-        FDORNativeProbeLine D(F,TEXT("DeleteResult"),TEXT("[DOR-DD-CLEANUP]|slot=Mods/DOR_DeepDiveRun|user=0"));D.Add(TEXT("branch"),Branch,NAME_None);D.Add(TEXT("existed"),Before);D.Add(TEXT("deleteReturned"),Deleted);D.Add(TEXT("remains"),After);auto* Level=F.Call(UGameplayStatics::StaticClass(),TEXT("GetCurrentLevelName"));D.Add(TEXT("level"),Level->GetReturnValuePin(),NAME_None);
+        auto* Delete=F.Call(UGameplayStatics::StaticClass(),TEXT("DeleteGameInSlot"));FindPin(Delete,TEXT("SlotName"))->DefaultValue=DeleteSlot;FindPin(Delete,TEXT("UserIndex"))->DefaultValue=TEXT("0");F.Set(F.Variable(Deleted),Delete->GetReturnValuePin());F.Merge(Have->GetElsePin());
+        auto* ExistsAfter=F.Call(UGameplayStatics::StaticClass(),TEXT("DoesSaveGameExist"));FindPin(ExistsAfter,TEXT("SlotName"))->DefaultValue=DeleteSlot;FindPin(ExistsAfter,TEXT("UserIndex"))->DefaultValue=TEXT("0");auto* After=F.Cache(TEXT("Remains"),ExistsAfter->GetReturnValuePin());
+        F.Set(F.Variable(AllDeleted),F.And(AllDeleted,F.And(Deleted,F.Not(After))));
+        FDORNativeProbeLine D(F,TEXT("DeleteResult"),TEXT("[DOR-DD-CLEANUP]|user=0"));D.Add(TEXT("slot"),F.Str(DeleteSlot),NAME_None);D.Add(TEXT("branch"),Branch,NAME_None);D.Add(TEXT("existed"),Before);D.Add(TEXT("deleteReturned"),Deleted);D.Add(TEXT("remains"),After);auto* Level=F.Call(UGameplayStatics::StaticClass(),TEXT("GetCurrentLevelName"));D.Add(TEXT("level"),Level->GetReturnValuePin(),NAME_None);
         auto* HaveRun=F.Branch(F.IsValid(M));auto* R=F.Field(M,Master->GeneratedClass,TEXT("DDRun"));auto* ValidRun=F.Branch(F.IsValid(R));D.Add(TEXT("run"),F.Field(R,RC,TEXT("RunId")),NAME_None);F.Merge(ValidRun->GetElsePin());F.Merge(HaveRun->GetElsePin());
         auto* UGC=LoadObject<UClass>(nullptr,TEXT("/Script/SimpleUGC.UGCBlueprintLibrary"));auto* IO=LoadObject<UClass>(nullptr,TEXT("/Script/SimpleUGC.UGCSettings"));if(!UGC||!IO)return false;
-        DORNormalReceipt(F,D.Line,true,true);F.Return(F.And(Deleted,F.Not(After)));F.Compile();
+        DORNormalReceipt(F,D.Line,true,true);
+        }
+        F.Return(AllDeleted);F.Compile();
     }
     // Preserve stage travel snapshots and all existing native closure steps.
     {
@@ -596,7 +602,7 @@ bool BuildDORDeepDiveRun(UBlueprint* Master,UBlueprint* Safety,UBlueprint* Prefe
     for(const auto& V:Run->NewVariables){auto* P=RC->FindPropertyByName(V.VarName);
         if(!P||!P->HasAnyPropertyFlags(CPF_SaveGame)||P->HasAnyPropertyFlags(CPF_Net)||CastField<FObjectPropertyBase>(P))return false;
     }
-    UE_LOG(LogTemp,Display,TEXT("DOR-DD-RUN generated schema=1 scalar-only=1 slot=Mods/DOR_DeepDiveRun writes=events-only scope=uninterrupted-host gameplay=awaiting-test"));
+    UE_LOG(LogTemp,Display,TEXT("DOR-DD-RUN generated schema=1 scalar-only=1 slot=Mods/SecondOverclock/DeepDiveRun writes=events-only scope=uninterrupted-host gameplay=awaiting-test"));
     return SaveBlueprint(Receipt)&&SaveBlueprint(Run);
 
 }

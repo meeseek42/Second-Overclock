@@ -332,10 +332,12 @@ bool BuildDORModHub(UBlueprint* Safety,UBlueprint* Master,UBlueprint*& MenuHost,
         F.Set(TEXT("LegacySettingsWarningShown"),nullptr,TEXT("true"));F.Return(nullptr,TEXT("true"));F.Compile();
     }
     {
+        FDORSafeGraph F(Safety,TEXT("DOR_GetManualSlot"));F.Return(DORProfileAuxiliarySlot(F,TEXT("Manual"),F.Get(TEXT("DOR_SafeSourceSlot"))));F.Compile();
+    }
+    {
         FDORSafeGraph F(MenuHost,TEXT("DOR_LoadManual"));auto* S=F.Self(TEXT("DOR_GetSafety"));auto* Init=F.Call(Safety->GeneratedClass,TEXT("DOR_Initialize"));
         Connect(S->GetReturnValuePin(),FindPin(Init,UEdGraphSchema_K2::PN_Self));F.Require(Init->GetReturnValuePin());
-        auto* Slot=F.Call(UKismetStringLibrary::StaticClass(),TEXT("Replace"));Connect(F.Field(S->GetReturnValuePin(),Safety->GeneratedClass,TEXT("DOR_BackupSlot")),FindPin(Slot,TEXT("SourceString")));
-        FindPin(Slot,TEXT("From"))->DefaultValue=TEXT("Mods/DOR_FirstInstallBackup_");FindPin(Slot,TEXT("To"))->DefaultValue=TEXT("Mods/DOR_Manual_");F.Set(TEXT("SettingsSlot"),Slot->GetReturnValuePin());
+        auto* Slot=F.Call(Safety->GeneratedClass,TEXT("DOR_GetManualSlot"));Connect(S->GetReturnValuePin(),FindPin(Slot,UEdGraphSchema_K2::PN_Self));F.Set(TEXT("SettingsSlot"),Slot->GetReturnValuePin());
         // Always reload the manual-settings slot.  The legacy arrays are not
         // validated or read: Alpha68/69 demonstrated that their VM mutation could
         // leave a stale 385 behind while the UI reported success.  Missing scalar
@@ -929,15 +931,30 @@ bool AuditDORSaveSafety(UBlueprint* Master,UBlueprint* Rig,UBlueprint* Guard,
                     auto* ObjectPin=FindPin(Call,TEXT("SaveGameObject"));auto* SlotPin=FindPin(Call,TEXT("SlotName"));auto* UserPin=FindPin(Call,TEXT("UserIndex"));
                     auto* Source=ObjectPin&&ObjectPin->LinkedTo.Num()==1?Cast<UK2Node_DynamicCast>(ObjectPin->LinkedTo[0]->GetOwningNode()):nullptr;
                     UClass* Class=Source?Source->TargetType.Get():nullptr;
-                    AllowedDeepDiveWrite=Class&&Class->IsChildOf(USaveGame::StaticClass())&&Class->GetOutermost()->GetName()==FString(RuntimeRoot)/TEXT("Blueprints/SG_DOR_DeepDiveRun")&&Class->GetName()==TEXT("SG_DOR_DeepDiveRun_C")&&SlotPin&&SlotPin->LinkedTo.Num()==0&&SlotPin->DefaultValue==TEXT("Mods/DOR_DeepDiveRun")&&UserPin&&UserPin->LinkedTo.Num()==0&&UserPin->DefaultValue==TEXT("0")&&Call->GetReturnValuePin()->LinkedTo.Num()>0;
+                    AllowedDeepDiveWrite=Class&&Class->IsChildOf(USaveGame::StaticClass())&&Class->GetOutermost()->GetName()==FString(RuntimeRoot)/TEXT("Blueprints/SG_DOR_DeepDiveRun")&&Class->GetName()==TEXT("SG_DOR_DeepDiveRun_C")&&SlotPin&&SlotPin->LinkedTo.Num()==0&&SlotPin->DefaultValue==TEXT("Mods/SecondOverclock/DeepDiveRun")&&UserPin&&UserPin->LinkedTo.Num()==0&&UserPin->DefaultValue==TEXT("0")&&Call->GetReturnValuePin()->LinkedTo.Num()>0;
                 }
                 if(BP==Master && G->GetFName()==TEXT("DOR_DDDeleteRun") && Name==TEXT("DeleteGameInSlot"))
                 {
-                    auto ExactSlot=[](UK2Node_CallFunction* C){auto* S=FindPin(C,TEXT("SlotName"));auto* U=FindPin(C,TEXT("UserIndex"));return S&&!S->LinkedTo.Num()&&S->DefaultValue==TEXT("Mods/DOR_DeepDiveRun")&&U&&!U->LinkedTo.Num()&&U->DefaultValue==TEXT("0");};
-                    int32 CheckedExists=0;for(auto* Node:G->Nodes)if(auto* C=Cast<UK2Node_CallFunction>(Node))if(C->FunctionReference.GetMemberName()==TEXT("DoesSaveGameExist")&&ExactSlot(C)&&C->GetReturnValuePin()->LinkedTo.Num())++CheckedExists;
+                    auto ExactSlot=[](UK2Node_CallFunction* C){auto* S=FindPin(C,TEXT("SlotName"));auto* U=FindPin(C,TEXT("UserIndex"));return S&&!S->LinkedTo.Num()&&(S->DefaultValue==TEXT("Mods/SecondOverclock/DeepDiveRun")||S->DefaultValue==TEXT("Mods/DOR_DeepDiveRun"))&&U&&!U->LinkedTo.Num()&&U->DefaultValue==TEXT("0");};
+                    int32 CheckedExists=0;for(auto* Node:G->Nodes)if(auto* C=Cast<UK2Node_CallFunction>(Node))if(C->FunctionReference.GetMemberName()==TEXT("DoesSaveGameExist")&&ExactSlot(C)&&FindPin(C,TEXT("SlotName"))->DefaultValue==FindPin(Call,TEXT("SlotName"))->DefaultValue&&C->GetReturnValuePin()->LinkedTo.Num())++CheckedExists;
                     AllowedDeepDiveWrite=ExactSlot(Call)&&Call->GetReturnValuePin()->LinkedTo.Num()>0&&CheckedExists==2;
                 }
-                if((BP==Master || BP==Rig || BP==Guard) && DiskWrite && !AllowedDeepDiveWrite)
+                bool AllowedPreferenceWrite=false;
+                if(BP==Master && G->GetFName()==TEXT("DOR_LoadPreferences") && (Name==TEXT("SaveGameToSlot")||Name==TEXT("DeleteGameInSlot")))
+                {
+                    auto* S=FindPin(Call,TEXT("SlotName"));auto* U=FindPin(Call,TEXT("UserIndex"));
+                    auto* Literal=S&&S->LinkedTo.Num()==1?Cast<UK2Node_CallFunction>(S->LinkedTo[0]->GetOwningNode()):nullptr;
+                    auto* A=Literal?Literal->FindPin(TEXT("A")):nullptr;auto* B=Literal?Literal->FindPin(TEXT("B")):nullptr;
+                    const FString Expected=Name==TEXT("SaveGameToSlot")?TEXT("Mods/SecondOverclock/LocalPreferences"):TEXT("Mods/DOR_LocalPreferences");
+                    AllowedPreferenceWrite=Literal&&Literal->FunctionReference.GetMemberName()==TEXT("Concat_StrStr")&&A&&B&&!A->LinkedTo.Num()&&!B->LinkedTo.Num()&&A->DefaultValue==Expected&&B->DefaultValue.IsEmpty()&&U&&!U->LinkedTo.Num()&&U->DefaultValue==TEXT("0")&&Call->GetReturnValuePin()->LinkedTo.Num()>0;
+                    if(Name==TEXT("SaveGameToSlot"))
+                    {
+                        auto* O=FindPin(Call,TEXT("SaveGameObject"));auto* Source=O&&O->LinkedTo.Num()==1?O->LinkedTo[0]:nullptr;
+                        auto* C=Source?Cast<UClass>(Source->PinType.PinSubCategoryObject.Get()):nullptr;
+                        AllowedPreferenceWrite=AllowedPreferenceWrite&&C&&C->GetOutermost()->GetName()==FString(RuntimeRoot)/TEXT("Blueprints/SG_DOR_LocalPreferences")&&C->GetName()==TEXT("SG_DOR_LocalPreferences_C");
+                    }
+                }
+                if((BP==Master || BP==Rig || BP==Guard) && DiskWrite && !AllowedDeepDiveWrite && !AllowedPreferenceWrite)
                 {++ForbiddenWrites; UE_LOG(LogTemp,Error,TEXT("DOR-SAFETY-AUDIT forbidden writer %s.%s: %s"),*BP->GetName(),*G->GetName(),*Name.ToString());}
                 if(BP==Master && Name==TEXT("DOR_Prepare")){++PreparedRoutes;if(G->GetFName()==TEXT("DOR_NativeOpenWindow"))++NativeWindowPrepares;if(G->GetFName()==TEXT("DOR_NativeLegacyPrepare"))++NativeLegacyFallbackPrepares;}
                 if(BP==Master && Name==TEXT("DOR_NativeLegacyPrepare"))++PreparedRoutes;

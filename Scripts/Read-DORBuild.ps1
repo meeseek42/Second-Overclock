@@ -64,3 +64,6 @@ if(-not $SkipContainment){
     & $script:NodeExecutable (Join-Path $PSScriptRoot 'Check-DORContainment.mjs') $Kind $scratch $BuildTag $EvidenceDirectory
     if($LASTEXITCODE -ne 0){throw "$Kind containment semantic readback failed"}
 }
+
+& $script:NodeExecutable (Join-Path $PSScriptRoot 'Check-DORStorageReadback.mjs') $Kind $scratch $BuildTag $EvidenceDirectory
+if($LASTEXITCODE -ne 0){throw "$Kind storage namespace serialized readback failed"}

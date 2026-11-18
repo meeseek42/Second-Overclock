@@ -156,7 +156,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogDORGenerateAssets, Log, All);
 namespace
 {
 constexpr TCHAR RuntimeRoot[] = TEXT("/Game/DualOverclockReward");
-constexpr TCHAR DORResearchBuildTag[] = TEXT("0.93.14-alpha170-contributor-reviewed16-nonrelease");
+constexpr TCHAR DORResearchBuildTag[] = TEXT("0.93.15-alpha171-storage-namespace");
 
 struct FDORBuildTiming
 {
