@@ -3,7 +3,7 @@
 bool BuildDORNativeExecution(UBlueprint* Master,UBlueprint* Request,UBlueprint* Safety)
 {
     auto* SC=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.SaveGameStateComponent"));auto* IC=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.InventoryComponent"));auto* SMG=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.ElectricalSMG"));auto* Beam=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.HeavyParticleCannon"));auto* RootClass=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.OverclockUpgrade"));
-    auto* JournalClass=FindFProperty<FObjectProperty>(Safety->GeneratedClass,TEXT("DOR_Journal"))->PropertyClass;if(!SC||!IC||!SMG||!Beam||!RootClass||!JournalClass)return false;
+    auto* JournalClass=FindFProperty<FObjectProperty>(DORSignatureClass(Safety->GeneratedClass),TEXT("DOR_Journal"))->PropertyClass;if(!SC||!IC||!SMG||!Beam||!RootClass||!JournalClass)return false;
     // Recovery binding is emitted before the later original-proof graphs.
     AddTypedVariable(Request,TEXT("OriginalCaptured"),MakeBoolPinType());AddTypedVariable(Request,TEXT("OriginalItemClass"),MakeClassPinType(AItem::StaticClass()));FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(Request);FKismetEditorUtilities::CompileBlueprint(Request);if(Request->Status==BS_Error)return false;
     auto Owned=[](FDORNativeGraph& F,UEdGraphPin* Actor,UEdGraphPin* Player){auto* Owner=F.Call(AActor::StaticClass(),TEXT("GetOwner"));Connect(Actor,FindPin(Owner,UEdGraphSchema_K2::PN_Self));return F.And(F.IsValid(Actor),F.And(F.Same(Owner->GetReturnValuePin(),Player),F.Same(F.Field(Actor,AItem::StaticClass(),TEXT("Character")),Player)));};

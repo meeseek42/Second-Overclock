@@ -100,8 +100,8 @@
     },
     {
       "path": "Analysis/src/authoring/build-authoring.mjs",
-      "bytes": 9908,
-      "sha256": "028ec60548c3175a05dcc4a396b83753d2a42a8c8be500756e4ffcf83eb419d5"
+      "bytes": 9602,
+      "sha256": "1532a3587c3966fa69b7751d4b135295b580fe5939809f1b1c70a987a521862b"
     },
     {
       "path": "Analysis/src/authoring/native-semantics.mjs",
@@ -230,8 +230,8 @@
     },
     {
       "path": "Analysis/tests/validation/current-artifact-identity.mjs",
-      "bytes": 1517,
-      "sha256": "f9d0009ff9dac6d0c4281312565ee515099ecf524d9abbf69686b8c5a14b9d7a"
+      "bytes": 1521,
+      "sha256": "e53f6e04cfd33cf064d14a66b967449234dc938b1b4fc81371de2b3ed03a153b"
     },
     {
       "path": "Analysis/tests/validation/diagnostic-export.test.mjs",
@@ -385,13 +385,13 @@
     },
     {
       "path": "Engineering/CONTRIBUTOR-WORKFLOW.md",
-      "bytes": 11861,
-      "sha256": "ab388a951e45245c48d564e57c0fdb5cf242fa0f4b0948781417302ee8ac3ebe"
+      "bytes": 12209,
+      "sha256": "e2339283e8020c98da731d35f0105f2f130a2503c7baaf45ec9fa97ace8b7173"
     },
     {
       "path": "Engineering/PUBLIC-TOOLCHAIN.md",
-      "bytes": 11736,
-      "sha256": "4945edceb5ecbf1d69779caff93f6ea8448a150f76b6c0d7474c1c16acbe4456"
+      "bytes": 13020,
+      "sha256": "7853f420bf7127fc1ee997365efda14b8f6cf2f651b419fe65f588e44bb0fbf5"
     },
     {
       "path": "Engineering/STORAGE-NAMESPACE.md",
@@ -425,8 +425,8 @@
     },
     {
       "path": "Mod/Source/DOREditor/Private/DOR153Presentation.inl",
-      "bytes": 20679,
-      "sha256": "7db305b86d7d8f23335d52e43322774c16dc4a3b8b2670bd0d8eb8a64684c3d0"
+      "bytes": 20687,
+      "sha256": "b19dcb20479af629d58a8eb1207e4aa6a98fb87f40cc5ff67c213594917c1288"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DOR154LocalizedNotices.inl",
@@ -440,8 +440,8 @@
     },
     {
       "path": "Mod/Source/DOREditor/Private/DOR156FailureProbes.inl",
-      "bytes": 12775,
-      "sha256": "31892c111a8f7b02b0aca53a85c003e4ac2e49491dc45cf468c3a863d39fa301"
+      "bytes": 12783,
+      "sha256": "5d9983722b893dc4d5af69ccc3059e2b545930a4912a6751a3aa8b0e36abc02b"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DOR158Admission.inl",
@@ -515,8 +515,8 @@
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORGenerateAssetsCommandlet.cpp",
-      "bytes": 1377370,
-      "sha256": "eb2243ca454ffd12a42ed9f72b6071e7f938db5d6744cbcd7dde2b4a4dbf9d70"
+      "bytes": 1379020,
+      "sha256": "c309df577c8b9318870d39ce5dc3b268109bf3976372e6ba6727fcd2c4f02c35"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORHurricaneCarriers.inl",
@@ -565,13 +565,13 @@
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORNativeBankJournal.inl",
-      "bytes": 44888,
-      "sha256": "55e84fb647ad2b1bb4c43a44bdb9ada58a87505d93fdac31f2b3f023873f330d"
+      "bytes": 44926,
+      "sha256": "318116e2e617d46eddf76fa0c14c0a2444bb39eea9f06b94da22f67de813e68e"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORNativeBankScope.inl",
-      "bytes": 28863,
-      "sha256": "767c343f5ac3d4b0e994776f5835843ece10d873556e0402c424e3c5393b8619"
+      "bytes": 28882,
+      "sha256": "47ca9cb60f164ba783ae0aab10614797ba9473f9f2f77e8d037408b6fa537699"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORNativeClear.inl",
@@ -595,8 +595,8 @@
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORNativeExecution.inl",
-      "bytes": 33496,
-      "sha256": "2e4b6de5660e6640a49206274ac446fa84252ec5c273c2163df66444a5e44d68"
+      "bytes": 33515,
+      "sha256": "50a57a9d26f58772a395af467ba1147702d77a81f4acda858829488c6e6afb3b"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORNativeExperimentReceipts.inl",
@@ -760,13 +760,13 @@
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORPreparedInputs.inl",
-      "bytes": 3466,
-      "sha256": "c8e32597861ddcb8c6dcad91fff472b1d3086e785116269a1ad7911d7953d5e9"
+      "bytes": 2830,
+      "sha256": "66b050f7d2beefb0cf74814081832d427ddc97ec140b3ced789396bbb1309d94"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORRecoveryDiagnostics.inl",
-      "bytes": 21449,
-      "sha256": "48f3b823a3738bd186cea46b80260f037084d787bf25cc7a20c7601b53326bd8"
+      "bytes": 21468,
+      "sha256": "02796f03236937efb320f64341252f42ae9bf00d9caca546fd6fd6989a5947a4"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORRemote359.inl",
@@ -780,8 +780,8 @@
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORRemote435ReadOnly.inl",
-      "bytes": 85592,
-      "sha256": "a2712f8c1bfe53025b5acd10ff0445e85ea6b93b922d020a089689da982bbd9d"
+      "bytes": 85611,
+      "sha256": "7f728ee3c9b3a3218b903380b715fef35d737f585c2bff3f9e3e2e4916810682"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORReplayAdmission.inl",
@@ -820,8 +820,8 @@
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORSaveSafety.inl",
-      "bytes": 89605,
-      "sha256": "0ae123c208031a3cf0d5dc6f55c592b99666ecc7406ab1dc11d2da2e5ebf8bf0"
+      "bytes": 89684,
+      "sha256": "99a808b9f89b870f413cfe01221c491a57c980c86eb8a3702415d1c69e7fdaa9"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORSelectedSixReadback.inl",
@@ -855,8 +855,8 @@
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORSharedRuntime.inl",
-      "bytes": 21058,
-      "sha256": "0bd528497de0c068ed2c03cdfc98101b21a037332ab65fed9329f91908fd9bdc"
+      "bytes": 21077,
+      "sha256": "dc83f2387940a493d70609ac6bab63a1ed235cf5c68a04b776e0ebc902e923eb"
     },
     {
       "path": "Mod/Source/DOREditor/Private/DORSludgeActualProbe.inl",
@@ -905,13 +905,13 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 4368,
-      "sha256": "73ab99426d75b3a5b81c3a17e976e35ace6ef75de1a1f8071e0ef00c88671dd0"
+      "bytes": 4421,
+      "sha256": "bc58b321128b294e6211a1a2fdba43cf0634fb70e4338dd91e946f6664dac122"
     },
     {
       "path": "README.md",
-      "bytes": 3900,
-      "sha256": "2ebd7054588d6c0db546d37e9398b33f99443a50f91ececa92a7fdc5cf3b37fe"
+      "bytes": 3950,
+      "sha256": "6d10ef6dbe2796634ab15908cc59fe1a463ba389049d7fcd4e69ee3343eab1e6"
     },
     {
       "path": "Scripts/Assert-DORCookReferences.ps1",
@@ -935,8 +935,8 @@
     },
     {
       "path": "Scripts/Build-DORMod.ps1",
-      "bytes": 7322,
-      "sha256": "b887b80a2650c6a02b9123e378cdf61eb452f39c909eb4d9622e0e2f01941848"
+      "bytes": 4748,
+      "sha256": "8ea205cd9e237e825dd40bda015b5492dbaf2167946f7dd8d917cc65daa70f77"
     },
     {
       "path": "Scripts/Build-DORModule.cmd",
@@ -945,8 +945,8 @@
     },
     {
       "path": "Scripts/Build-DORNativeStagePlan.mjs",
-      "bytes": 3864,
-      "sha256": "fd4446a8319a81b125bc598bd835575c76b23bfdec811d72b3970b7b789ccee2"
+      "bytes": 4120,
+      "sha256": "6c60300bef39dfe769560763485366e0a1e1ec9e0ad0c8dfd3f316cca059754b"
     },
     {
       "path": "Scripts/Build-DORWeaponMirrors.ps1",
@@ -965,13 +965,13 @@
     },
     {
       "path": "Scripts/Check-DORGeneration.mjs",
-      "bytes": 1908,
-      "sha256": "d19784bf809336b4c52257e274cac0fb754cb199ae36a05dec08e42cf22fa361"
+      "bytes": 1314,
+      "sha256": "77debc538b5a8a4f615085604d61c38dfd2cb6390fa60d891f008fd418068bfa"
     },
     {
       "path": "Scripts/Check-DORPackage.mjs",
-      "bytes": 2441,
-      "sha256": "cce45b4330515d7bfdd3cbf9bee19912bae68cb55d2c0cc8eb60ebc803ef4943"
+      "bytes": 2357,
+      "sha256": "810a983de6b17916cb3d7a211a8df78521ec0cc2f4743eed776df7ed10780661"
     },
     {
       "path": "Scripts/Check-DORStorageReadback.mjs",
@@ -1000,8 +1000,8 @@
     },
     {
       "path": "Scripts/DOR-BuildEvidence.ps1",
-      "bytes": 3418,
-      "sha256": "1833b606c79a3b8a509d4d1dfbc6d696cd928b6a115ea52cefa1b5d421dd650e"
+      "bytes": 4522,
+      "sha256": "ba756966bc0fe661e5628444a919e1cfbbe18a4173a0ead443aa3d871d5a6640"
     },
     {
       "path": "Scripts/DOR-Paths.ps1",
@@ -1010,8 +1010,8 @@
     },
     {
       "path": "Scripts/DOR-Prepared.ps1",
-      "bytes": 2726,
-      "sha256": "895fea247f22d91e21fcbc77b210cccbeb41624f38e291a873210c3908ba26d9"
+      "bytes": 2946,
+      "sha256": "fbb33d1a849632870a8f6f9e62ed0b119057f515fd3583faf061ea4e22b236ff"
     },
     {
       "path": "Scripts/Generate-DORAssets.cmd",
@@ -1020,8 +1020,8 @@
     },
     {
       "path": "Scripts/Generate-DORAssets.ps1",
-      "bytes": 16181,
-      "sha256": "e867ac705a81a384883d08016e2125b30f35cb174d2b0de7b54560c980d33f9d"
+      "bytes": 16201,
+      "sha256": "3f83eab83ff1562f7d3866352422d230d75b1ae0788515de476996dec8eff0a6"
     },
     {
       "path": "Scripts/Import-DORInputSnapshot.mjs",
@@ -1040,8 +1040,8 @@
     },
     {
       "path": "Scripts/Package-DOR.ps1",
-      "bytes": 2153,
-      "sha256": "78409a10eb6872ca83fd5c02f347a4ec136c6b518893e223e740ab2f73aa637f"
+      "bytes": 2929,
+      "sha256": "c4c19d943a5d842a25adf333fa59a29a3ef73c5ea32acdb14ac21ea55130e314"
     },
     {
       "path": "Scripts/Prepare-DORNativeInputs.mjs",

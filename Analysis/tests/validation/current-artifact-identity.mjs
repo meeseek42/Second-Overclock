@@ -1,5 +1,5 @@
 // Single intentional update point for the accepted current artifact identity.
-export const ACCEPTED_BUILD_TAG = "0.93.15-alpha171-storage-namespace";
+export const ACCEPTED_BUILD_TAG = "0.93.15-alpha172-fast-build-nonrelease";
 export const EXPECTED_PACKAGE_FILENAME =
   `SecondOverclock-${ACCEPTED_BUILD_TAG.slice(ACCEPTED_BUILD_TAG.indexOf("alpha"))}-final.pak`;
 

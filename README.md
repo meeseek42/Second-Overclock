@@ -11,13 +11,13 @@
 本仓库不包含游戏原版资产、Unreal Engine、第三方模板及测试存档，外部输入需由开发者在本地自行准备：
 
 1. [贡献与构建流程 (CONTRIBUTOR-WORKFLOW.md)](Engineering/CONTRIBUTOR-WORKFLOW.md)：目录职责、工具安装、稳定身份及分支构建要求。
-2. [公开输入准备与构建工具链 (PUBLIC-TOOLCHAIN.md)](Engineering/PUBLIC-TOOLCHAIN.md)：从本机原版资料准备输入，生成资产、Cook、核对并打包。
+2. [公开输入准备与构建工具链 (PUBLIC-TOOLCHAIN.md)](Engineering/PUBLIC-TOOLCHAIN.md)：从本机原版资料准备输入，显式生成新版本，再 Cook 并打包。
 3. [工具缺口与支持边界 (TOOL-GAPS.md)](Engineering/TOOL-GAPS.md)：当前可修改范围及尚未封装为统一编辑入口的部分。
 
 ## 构建环境
 
 - **环境要求**：Windows、PowerShell 7、Node.js 22、.NET 8 SDK、Unreal Engine 4.27.2，以及固定版本的兼容 FSD 模板。
-- **构建入口**：新环境请按 `PUBLIC-TOOLCHAIN.md` 的公开准备流程操作；`npm run build:mod` 仅用于旧版输入目录布局，并非新开发者开箱构建命令。
+- **构建入口**：新环境请按 `PUBLIC-TOOLCHAIN.md` 准备输入，并显式使用 `-StartAt Generate`；`Build-DORMod.ps1` 默认从匹配的已生成资产继续 Cook、镜像及打包，缺少前置产物直接停止。
 - **版本标识**：面向玩家的已发布版本为 **0.93.14**；源码中的 `0.93.15-alpha171-storage-namespace` 为目录迁移候选，尚待实机验证。
 
 ## 后续开发计划 (TODO)

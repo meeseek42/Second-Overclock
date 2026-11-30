@@ -194,7 +194,9 @@ struct FDORSafeGraph
     void Compile()
     {
         ValidateReturnPins();
-        FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(BP); FKismetEditorUtilities::CompileBlueprint(BP);
+        // Historical graph-builder API: publish only. Owner/phase barriers below
+        // remain responsible for bytecode, CDO access and final serialization.
+        DORPublishSignature(BP);
     }
 };
 

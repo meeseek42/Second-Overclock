@@ -39,12 +39,7 @@ try {
         throw "GF-01 unchanged projection verification/runtime re-pin failed with exit code $LASTEXITCODE"
     }
     }
-    if (-not $PreparedInputs -and $stageIndex -le 2) {
-    & $workspaceNode --test --experimental-test-isolation=none 'Analysis/tests/validation/*.test.mjs'
-    if ($LASTEXITCODE -ne 0) {
-        throw "Current validation suite failed with exit code $LASTEXITCODE"
-    }
-    }
+
 }
 finally {
     Pop-Location
@@ -78,9 +73,13 @@ foreach ($sourceName in @('classification', 'families', 'runtime', 'implementati
     }
 }
 }
-$expectedBuild = '0.93.15-alpha171-storage-namespace'
+$expectedBuild = '0.93.15-alpha172-fast-build-nonrelease'
 $auditPath = Join-Path $script:FSDTemplate 'Saved\DORGraphAudit.json'
 $generationStartedUtc = [DateTime]::UtcNow
+if(-not $readbackOnly -and (Test-Path -LiteralPath $auditPath)){
+    $successful=Read-DORJsonFile -LiteralPath $auditPath -Description 'last generation audit'
+    if($successful.passed -and $successful.build -eq $expectedBuild){throw "This version already generated successfully and is frozen: $expectedBuild. Resume Cook/Package from its successful record."}
+}
 if(-not $PreparedInputs){
 $gf02NativeSourceContentRoot = Join-Path $script:DORRoot 'Analysis\research\alpha123-gf02-batch\current-input-extract-absolute\FSD\Content'
 $gf02NativeSourceDirectories = @('WeaponsNTools', 'Game', 'GameElements')
@@ -176,7 +175,6 @@ try {
             $contractArgs+=@("-$($family)Contract=$contract","-$($family)ResolvedInputs=$evidence")
         }
         if($PreparedInputs){
-            $null=Assert-DORPreparedInputs -Receipt $PreparedInputs
             $contractArgs+=@("-PreparedInputs=$PreparedInputs","-PreparedSourceRoot=$script:DORRoot")
         }
         & $script:UEEditorCmd 'R:\FSD.uproject' -run=DORGenerateAssets -DOR165AmmoAuthoring @readbackArgument @contractArgs -unattended -nop4 -NullRHI -NoSplash

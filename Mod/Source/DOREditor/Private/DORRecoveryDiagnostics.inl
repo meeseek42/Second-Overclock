@@ -2,7 +2,7 @@
 // participates in save validation, journal publication, or resource release.
 bool BuildDORRecoveryDiagnostics(UBlueprint* Safety,UBlueprint* Master,UBlueprint* Request,UBlueprint* Context,UBlueprint* Proxy,UWidgetBlueprint* Widget)
 {
-    auto* JC=FindFProperty<FObjectProperty>(Safety->GeneratedClass,TEXT("DOR_Journal"))->PropertyClass;
+    auto* JC=FindFProperty<FObjectProperty>(DORSignatureClass(Safety->GeneratedClass),TEXT("DOR_Journal"))->PropertyClass;
     auto* UGC=LoadObject<UClass>(nullptr,TEXT("/Script/SimpleUGC.UGCBlueprintLibrary"));
     auto* Settings=LoadObject<UClass>(nullptr,TEXT("/Script/SimpleUGC.UGCSettings"));if(!UGC||!Settings)return false;
     const auto Characters=MakeStructPinType(FCharacterSave::StaticStruct(),true);

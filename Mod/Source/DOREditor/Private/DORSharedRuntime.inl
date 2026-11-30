@@ -10,7 +10,7 @@ struct FDORBankGraph : FDOR435Graph
 bool BuildSharedRuntimeBank(UBlueprint* Master,UBlueprint* Proxy,UBlueprint* Safety)
 {
     UClass* OC=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.OverclockUpgrade"));
-    UClass* JC=FindFProperty<FObjectProperty>(Safety->GeneratedClass,TEXT("DOR_Journal"))->PropertyClass;
+    UClass* JC=FindFProperty<FObjectProperty>(DORSignatureClass(Safety->GeneratedClass),TEXT("DOR_Journal"))->PropertyClass;
     if(!OC)return false;
     const auto BT=MakeObjectPinType(UOverclockBank::StaticClass()),RT=MakeObjectPinType(OC),VT=MakeObjectPinType(USchematic::StaticClass());
     const auto OT=MakeObjectPinType(AActor::StaticClass()),PT=MakeObjectPinType(APlayerCharacter::StaticClass());

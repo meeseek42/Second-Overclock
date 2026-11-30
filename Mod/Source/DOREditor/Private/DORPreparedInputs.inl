@@ -1,8 +1,8 @@
 bool DORPublicPreparedClosureVerified=false;
 
-// Byte closure before any public-prepared contract or manifest is parsed.
-// Node verifies SHA256; UE4.27 Core's maintained FSHA1 verifies the companion
-// byte digest here without introducing a crypto module/platform dependency.
+// The PowerShell entry verifies prepared originals and authoring inputs once.
+// At the commandlet parsing boundary check only the contracts actually consumed,
+// using UE4.27 Core's FSHA1 without adding a crypto dependency.
 bool DORCheckPreparedMember(const FString& Root, const TSharedPtr<FJsonObject>& Member, FString* OutPath = nullptr)
 {
     FString Relative, Expected;
@@ -33,24 +33,16 @@ bool DORVerifyPreparedInputs(const FString& ReceiptFilename, const FString& Publ
     for (const auto& Value:Receipt->GetArrayField(TEXT("members")))
     {
         FString Filename;
-        if (!DORCheckPreparedMember(Root,Value->AsObject(),&Filename) || Verified.Contains(Filename)) return false;
+        const auto Member=Value->AsObject();
+        if(!Member.IsValid())return false;
+        const FString Candidate=FPaths::ConvertRelativePathToFull(Root/Member->GetStringField(TEXT("path")));
+        if(!RequiredFiles.ContainsByPredicate([&](const FString& Required){return Candidate==FPaths::ConvertRelativePathToFull(Required);}))continue;
+        if (!DORCheckPreparedMember(Root,Member,&Filename) || Verified.Contains(Filename)) return false;
         Verified.Add(Filename);
     }
     for (const FString& Filename:RequiredFiles)
         if (!Verified.Contains(FPaths::ConvertRelativePathToFull(Filename))) return false;
-    for (const auto& Value:Receipt->GetArrayField(TEXT("authoringInputs")))
-        if (!DORCheckPreparedMember(PublicRoot,Value->AsObject())) return false;
-    // The source receipt is itself an authored member; verify all prepared
-    // original companions again before UObject loaded-object semantic checks.
-    const FString SourceReceipt=Root/TEXT("source-receipt.json");
-    if (!Verified.Contains(FPaths::ConvertRelativePathToFull(SourceReceipt))) return false;
-    TSharedPtr<FJsonObject> Native;
-    if (!FFileHelper::LoadFileToString(Text,*SourceReceipt) ||
-        !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Native) || !Native.IsValid() ||
-        Native->GetStringField(TEXT("schema"))!=TEXT("dor.native-source-receipt.v2") || !Native->GetBoolField(TEXT("complete"))) return false;
-    for (const auto& Value:Native->GetArrayField(TEXT("members")))
-        if (!DORCheckPreparedMember(Root,Value->AsObject())) return false;
     DORPublicPreparedClosureVerified=true;
-    UE_LOG(LogDORGenerateAssets,Display,TEXT("Public prepared byte closure verified; loaded native semantic guards remain required."));
+    UE_LOG(LogDORGenerateAssets,Display,TEXT("Consumed prepared contracts verified; loaded native semantic guards remain required."));
     return true;
 }

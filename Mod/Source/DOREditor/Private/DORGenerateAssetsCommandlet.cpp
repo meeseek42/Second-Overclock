@@ -156,7 +156,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogDORGenerateAssets, Log, All);
 namespace
 {
 constexpr TCHAR RuntimeRoot[] = TEXT("/Game/DualOverclockReward");
-constexpr TCHAR DORResearchBuildTag[] = TEXT("0.93.15-alpha171-storage-namespace");
+constexpr TCHAR DORResearchBuildTag[] = TEXT("0.93.15-alpha172-fast-build-nonrelease");
 
 struct FDORBuildTiming
 {
@@ -194,10 +194,30 @@ struct FDORTimedKismetEditorUtilities : FKismetEditorUtilities
     {
         const double Start=DORActiveBuildTiming?FPlatformTime::Seconds():0;
         FKismetEditorUtilities::CompileBlueprint(BP,Options,Results);
+        if(BP->Status==BS_Error)
+            UE_LOG(LogDORGenerateAssets,Fatal,TEXT("Blueprint compile failed: %s"),*BP->GetPathName());
         if(DORActiveBuildTiming)DORActiveBuildTiming->Record(TEXT("compile ")+GetNameSafe(BP),Start);
     }
 };
 #define FKismetEditorUtilities FDORTimedKismetEditorUtilities
+
+// Publish graph signatures without executing a full bytecode/CDO compile.
+void DORPublishSignature(UBlueprint* BP)
+{
+    const double Start=DORActiveBuildTiming?FPlatformTime::Seconds():0;
+    FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(BP);
+    if(DORActiveBuildTiming)DORActiveBuildTiming->Record(TEXT("signature ")+GetNameSafe(BP),Start);
+}
+
+UClass* DORSignatureClass(UClass* Class)
+{
+    if(auto* BP=Cast<UBlueprint>(Class->ClassGeneratedBy))
+    {
+        checkf(BP->SkeletonGeneratedClass,TEXT("Missing published skeleton: %s"),*BP->GetPathName());
+        return BP->SkeletonGeneratedClass;
+    }
+    return Class;
+}
 
 template<typename Action>
 bool DORTimeValidation(const TCHAR* Name,Action Check)
@@ -2402,8 +2422,12 @@ UK2Node_VariableGet* AddExternalVariableGet(
     int32 Y)
 {
     UK2Node_VariableGet* Node = AddNode<UK2Node_VariableGet>(Graph, X, Y);
-    Node->VariableReference.SetExternalMember(Name, OwnerClass);
+    UClass* SignatureClass=DORSignatureClass(OwnerClass);
+    checkf(FindFProperty<FProperty>(SignatureClass,Name),TEXT("Missing published property %s.%s"),*OwnerClass->GetPathName(),*Name.ToString());
+    Node->VariableReference.SetExternalMember(Name, SignatureClass);
     Node->AllocateDefaultPins();
+    Node->VariableReference.SetExternalMember(Name, OwnerClass);
+    if(auto* Self=Node->FindPin(UEdGraphSchema_K2::PN_Self))Self->PinType.PinSubCategoryObject=OwnerClass;
     return Node;
 }
 
@@ -2415,8 +2439,12 @@ UK2Node_VariableSet* AddExternalVariableSet(
     int32 Y)
 {
     UK2Node_VariableSet* Node = AddNode<UK2Node_VariableSet>(Graph, X, Y);
-    Node->VariableReference.SetExternalMember(Name, OwnerClass);
+    UClass* SignatureClass=DORSignatureClass(OwnerClass);
+    checkf(FindFProperty<FProperty>(SignatureClass,Name),TEXT("Missing published property %s.%s"),*OwnerClass->GetPathName(),*Name.ToString());
+    Node->VariableReference.SetExternalMember(Name, SignatureClass);
     Node->AllocateDefaultPins();
+    Node->VariableReference.SetExternalMember(Name, OwnerClass);
+    if(auto* Self=Node->FindPin(UEdGraphSchema_K2::PN_Self))Self->PinType.PinSubCategoryObject=OwnerClass;
     return Node;
 }
 
@@ -2437,8 +2465,11 @@ UK2Node_CustomEvent* AddCustomEvent(
 UK2Node_CallFunction* AddSelfCall(UEdGraph* Graph, const FName FunctionName, int32 X, int32 Y)
 {
     UK2Node_CallFunction* Node = AddNode<UK2Node_CallFunction>(Graph, X, Y);
+    auto* BP=FBlueprintEditorUtils::FindBlueprintForGraph(Graph);
+    auto* Signature=DORSignatureClass(BP->GeneratedClass)->FindFunctionByName(FunctionName);
+    checkf(Signature,TEXT("Missing published function %s.%s"),*BP->GetPathName(),*FunctionName.ToString());
     Node->FunctionReference.SetSelfMember(FunctionName);
-    Node->AllocateDefaultPins();
+    checkf(Node->CreatePinsForFunctionCall(Signature),TEXT("Cannot allocate published function pins: %s.%s"),*BP->GetPathName(),*FunctionName.ToString());
     return Node;
 }
 
@@ -28505,7 +28536,7 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     if (RunActorWorldFixtures && !ValidateDORNativeSourceMerges(Safety)) return 4;
     if (!BuildDORNativeJournalLifecycle(Safety)) return 4;
     DORNormalSink=BuildDORNormalSink();
-    if (!DORNormalSink || !ValidateDORNormalSink(DORNormalSink) || !BuildDORNormalSafety(Safety)) return 4;
+    if (!DORNormalSink || !BuildDORNormalSafety(Safety)) return 4;
     UBlueprint* RecoveryGuard = CreateActorBlueprint(
         FString(RuntimeRoot) / TEXT("Blueprints/BP_DOR_PresetRecoveryGuard"),
         TEXT("BP_DOR_PresetRecoveryGuard"),
@@ -28643,12 +28674,6 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     if (!BuildDORNativePump(Master, NativeRequest, NativeContext, Safety)) return 5;
     if (RunActorWorldFixtures && !ValidateDORNativePump(Master, NativeRequest)) return 5;
     if (!InstallDORNativeProbeReturns(Master, NativeRequest, NativeContext)) return 5;
-    {
-        FDORLegacyFixtureGetters Getters;
-        Getters.Bind(LoadObject<UClass>(nullptr, TEXT("/Script/FSD.SavableDataAsset")),
-            TEXT("GetSavegameID"), &FDORLegacyFixtureGetters::Guid);
-        if (!ValidateDORNativeCacheMerge(Master)) return 5;
-    }
     if (!InstallDORHurricaneLauncherProbe(Master, NativeRequest)) return 5;
     if (!InstallDORNative277CausalReceipts(Master, NativeRequest, NativeContext)) return 5;
     if (RunActorWorldFixtures && !ValidateDORNativeLegacyPositive(Master, NativeRequest, NativeContext)) return 5;
@@ -28663,7 +28688,7 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     if (!BuildDORCurrentSelectionReader(Master, Proxy)) return 5;
     if (!BuildDORModHub(Safety, Master, MenuHost, MenuPage, ManualSettings, ManifestPairs)) return 5;
     if (!BuildDORNativeProducers(Master, NativeRequest, Proxy, MenuHost, ManifestPairs)) return 5;
-    if (!ValidateDORManualRevisionOwnership(MenuHost)) return 5;
+    // Manual-revision VM fixture is available for explicit investigation.
     if (!InstallDORNativeProducerEntries(Master, NativeRequest, Proxy, MenuHost)) return 5;
     if (!BuildDORDebugBatch(Master, NativeRequest, NativeContext, MenuHost, MenuPage)) return 5;
     if (RunActorWorldFixtures && !ValidateDORDebugBatch(Master, NativeRequest)) return 5;

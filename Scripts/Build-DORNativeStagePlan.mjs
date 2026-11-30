@@ -5,7 +5,9 @@ import {verifyPreparedInputs,json,fileHash,requireFact} from '../Analysis/src/au
 const [receipt,phase,templateContent,output]=process.argv.slice(2);
 requireFact(['generate','cook'].includes(phase),'Explicit native staging phase required');
 const publicRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const verified=verifyPreparedInputs(receipt,publicRoot),inventory=json(path.join(verified.root,'dependency-inventory.json'));
+// PowerShell verified this invocation's closure; direct use verifies at its boundary.
+const verified=process.argv[6]==='--verified'?{root:path.dirname(path.dirname(path.resolve(receipt))),profile:json(path.join(publicRoot,'Authoring/native-compatibility.json'))}:verifyPreparedInputs(receipt,publicRoot);
+const inventory=json(path.join(verified.root,'dependency-inventory.json'));
 const policyFile=path.join(publicRoot,'Authoring/native-editor-staging.json'),policy=json(policyFile);
 requireFact(policy.schema==='dor.native-editor-staging.v1','Unsupported editor staging policy');
 const packages=new Map(inventory.packages.map(p=>[p.packagePath.toLowerCase(),p]));

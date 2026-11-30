@@ -57,8 +57,8 @@ function maintainedFiles(root) {
     const name=relative+'/'+item.name;if(item.isDirectory())visit(name);else out.push(name);
   }}
   visit('Authoring');
-  for(const dir of ['Analysis/src/runtime','Analysis/src/authoring','Mod/Source/DOREditor'])visit(dir);
-  for(const name of ['Analysis/data/manual/numeric-stack-policy.json','Analysis/data/manual/high-load-policy.json','Analysis/data/manual/pair-overrides.json','Analysis/data/manual/implementation-overrides.json','Analysis/config/weapon-mirrors.vertical.json','Mod/Generated/display-overrides.json','Scripts/Generate-DORAssets.ps1','Scripts/Cook-DORAssets.ps1','Scripts/Build-DORWeaponMirrors.ps1','Scripts/DOR-Prepared.ps1','Scripts/Build-DORNativeStagePlan.mjs','Scripts/Build-DORAuthoring.mjs','Scripts/Prepare-DORNativeInputs.mjs'])out.push(name);
+  for(const dir of ['Analysis/src/runtime','Analysis/src/authoring'])visit(dir);
+  for(const name of ['Analysis/data/manual/numeric-stack-policy.json','Analysis/data/manual/high-load-policy.json','Analysis/data/manual/pair-overrides.json','Analysis/data/manual/implementation-overrides.json','Mod/Generated/display-overrides.json'])out.push(name);
   return [...new Set(out)].sort();
 }
 export function buildAuthoring({sourceReceipt,publicRoot=projectDir}) {

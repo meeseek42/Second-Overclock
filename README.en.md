@@ -17,7 +17,7 @@ This repository does not include original game assets, Unreal Engine, third-part
 ## Build environment
 
 - **Requirements:** Windows, PowerShell 7, Node.js 22, .NET 8 SDK, Unreal Engine 4.27.2, and a compatible FSD template at the pinned version.
-- **Build entry point:** For a new environment, follow the public preparation route in `PUBLIC-TOOLCHAIN.md`. `npm run build:mod` is for the legacy input directory layout, not a fresh-setup build command.
+- **Build entry point:** For a new environment, prepare inputs through `PUBLIC-TOOLCHAIN.md` and explicitly select `-StartAt Generate`. `Build-DORMod.ps1` defaults to Cook, Mirror and Package from matching saved assets; missing prerequisites stop the build.
 - **Version identities:** The published player version is **0.93.14**. The source tag `0.93.15-alpha171-storage-namespace` is a storage migration candidate awaiting game testing.
 
 ## Development plans (TODO)

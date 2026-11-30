@@ -25,7 +25,7 @@ struct FDORBankJournalGraph : FDORSourceGraph
 
 bool BuildDORNativeBankJournal(UBlueprint* Safety,UBlueprint* Master,UBlueprint* Request,const TArray<TSharedPtr<FJsonObject>>& Rows)
 {
-    auto* Journal=FindFProperty<FObjectProperty>(Safety->GeneratedClass,TEXT("DOR_Journal"))->PropertyClass;
+    auto* Journal=FindFProperty<FObjectProperty>(DORSignatureClass(Safety->GeneratedClass),TEXT("DOR_Journal"))->PropertyClass;
     auto* Root=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.OverclockUpgrade"));if(!Root)return false;
     auto Strings=MakeStringPinType();Strings.ContainerType=EPinContainerType::Array;
     auto Bits=MakeBoolPinType();Bits.ContainerType=EPinContainerType::Array;
@@ -134,7 +134,7 @@ bool BuildDORNativeBankJournal(UBlueprint* Safety,UBlueprint* Master,UBlueprint*
 
 bool InstallDORNativeBankJournal(UBlueprint* Safety,UBlueprint* Master,UBlueprint* Request)
 {
-    auto* Journal=FindFProperty<FObjectProperty>(Safety->GeneratedClass,TEXT("DOR_Journal"))->PropertyClass;
+    auto* Journal=FindFProperty<FObjectProperty>(DORSignatureClass(Safety->GeneratedClass),TEXT("DOR_Journal"))->PropertyClass;
     auto Result=[&](UEdGraph* G,bool Value){auto* N=AddNode<UK2Node_FunctionResult>(G,0,-9000);N->FunctionReference=FindFunctionEntry(G)->FunctionReference;N->AllocateDefaultPins();auto* P=FindPin(N,TEXT("ReturnValue"));if(!P){P=N->CreateUserDefinedPin(TEXT("ReturnValue"),MakeBoolPinType(),EGPD_Input);const auto Old=P->PinName;P->PinName=TEXT("ReturnValue");for(auto& V:N->UserDefinedPins)if(V->PinName==Old)V->PinName=TEXT("ReturnValue");}P->DefaultValue=Value?TEXT("true"):TEXT("false");return N;};
     auto Guard=[&](UEdGraph* G,UEdGraphPin* Before,UK2Node_CallFunction* Call)
     {const auto Incoming=Before->LinkedTo;Before->BreakAllPinLinks();for(auto* P:Incoming)Connect(P,Call->GetExecPin());auto* Gate=AddNode<UK2Node_IfThenElse>(G,0,-8800);Gate->AllocateDefaultPins();Connect(Call->GetThenPin(),Gate->GetExecPin());Connect(Call->GetReturnValuePin(),Gate->GetConditionPin());Connect(Gate->GetThenPin(),Before);Connect(Gate->GetElsePin(),FindPin(Result(G,false),UEdGraphSchema_K2::PN_Execute));};

@@ -1,4 +1,4 @@
-param([string]$PreparedInputs,[string]$OutputDirectory,[string]$StagingDirectory)
+param([string]$PreparedInputs,[string]$OutputDirectory,[string]$StagingDirectory,[string]$EvidenceDirectory)
 . (Join-Path $PSScriptRoot 'DOR-Paths.ps1')
 
 if($PreparedInputs){
@@ -14,7 +14,8 @@ $staging = if($StagingDirectory){[IO.Path]::GetFullPath($StagingDirectory)}else{
 $builds = if($OutputDirectory){[IO.Path]::GetFullPath($OutputDirectory)}else{Join-Path $script:DORRoot 'Builds'}
 $responseFile = Join-Path $staging 'DOR-pak-response.txt'
 # Historical diagnostics artifact is retained and must never be overwritten: DualOverclockReward-alpha86-apply001-diagnostics.pak
-$pakFile = Join-Path $builds 'SecondOverclock-alpha171-storage-namespace-final.pak'
+$buildTag='0.93.15-alpha172-fast-build-nonrelease'
+$pakFile = Join-Path $builds 'SecondOverclock-alpha172-fast-build-nonrelease-final.pak'
 New-Item -ItemType Directory -Path $staging -Force | Out-Null
 New-Item -ItemType Directory -Path $builds -Force | Out-Null
 if (Test-Path -LiteralPath $pakFile) {
@@ -38,4 +39,13 @@ if ($LASTEXITCODE -ne 0) {
     throw "UnrealPak failed with exit code $LASTEXITCODE"
 }
 Assert-DORPath -LiteralPath $pakFile -Description 'DOR pak'
-Write-Host "SecondOverclock pak created: $pakFile"
+if(-not $EvidenceDirectory){$EvidenceDirectory=$staging}
+New-Item -ItemType Directory -Path $EvidenceDirectory -Force | Out-Null
+Copy-Item -LiteralPath $responseFile -Destination (Join-Path $EvidenceDirectory 'pak-response.txt')
+foreach($action in @('Test','List')){
+    & $script:UnrealPak $pakFile "-$action" *> (Join-Path $EvidenceDirectory "pak-$($action.ToLowerInvariant()).log")
+    if($LASTEXITCODE -ne 0){throw "UnrealPak $action failed with exit code $LASTEXITCODE"}
+}
+& $script:NodeExecutable (Join-Path $PSScriptRoot 'Check-DORPackage.mjs') $pakFile $EvidenceDirectory $buildTag
+if($LASTEXITCODE -ne 0){throw 'Package member/build identity validation failed.'}
+Write-Host "SecondOverclock pak created and checked: $pakFile"

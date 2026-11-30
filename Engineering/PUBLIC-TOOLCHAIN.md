@@ -37,7 +37,7 @@ The adapter retains native amounts3/1 and computed selection4, then emits effect
 
 `runtime-base.json` retains all456 ordered descriptors, including seven non-recipe rows and259 mechanism metadata. Recipe numeric arrays are rebuilt through the existing overlays. The authoring receipt binds actual inputs, prepared source receipt, contracts/evidence, runtime outputs and generator/adapter source. Native evidence distinguishes actual EXE provenance from the recipe's historical expectation basis. Neither value is substituted for the other.
 
-Generate, Cook, Mirror and Build-Mod accept explicit `-PreparedInputs <.../authoring/prepared-inputs.json>`. Generate uses the prepared contracts/evidence/runtime, and Generate/Cook stage only phase-selected inventoried native files with conflict refusal and cleanup of newly staged files. The full original provenance cache is retained. Mirror uses the prepared DRAK triple. The commandlet verifies bytes before contract parsing, then retains actual loaded-object semantic guards. Node checks SHA256 and UE4.27 Core checks companion SHA1 byte digests. Both Generate and Cook retain `-DOR165AmmoAuthoring`; all23 world/Actor fixtures remain skipped.
+Generate, Cook, Mirror and Build-Mod accept explicit `-PreparedInputs <.../authoring/prepared-inputs.json>`. Generate uses the prepared contracts/evidence/runtime, and Generate/Cook stage only phase-selected inventoried native files with conflict refusal and cleanup of newly staged files. The full original provenance cache is retained. Mirror uses the prepared DRAK triple. Prepared inputs are verified once per PowerShell invocation and shared by its stages; direct stage calls verify at their own boundary. Actual loaded-object semantic guards remain. Both Generate and Cook retain `-DOR165AmmoAuthoring`; all23 world/Actor fixtures remain skipped.
 
 ## Clean build and maintained evidence route
 
@@ -46,18 +46,33 @@ The independently fetched `DRG-Modding/FSD-Template` commit `15fef14b2c20ce25d11
 ```powershell
 # Obtain the upstream checkout independently, at the exact commit above.
 .\Scripts\Initialize-DORBuildTemplate.ps1 -TemplateDirectory <template> -ReceiptPath .local/template-receipt.json
-.\Scripts\Build-DORMod.ps1 -PreparedInputs <prepared/authoring/prepared-inputs.json> -EvidenceDirectory .local/build/<unique-run> -OutputDirectory .local/build/<unique-run>/artifacts
+.\Scripts\Build-DORMod.ps1 -PreparedInputs <prepared/authoring/prepared-inputs.json> -EvidenceDirectory .local/build/<unique-run> -StartAt Generate
+# Resume the same successful generation:
+.\Scripts\Build-DORMod.ps1 -PreparedInputs <prepared/authoring/prepared-inputs.json> -EvidenceDirectory .local/build/<unique-run>
+# Package only; this never calls Generate, Cook or Mirror:
+.\Scripts\Build-DORMod.ps1 -PreparedInputs <prepared/authoring/prepared-inputs.json> -EvidenceDirectory .local/build/<unique-run> -StartAt Package
 ```
 
-Configure the same template with Setup-DORTools. Initialization verifies pinned source/plugin inputs and DOREditor-only integration. Reuse permits only declared compiler-generated Win64 editor binary/module/target overlays, whose identities are recorded; other tracked changes reject. The legacy route remains available without PreparedInputs.
+Configure the same template with Setup-DORTools. Initialization verifies pinned source/plugin inputs and DOREditor-only integration. Reuse permits only declared compiler-generated Win64 editor binary/module/target overlays, whose identities are recorded; other tracked changes reject. Build-DORMod requires PreparedInputs. Individual legacy stage scripts remain available for their existing input layout.
 
 `Authoring/native-editor-staging.json` assigns canonical packages to Generate, Cook, mirror-only, runtime-reference-only or provenance-only ownership. The observed preparation retained5,828 packages /11,725 original members. Generate selects833 packages /1,666 members; Cook selects71 /142. This reproduces the editor consumers without mounting the entire cooked hard-import closure. Eight MicroMissile projectile/curve seeds and explicit copied Cryo particle/audio dependencies remain. Runtime VFX imports/assets are not rewritten, substituted or generically filtered by extension. All selected bytes are receipt-backed originals. Missing Niagara warnings can occur as in the established editor route; the resulting Hurricane children retain their original superclass/CDO and copied movement fields. Readback additionally compares those serialized parent identities and copied component templates, including Cryo.
 
 Prepared authoring includes the maintained `display-overrides.json` beside its manifest; receipt and early preflight verify exact source bytes. The static generator input inventory found12 required prepared inputs and no other adjacent configuration input. Generation and Cook both retain `-DOR165AmmoAuthoring`; all23 world/Actor fixtures remain skipped.
 
-Build-Mod performs normal full Generate with compile timing, count/audit closure, saved readback, frozen source/runtime/generated inventories, one Cook with reference checks, Mirror, final cooked readback and exact package member/byte verification. Resume points `SavedReadback`, `Cook`, `CookedReadback` and `Package` preserve preceding evidence and require applicable current byte/frozen-input checks; they avoid repeating a successful expensive phase after a validation-tool repair. `-BaselineEvidenceDirectory`, `-BaselineBuildTag` and `-BaselineManifestHash` enable saved-to-saved and cooked-to-cooked comparison. Baseline captures are optional external evidence, not normal build prerequisites.
+Build-DORMod defaults to **Cook → Mirror → Package** from matching saved assets. A new source batch requires explicit `-StartAt Generate` and a fresh evidence directory. The generation success record (`pre-cook-inputs.json`) freezes generator/runtime identities and the saved output inventory immediately after generation. It also records successful Cook/Mirror input and output identities. Resume validates applicable inputs once at entry; missing or stale prerequisites stop with a named action. It never generates or cooks as a fallback. A successful version is frozen: report/validation repairs resume from it, and nonfatal source issues wait for the next functional batch and a new build tag.
 
-Readback compares emitted signatures/flags, resolved calls, statement destinations, native/CDO defaults, struct schemas and focused inheritance/templates. Compiler-generated localization/struct/latent identities are decoded by their exact serialized roles, retaining text, field schema, latent linkage and identity reuse relationships. Context skip sizes are verified against the decoded expression size; ubergraph entry offsets resolve to statement targets. Exact supplied build/manifest identities and declared numeric overrides are the only authored differences normalized. Original rejected reports and frozen-input repair records remain evidence; arbitrary GUIDs, numbers and properties are not ignored.
+The default route omits whole-project saved/cooked readback, containment baseline comparisons, historical Node test sweeps, normal-sink VM fixtures and whole-PAK copy/extract byte comparisons. Actual C++/Blueprint compilation, saving, Cook errors, the two known Cook reference checks, UnrealPak create/test/list, required entries, the current cooked build literal and final PAK SHA256 remain. Timing output is informational; historical compile/save counts are not acceptance gates.
+
+Graph builders publish skeleton signatures for later graphs; full owner/phase compilation remains before executable/CDO use, generated-class parent creation and final serialization. External field/call pin allocation uses current signatures while preserving generated-class/member identities. Skeleton publication counts/time are separate from full compile timing. The scheduling change awaits the next planned generation; no speed or generated-asset equivalence result is claimed yet.
+
+Deep serialized inspection remains explicit and standalone:
+
+```powershell
+.\Scripts\Read-DORBuild.ps1 -AssetRoot <saved-or-cooked-DualOverclockReward> -EvidenceDirectory <inspection-output> -BuildTag <build> -Kind saved
+node Scripts/Check-DORBuildReadback.mjs saved <inspection-output/saved-inspect> <build> <inspection-output> <prepared/authoring/prepared-inputs.json>
+```
+
+Use `-Kind cooked` and `cooked` for cooked output. The Node checker optionally accepts the same-kind baseline directory, baseline build tag and baseline manifest hash as its final three arguments. This inspection is not a normal build prerequisite.
 
 ## Observed nonrelease proof
 
@@ -67,6 +82,6 @@ Saved and cooked readbacks each cover1,203 assets and ten containment groups, wi
 
 The delivered public recipe has the override removed and baseline authoring rebuilt. That restored baseline was not regenerated through UE again. Editor/build evidence does not claim Shipping gameplay execution. No game test is needed solely for compile-scheduling equivalence.
 
-## Current namespace work
+## Current source batch
 
-The current source tag is `0.93.15-alpha171-storage-namespace`; the Alpha170 evidence above remains historical build-tool proof. See [storage boundaries and migration](STORAGE-NAMESPACE.md). The normal route now retains one additional explicitly compiled profile-slot service; expected compile total is1,296 (Safety186, Master443), with all prior saves/audits retained. Current candidate build/game validation is reported separately and is not implied by the earlier Alpha170 results.
+The current source tag is `0.93.15-alpha172-fast-build-nonrelease`. Alpha171 source, saved/cooked assets and its existing PAK remain frozen; they do not implement the Alpha172 source edits and cannot satisfy its input identity. See [storage boundaries and migration](STORAGE-NAMESPACE.md) for the Alpha171 behavior, still awaiting game testing. Alpha170 timings above remain historical evidence. No Alpha172 generation or Cook has run for this optimization task.

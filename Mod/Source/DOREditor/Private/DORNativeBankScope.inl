@@ -4,7 +4,7 @@ bool BuildDORNativeBankScope(UBlueprint* Master,UBlueprint* Request,UBlueprint* 
 {
     UClass* RootClass=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.OverclockUpgrade"));
     if(!RootClass)return false;
-    UClass* JournalClass=FindFProperty<FObjectProperty>(Safety->GeneratedClass,TEXT("DOR_Journal"))->PropertyClass;
+    UClass* JournalClass=FindFProperty<FObjectProperty>(DORSignatureClass(Safety->GeneratedClass),TEXT("DOR_Journal"))->PropertyClass;
     const auto Banks=MakeObjectPinType(UOverclockBank::StaticClass(),true),Roots=MakeObjectPinType(RootClass,true),Values=MakeObjectPinType(USchematic::StaticClass(),true);
     const auto MapType=MakeOverclockBankMapPinType(RootClass,USchematic::StaticClass());
     auto Bits=MakeBoolPinType();Bits.ContainerType=EPinContainerType::Array;
