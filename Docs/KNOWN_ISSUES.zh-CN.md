@@ -45,4 +45,4 @@
 2. 更新到当前正式包，在空间站使用 `ModHub → Maintenance → 清理并停用` 清除本 Mod 记录（切勿反复锻造试验）。
 3. 将清理前后的现象、日志和必要的存档副本发给作者。
 
-如果游戏或 ModHub 无法开启，可在受影响槽位的副本上使用 [Windows 离线存档清理工具](../Tools/OfflineSaveCleanup/README.md)。
+如果游戏或 ModHub 无法开启，可用 [Windows 离线存档清理工具](../Tools/OfflineSaveCleanup/README.md) 预览受影响槽位并生成清理副本。

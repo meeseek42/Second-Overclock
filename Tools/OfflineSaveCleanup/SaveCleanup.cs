@@ -484,6 +484,11 @@ namespace SecondOverclock
 
         public static void WriteNew(CleanupResult result, string path)
         {
+            WriteNew(result, path, false);
+        }
+
+        public static void WriteNew(CleanupResult result, string path, bool createRecoveryFolder)
+        {
             Require(result.Total > 0, "No supported Second Overclock changes were found.");
             path = Path.GetFullPath(path);
             Require(String.Equals(Path.GetExtension(path), ".sav", StringComparison.OrdinalIgnoreCase),
@@ -492,11 +497,14 @@ namespace SecondOverclock
             for (DirectoryInfo part = directory; part != null; part = part.Parent)
             {
                 string name = part.Name.ToUpperInvariant();
-                Require(part.Exists && (part.Attributes & FileAttributes.ReparsePoint) == 0 &&
+                bool safeDirectory = part.Exists ? (part.Attributes & FileAttributes.ReparsePoint) == 0 :
+                    createRecoveryFolder && part == directory && name == "SECONDOVERCLOCK-RECOVERY";
+                Require(safeDirectory &&
                     name != "SAVEGAMES" && name != "STEAMAPPS" && name != "USERDATA" && name != "WGS",
                     "Choose an existing local folder outside the game and cloud save directories.");
             }
             Require(!File.Exists(path) && !Directory.Exists(path), "The output already exists.");
+            if (!directory.Exists) directory.Create();
             string temporary = Path.Combine(directory.FullName, ".second-overclock-" + Guid.NewGuid().ToString("N") + ".tmp");
             bool created = false;
             try

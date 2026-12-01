@@ -145,3 +145,92 @@ test('offline cleanup does not produce partial recovery for unknown placement, n
   assert.deepEqual(fs.readFileSync(input), dirty);
   assert.equal(fs.existsSync(output), false);
 });
+
+test('Steam discovery previews the newest local slot and writes a dated copy only on confirmation', { skip }, t => {
+  const folder = temp(t);
+  const steamRoot = path.join(folder, 'Steam');
+  const secondLibrary = path.join(folder, '独立 [Steam] Library');
+  const legacyLibrary = path.join(folder, 'Legacy Steam Library');
+  const localAppData = path.join(folder, 'Local');
+  const recovery = path.join(localAppData, 'SecondOverclock-Recovery');
+  fs.mkdirSync(localAppData);
+  fs.mkdirSync(path.join(steamRoot, 'steamapps'), { recursive: true });
+  fs.writeFileSync(path.join(steamRoot, 'steamapps', 'libraryfolders.vdf'), `
+    "libraryfolders"
+    {
+      "0" { "path" ${JSON.stringify(steamRoot)} "apps" { "548430" "42" } }
+      "1" { "path" ${JSON.stringify(secondLibrary)} "apps" { "548430" "42" } }
+      "2" ${JSON.stringify(legacyLibrary)}
+    }
+  `);
+  function saveDirectory(library, installName) {
+    const steamapps = path.join(library, 'steamapps');
+    const saves = path.join(steamapps, 'common', installName, 'FSD', 'Saved', 'SaveGames');
+    fs.mkdirSync(saves, { recursive: true });
+    fs.writeFileSync(path.join(steamapps, 'appmanifest_548430.acf'),
+      `"AppState" { "appid" "548430" "installdir" "${installName}" }`);
+    return saves;
+  }
+  const first = saveDirectory(secondLibrary, 'DRG Custom');
+  const second = saveDirectory(legacyLibrary, 'DRG Older');
+  const newestName = '11111111111111111_Player_Slot_sandbox.sav';
+  const mainName = '22222222222222222_Player.sav';
+  const nested = path.join(first, 'Mods');
+  const cloud = path.join(steamRoot, 'userdata', '548430', 'remote');
+  fs.mkdirSync(nested);
+  fs.mkdirSync(cloud, { recursive: true });
+  const ignored = [
+    path.join(first, '11111111111111111_Player_Slot_sandbox_ExternalBackup_1.sav'),
+    path.join(first, '11111111111111111_Backup_1.sav'),
+    path.join(nested, '33333333333333333_Player.sav'),
+    path.join(cloud, '44444444444444444_Player.sav'),
+  ];
+  const newest = path.join(first, newestName);
+  const main = path.join(second, mainName);
+  const dirty = makeSave(true);
+  for (const [file, day] of [[newest, 2], [main, 1], ...ignored.map(file => [file, 3])]) {
+    fs.writeFileSync(file, dirty);
+    const time = new Date(Date.UTC(2026, 10, day));
+    fs.utimesSync(file, time, time);
+  }
+  for (const name of [launcher, 'SaveCleanup.cs', 'identities.txt']) fs.copyFileSync(path.join(tool, name), path.join(folder, name));
+  const discovery = 'Find-SteamPlayerSaves.ps1';
+  const functions = fs.readFileSync(path.join(tool, discovery), 'utf8');
+  fs.writeFileSync(path.join(folder, discovery), functions + '\nfunction Get-SteamRoots { $env:DOR_TEST_STEAM }\n');
+  function interact(lines, steam = steamRoot) {
+    const result = spawnSync(powershell, ['-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+      '-File', path.join(folder, launcher), '-Interactive'], {
+      env: { ...process.env, LOCALAPPDATA: localAppData, DOR_TEST_STEAM: steam },
+      input: lines.join('\r\n') + '\r\n', encoding: 'utf8', timeout: 30_000,
+    });
+    if (result.error) throw result.error;
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    return result.stdout;
+  }
+  const preview = interact(['', '']);
+  assert.match(preview, /\[1\].+11111111111111111_Player_Slot_sandbox\.sav/);
+  assert.match(preview, /\[2\].+22222222222222222_Player\.sav/);
+  assert.match(preview, /Previewing .+11111111111111111_Player_Slot_sandbox\.sav/);
+  assert.match(preview, /Preview finished\. No file written/);
+  assert.doesNotMatch(preview, /ExternalBackup|_Backup|33333333333333333|44444444444444444/);
+  assert.equal(fs.existsSync(recovery), false);
+
+  const written = interact(['2', 'WRITE']);
+  assert.match(written, /Previewing .+22222222222222222_Player\.sav/);
+  assert.match(written, /Cleaned copy written and verified/);
+  const outputs = fs.readdirSync(recovery);
+  assert.equal(outputs.length, 1);
+  assert.match(outputs[0], /^22222222222222222_Player\.second-overclock-cleaned-\d{8}-\d{6}-\d{3}\.sav$/);
+  assert.deepEqual(fs.readFileSync(path.join(recovery, outputs[0])), makeSave(false));
+  assert.deepEqual(fs.readFileSync(newest), dirty);
+  assert.deepEqual(fs.readFileSync(main), dirty);
+
+  // A missing Steam registry location/library file leaves manual selection available.
+  const manual = path.join(folder, 'manual.sav');
+  const custom = path.join(folder, 'custom.sav');
+  fs.writeFileSync(manual, dirty);
+  const customWrite = interact([manual, 'WRITE AS', custom], path.join(folder, 'Missing Steam'));
+  assert.match(customWrite, /No Steam player saves found/);
+  assert.match(customWrite, /Cleaned copy written and verified/);
+  assert.deepEqual(fs.readFileSync(custom), makeSave(false));
+});

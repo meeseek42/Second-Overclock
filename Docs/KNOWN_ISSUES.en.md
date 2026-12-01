@@ -45,4 +45,4 @@ If an older save still shows these symptoms:
 2. Update to the current release and use `ModHub → Maintenance → Clean and Disable` on the Space Rig to remove the mod's records. Do not repeatedly forge the affected entries as an experiment.
 3. Send the before/after observations, logs, and a relevant save copy to the author.
 
-If the game or ModHub will not open, use the [Windows offline save cleanup tool](../Tools/OfflineSaveCleanup/README.en.md) on a copy of the affected slot.
+If the game or ModHub will not open, use the [Windows offline save cleanup tool](../Tools/OfflineSaveCleanup/README.en.md) to preview the affected slot and create a cleaned copy.

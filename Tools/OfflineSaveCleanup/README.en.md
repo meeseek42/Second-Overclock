@@ -2,14 +2,14 @@
 
 [中文](README.md)
 
-Use this tool on a copy of a player save if the game or ModHub is unavailable. Extract the entire tool folder first. It runs locally using Windows PowerShell 5.1 and works without launching the game, installing Node.js or Unreal Engine, or uploading a save.
+Use this tool to create a cleaned copy of a player save if the game or ModHub is unavailable. Extract the entire tool folder first. It runs locally using Windows PowerShell 5.1 and works without launching the game, installing Node.js or Unreal Engine, or uploading a save.
 
 ## Steps
 
-1. Exit the game. Back up your save directory and copy **one slot's** player `.sav` into a folder outside the game and cloud sync directories. A typical Steam installation stores saves in `<Game Directory>\FSD\Saved\SaveGames`. Check the slot and keep the original file and the first-install backup.
-2. Double-click `Clean-SecondOverclockSave.cmd` and enter or drag in the copied save path. The preview lists the affected fields and counts.
-3. Type `WRITE` to create a cleaned copy and enter a **new** `.sav` path, or press Enter to end the preview. `Cleaned copy written and verified` means the new file passed byte read-back.
-4. To use the cleaned copy, disable or uninstall **Second Overclock** in your subscription or loader first so it cannot register the fusion entries again. With the game closed and cloud sync paused, manually place the cleaned copy in the same slot under the original filename and keep your backup. If the game still fails to open, restore a recent known-good backup of that slot.
+1. Exit the game and double-click `Clean-SecondOverclockSave.cmd`. It uses Steam installation metadata to list player slots by last modified time, with paths and timestamps. Discovery checks only top-level player slots in the game save folder and skips backups, mod records, and Steam cloud directories.
+2. Press Enter to preview the most recently modified slot, choose a slot number, or enter or drag in a specific `.sav`. You can supply a path if discovery finds no saves. Check the path and slot shown in the preview.
+3. Type `WRITE` to save a dated copy under `%LOCALAPPDATA%\SecondOverclock-Recovery` or `WRITE AS` to pick a new `.sav` path. Press Enter to finish the preview. Once you see `Cleaned copy written and verified`, the window shows where to find the new file.
+4. To use the cleaned copy, back up your save directory and disable or uninstall **Second Overclock** in your subscription or loader so it cannot register the fusion entries again. With the game closed and cloud sync paused, manually place the cleaned copy in the same slot under the original filename. Keep the original and first-install backup. If the game still fails to open, restore a recent known-good backup of that slot.
 
 You can also preview or write a new copy from PowerShell.
 
