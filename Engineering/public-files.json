@@ -249,6 +249,11 @@
       "sha256": "40c86540846000159731414245ee050d73be70c2e0d973da9466427c96a91938"
     },
     {
+      "path": "Analysis/tests/validation/offline-save-cleanup.test.mjs",
+      "bytes": 7158,
+      "sha256": "3bdc947f2b7b7935618256fec5bbde4de344a76e6a3777f09719b78fe8572754"
+    },
+    {
       "path": "Analysis/tests/validation/pair388-continuation-once.test.mjs",
       "bytes": 847,
       "sha256": "f4fb95ffb5c8f222c05aedecf7afbcab63d2dcc2480fef03f10e52c8c9da28d8"
@@ -385,13 +390,13 @@
     },
     {
       "path": "Docs/KNOWN_ISSUES.en.md",
-      "bytes": 5346,
-      "sha256": "c83c7d1e746ce4daa62626e790864da1ad2c6fadc231dba5da85dfd9572ab309"
+      "bytes": 5502,
+      "sha256": "e3b0847f46e41ad5d73176fd5580c86fab966e946eb27e7d6ddb6c2020365813"
     },
     {
       "path": "Docs/KNOWN_ISSUES.zh-CN.md",
-      "bytes": 4446,
-      "sha256": "9702c1dbd7cbe1e95ca459c648ce2c68450114f2411f5f68b96b943972007f9e"
+      "bytes": 4602,
+      "sha256": "b2cafbee99d76909bcc9f66b44d91f840f940cf1cd32e0220e5e9c600fcbd363"
     },
     {
       "path": "Engineering/CONTRIBUTOR-WORKFLOW.md",
@@ -959,6 +964,11 @@
       "sha256": "6c60300bef39dfe769560763485366e0a1e1ec9e0ad0c8dfd3f316cca059754b"
     },
     {
+      "path": "Scripts/Build-DOROfflineCleanupIds.mjs",
+      "bytes": 3879,
+      "sha256": "72c87ee78dfa0612e147076991cdc1634d836d8b837edda05155e4f11d9fdf45"
+    },
+    {
       "path": "Scripts/Build-DORWeaponMirrors.ps1",
       "bytes": 3255,
       "sha256": "8c6d540a86a16b3496d06bd8a719d99f7a81768d5a0d178dfbc729d081442772"
@@ -1087,6 +1097,36 @@
       "path": "Scripts/Verify-DORRuntime.mjs",
       "bytes": 1658,
       "sha256": "d54af5a6f7793cc5158353b15504e7f72d8e913d5fbe996b934b177019a15220"
+    },
+    {
+      "path": "Tools/OfflineSaveCleanup/Clean-SecondOverclockSave.cmd",
+      "bytes": 239,
+      "sha256": "f506812a74c4bbc42bc535def42a5a7c0fabedc88ef2456db5efce7d8a005ee7"
+    },
+    {
+      "path": "Tools/OfflineSaveCleanup/Clean-SecondOverclockSave.ps1",
+      "bytes": 2568,
+      "sha256": "8360ea1a92c76e35b8f77ecc24643aa8444f7a1a6d1789e2f113af8a0c44f20c"
+    },
+    {
+      "path": "Tools/OfflineSaveCleanup/README.en.md",
+      "bytes": 3795,
+      "sha256": "07a5a1f246691b03667d4b8400504fb40d4e874778eb69a4ff03e291f6bbd876"
+    },
+    {
+      "path": "Tools/OfflineSaveCleanup/README.md",
+      "bytes": 3693,
+      "sha256": "c57ff87fb305989ea0a9e0ef5c929d52ba9925c488049f206a61265d28402451"
+    },
+    {
+      "path": "Tools/OfflineSaveCleanup/SaveCleanup.cs",
+      "bytes": 24994,
+      "sha256": "93259759d192cac034f8e63281931f3dcfeb520b6aea0255452acae798ef158e"
+    },
+    {
+      "path": "Tools/OfflineSaveCleanup/identities.txt",
+      "bytes": 40412,
+      "sha256": "314d4ed236fe4be60aafb51fbb82ef3b0ab9b6d91de95fa25d049d503b2d9d82"
     },
     {
       "path": "package-lock.json",
