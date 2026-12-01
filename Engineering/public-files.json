@@ -119,6 +119,16 @@
       "sha256": "56648778fd477d0d2de44501d6f4d3711b6d0baa479c8e3b7ef2b09d733243ec"
     },
     {
+      "path": "Analysis/src/authoring/season-diff.mjs",
+      "bytes": 15908,
+      "sha256": "8bfee97e4abd4974a808dcf1ff2e38fcfe6a709a175cd5cb568aedcdbc2afddc"
+    },
+    {
+      "path": "Analysis/src/authoring/season-snapshot.mjs",
+      "bytes": 14194,
+      "sha256": "486f26394f946b0edfef3129d6e26b849b6f932b7ad10648628e959173f71fba"
+    },
+    {
       "path": "Analysis/src/cli.mjs",
       "bytes": 1375,
       "sha256": "1e31eefe4e6a9073a062584f1fc23f7336d58bad66d0b704ec138435ad703159"
@@ -390,8 +400,8 @@
     },
     {
       "path": "Engineering/PUBLIC-TOOLCHAIN.md",
-      "bytes": 13501,
-      "sha256": "718c96deacb2c46f27d4d833580897fe6636f7bc5bc238ef84f05ec4285654af"
+      "bytes": 16045,
+      "sha256": "95ba7e4383c8c9945ceb2ea0e7f04d033679aad762d395c8aa8d60fa1e1f7e6d"
     },
     {
       "path": "Engineering/STORAGE-NAMESPACE.md",
@@ -987,6 +997,11 @@
       "path": "Scripts/Collect-DORDiagnostics.ps1",
       "bytes": 10092,
       "sha256": "0af5050b7bb64eba42ec0e818bf7e6a8681b2064faef91007f23459f735391a9"
+    },
+    {
+      "path": "Scripts/Compare-DORSeason.mjs",
+      "bytes": 5693,
+      "sha256": "4fe54774eb3e75a2543343535461c18db507e20140fee51497639c5610112724"
     },
     {
       "path": "Scripts/Cook-DORAssets.ps1",

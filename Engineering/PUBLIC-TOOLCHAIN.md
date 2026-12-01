@@ -25,6 +25,23 @@ Ten explicit ownership entries prevent generated stubs, validator test literals 
 
 To prepare a second private output from a verified cache, add `-ReuseReceipt <completed source-receipt.json>`. Cache reuse verifies the complete member closure, profile, actual original-source provenance and semantic validator/inspector identities. Changed whole-source provenance requires fresh preparation for cache freshness; it does not make that source version incompatible. The cache path performs no extraction or inspector launches. Changed/missing prepared members always fail integrity checks.
 
+## Compare native overclocks across game versions
+
+Run the comparison before updating maintained expectations or preparing the new build. Use a separate, complete original `FSD/Content` extraction for each version. For a version you still have in PAK form, run `UnrealPak.exe <disposable-original-pak-copy> -Extract <private-extraction-directory>` and pass the resulting `FSD/Content` directory. A previous preparation's full `extraction/unpacked/FSD/Content` can supply the baseline. The prepared `Content` subset may omit assets outside its selected dependency inventory.
+
+```powershell
+dotnet build Analysis/tools/UAssetInspector -c Release
+node Scripts/Compare-DORSeason.mjs capture "D:/OriginalGame/previous/FSD/Content" .local/season-diff/previous --label previous
+node Scripts/Compare-DORSeason.mjs capture "D:/OriginalGame/current/FSD/Content" .local/season-diff/current --label current
+node Scripts/Compare-DORSeason.mjs compare .local/season-diff/previous/snapshot.json .local/season-diff/current/snapshot.json .local/season-diff/report
+```
+
+Reuse the same UE4.27 inspector build for both captures. Supply `--inspector <UAssetInspector.dll>` and `--dotnet <dotnet.exe>` for tool binaries in another location. Add `--shipping-exe <original-Shipping.exe>` to include its SHA256 as provenance. Each command writes to a new private directory.
+
+Open `summary.md` for counts and `report.json` for exact field changes, affected pair IDs, test indices and existing GUIDs. Inventory comes from serialized weapon-bank ownership and root references. The comparison matches unique original save GUIDs, then exact case-insensitive object paths, and leaves ambiguous or incomplete inventory for review. Theoretical candidates pair each newly observed root with the other observed roots in its weapon bank. Candidates require compatibility assessment before receiving any mod IDs or authoring entries.
+
+The report covers ordered leaves, decoded fields, serialized base classes, archetypes, generated-class defaults and component templates, up to two external reference hops, plus the native leaf and carrier paths used by existing pairs. It compares original package-member hashes in that scope. Presentation fields and cosmetic dependency traversal are outside the comparison scope. An omitted serialized field has no observed value at that export. A hash change without decoded differences can still reflect a behavior change. Shipping constructor defaults, native code and Blueprint bytecode behavior require separate evidence.
+
 ## Supported author edit
 
 The first supported surface is optional `outputOverride` on an existing emitted numeric leaf. For GF02 code1 in `Authoring/recipes/gf02.json`:
