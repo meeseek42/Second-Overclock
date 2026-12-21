@@ -35,7 +35,24 @@ $stagedNativeFiles = [System.Collections.Generic.List[string]]::new()
 $createdNativeDirectories = [System.Collections.Generic.List[string]]::new()
 $templateContent = [IO.Path]::GetFullPath((Join-Path $script:FSDTemplate 'Content')).TrimEnd('\') + '\'
 try {
-    if($PreparedInputs){$preparedStagedFiles=Add-DORPreparedNativeContent -PreparedRoot $preparedRoot -Phase cook}
+    if($PreparedInputs){
+        # Generated editor signature, never an original game package. Keep it
+        # outside Content between cooks and mount only for the master reload.
+        $cloud=Join-Path $templateContent 'Enemies/BaseItems/BP_Damage_Cloud_Base.uasset'
+        $signature=Join-Path $script:FSDTemplate 'Saved/DOR495-CloudSignature.uasset'
+        if(Test-Path -LiteralPath $cloud){
+            $names=[Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($cloud))
+            if(!$names.Contains('ParticleDeactivationAdvance') -or !$names.Contains('Lifetime') -or $names.Contains('AcidCloud') -or
+               (Test-Path -LiteralPath ([IO.Path]::ChangeExtension($cloud,'.uexp')))){throw 'Unexpected cloud package in editor template'}
+            Move-Item -LiteralPath $cloud -Destination $signature -Force
+        }
+        $preparedStagedFiles=Add-DORPreparedNativeContent -PreparedRoot $preparedRoot -Phase cook
+        if(Test-Path -LiteralPath $signature){
+            New-Item -ItemType Directory -Path (Split-Path -Parent $cloud) -Force | Out-Null
+            [IO.File]::Copy($signature,$cloud,$false)
+            $preparedStagedFiles.Add($cloud)
+        }
+    }
     else {
     foreach ($relativePackage in $requiredNativePackages) {
         foreach ($extension in @('.uasset', '.uexp', '.ubulk')) {

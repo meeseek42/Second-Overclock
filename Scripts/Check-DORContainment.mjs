@@ -179,9 +179,9 @@ const desiredCategories=cdoArray('DOR_RewardSchematicCategoryPaths');
 const desiredUpgrades=cdoArray('DOR_RewardUpgradeCategoryPaths');
 const carrierOverrides=cdoArray('DOR_RewardCarrierCategoryOverrides');
 for(const col of [roots,schematics,indices,pairs,schemaIds,legacy,codes,desiredCategories,desiredUpgrades,carrierOverrides])
-  assert.equal(col.length,453);
+  assert.equal(col.length,expected.length);
 const checked=[];
-for(let i=0;i<453;++i){
+for(let i=0;i<expected.length;++i){
   const row=rows.get(pairs[i]);
   assert.ok(row,pairs[i]);
   rows.delete(pairs[i]);
@@ -194,7 +194,7 @@ for(let i=0;i<453;++i){
 }
 assert.equal(rows.size,0);
 assert.deepEqual(checked.sort((a,b)=>a-b),[277,359,435,438,444]);
-add('453 exact root, schematic, weapon, and GUID tuples preserve the legacy and common identities',{rows:pairs.length,legacy:checked,distinctWeapons:weapons.length});
+add('Exact root, schematic, weapon, and GUID tuples preserve the legacy and common identities',{rows:pairs.length,legacy:checked,distinctWeapons:weapons.length});
 
 const preflight=functions(safety,'DOR_RewardPreflight');
 const publish=functions(safety,'DOR_RewardPublish');
@@ -220,7 +220,7 @@ assert.ok(carrierCheck,'compare live stock carrier to the resolved expected cate
 assert.ok(JSON.stringify(preflight.e.ScriptBytecode).includes('DOR_RewardCarrierCategoryOverrides'));
 assert.ok(JSON.stringify(publish.e.ScriptBytecode).includes('DOR_RewardSchematicCategories'));
 assert.ok(!JSON.stringify(publish.e.ScriptBytecode).includes('DOR_RewardCarrierCategoryOverrides'));
-add('three exact source category overrides preserve all 453 fusion presentation descriptors',
+add('three exact source category overrides preserve the fusion presentation descriptors',
   {pairs:[309,406,455],carrierCompareOffset:carrierCheck.offset});
 
 assert.ok(has(preflight,'GetSchematicItem','EqualEqual_GuidGuid','Map_Find','Array_Contains','Array_AddUnique'));

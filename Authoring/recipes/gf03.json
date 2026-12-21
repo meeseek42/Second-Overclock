@@ -243,18 +243,25 @@
           "index": 6
         },
         {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7
+        },
+        {
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF+3_AssaultRifle.OC_Bonus_RoF+3_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 7
+          "index": 8
         },
         {
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Recoil_AssaultRifle.OC_Penalty_Recoil_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 8
+          "index": 9
         }
       ],
       "orderedLeafObjectPaths": [
@@ -265,6 +272,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF+3_AssaultRifle.OC_Bonus_RoF+3_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Recoil_AssaultRifle.OC_Penalty_Recoil_AssaultRifle"
       ],
@@ -319,18 +327,25 @@
           "index": 6
         },
         {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7
+        },
+        {
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF+3_AssaultRifle.OC_Bonus_RoF+3_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 7
+          "index": 8
         },
         {
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Recoil_AssaultRifle.OC_Penalty_Recoil_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 8
+          "index": 9
         }
       ],
       "finalLeafObjectPaths": [
@@ -341,6 +356,7 @@
         "/Game/DualOverclockReward/AdjustedLeaves/AssaultRifle/DORAdjusted_b2f89afe6114d889_01.DORAdjusted_b2f89afe6114d889_01",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Recoil_AssaultRifle.OC_Penalty_Recoil_AssaultRifle"
       ],
@@ -352,6 +368,7 @@
         "/Game/DualOverclockReward/AdjustedLeaves/AssaultRifle/DORAdjusted_b2f89afe6114d889_01.DORAdjusted_b2f89afe6114d889_01",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Recoil_AssaultRifle.OC_Penalty_Recoil_AssaultRifle"
       ],
@@ -404,7 +421,7 @@
               "side": "B",
               "sideIndex": 0,
               "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF+3_AssaultRifle.OC_Bonus_RoF+3_AssaultRifle",
-              "index": 7,
+              "index": 8,
               "amount": {
                 "field": "Amount",
                 "value": 3,
@@ -428,7 +445,7 @@
           ],
           "consumedSourceIndices": [
             4,
-            7
+            8
           ],
           "placements": [
             {
@@ -438,7 +455,7 @@
               ]
             },
             {
-              "index": 7,
+              "index": 8,
               "paths": [
                 "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle"
               ]
@@ -500,7 +517,7 @@
               "side": "B",
               "sideIndex": 0,
               "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF+3_AssaultRifle.OC_Bonus_RoF+3_AssaultRifle",
-              "index": 7,
+              "index": 8,
               "amount": {
                 "field": "Amount",
                 "value": 3,
@@ -623,11 +640,19 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 8,
+          "index": 9,
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Recoil_AssaultRifle.OC_Penalty_Recoil_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
+          "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
+        },
+        {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7,
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         }
       ],
@@ -653,6 +678,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DisableFullAuto_AssaultRifle.OC_Bonus_DisableFullAuto_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF+3_AssaultRifle.OC_Bonus_RoF+3_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Recoil_AssaultRifle.OC_Penalty_Recoil_AssaultRifle"
       ]
@@ -742,39 +768,46 @@
           "index": 6
         },
         {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7
+        },
+        {
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload.OC_Bonus_ElectricReload",
           "sourceClassPath": "/Script/FSD.WeaponHitCounterUpgrade",
-          "index": 7
+          "index": 8
         },
         {
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_MaxAmmo_AssaultRifle.Penalty_MaxAmmo_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 8
+          "index": 9
         },
         {
           "side": "B",
           "sideIndex": 2,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize5_AssaultRifle.Penalty_ClipSize5_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 9
+          "index": 10
         },
         {
           "side": "B",
           "sideIndex": 3,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload_DMG.OC_Bonus_ElectricReload_DMG",
           "sourceClassPath": "/Script/FSD.WeaponHitCounterUpgrade",
-          "index": 10
+          "index": 11
         },
         {
           "side": "B",
           "sideIndex": 4,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload_Marker.OC_Bonus_ElectricReload_Marker",
           "sourceClassPath": "/Script/FSD.PushSatusEffectDamageBonusUpgrade",
-          "index": 11
+          "index": 12
         }
       ],
       "orderedLeafObjectPaths": [
@@ -785,6 +818,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload.OC_Bonus_ElectricReload",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_MaxAmmo_AssaultRifle.Penalty_MaxAmmo_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize5_AssaultRifle.Penalty_ClipSize5_AssaultRifle",
@@ -842,39 +876,46 @@
           "index": 6
         },
         {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7
+        },
+        {
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload.OC_Bonus_ElectricReload",
           "sourceClassPath": "/Script/FSD.WeaponHitCounterUpgrade",
-          "index": 7
+          "index": 8
         },
         {
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_MaxAmmo_AssaultRifle.Penalty_MaxAmmo_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 8
+          "index": 9
         },
         {
           "side": "B",
           "sideIndex": 2,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize5_AssaultRifle.Penalty_ClipSize5_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 9
+          "index": 10
         },
         {
           "side": "B",
           "sideIndex": 3,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload_DMG.OC_Bonus_ElectricReload_DMG",
           "sourceClassPath": "/Script/FSD.WeaponHitCounterUpgrade",
-          "index": 10
+          "index": 11
         },
         {
           "side": "B",
           "sideIndex": 4,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload_Marker.OC_Bonus_ElectricReload_Marker",
           "sourceClassPath": "/Script/FSD.PushSatusEffectDamageBonusUpgrade",
-          "index": 11
+          "index": 12
         }
       ],
       "finalLeafObjectPaths": [
@@ -885,6 +926,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload.OC_Bonus_ElectricReload",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_MaxAmmo_AssaultRifle.Penalty_MaxAmmo_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize5_AssaultRifle.Penalty_ClipSize5_AssaultRifle",
@@ -899,6 +941,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload.OC_Bonus_ElectricReload",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_MaxAmmo_AssaultRifle.Penalty_MaxAmmo_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize5_AssaultRifle.Penalty_ClipSize5_AssaultRifle",
@@ -979,7 +1022,7 @@
               "side": "B",
               "sideIndex": 2,
               "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize5_AssaultRifle.Penalty_ClipSize5_AssaultRifle",
-              "index": 9,
+              "index": 10,
               "amount": {
                 "field": "Amount",
                 "value": -10,
@@ -1003,7 +1046,7 @@
           ],
           "consumedSourceIndices": [
             3,
-            9
+            10
           ],
           "placements": [
             {
@@ -1013,7 +1056,7 @@
               ]
             },
             {
-              "index": 9,
+              "index": 10,
               "paths": [
                 "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize5_AssaultRifle.Penalty_ClipSize5_AssaultRifle"
               ]
@@ -1111,7 +1154,7 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 10,
+          "index": 11,
           "side": "B",
           "sideIndex": 3,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload_DMG.OC_Bonus_ElectricReload_DMG",
@@ -1121,7 +1164,7 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 11,
+          "index": 12,
           "side": "B",
           "sideIndex": 4,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload_Marker.OC_Bonus_ElectricReload_Marker",
@@ -1129,7 +1172,7 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 7,
+          "index": 8,
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload.OC_Bonus_ElectricReload",
@@ -1139,11 +1182,19 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 8,
+          "index": 9,
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_MaxAmmo_AssaultRifle.Penalty_MaxAmmo_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
+          "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
+        },
+        {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7,
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         }
       ],
@@ -1169,6 +1220,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DisableFullAuto_AssaultRifle.OC_Bonus_DisableFullAuto_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload_DMG.OC_Bonus_ElectricReload_DMG",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload_Marker.OC_Bonus_ElectricReload_Marker",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ElectricReload.OC_Bonus_ElectricReload",
@@ -1261,18 +1313,25 @@
           "index": 6
         },
         {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7
+        },
+        {
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_ReloadTime-02_AssaultRifle.Bonus_ReloadTime-02_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 7
+          "index": 8
         },
         {
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF1_AssaultRifle.OC_Bonus_RoF1_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 8
+          "index": 9
         }
       ],
       "orderedLeafObjectPaths": [
@@ -1283,6 +1342,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_ReloadTime-02_AssaultRifle.Bonus_ReloadTime-02_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF1_AssaultRifle.OC_Bonus_RoF1_AssaultRifle"
       ],
@@ -1337,18 +1397,25 @@
           "index": 6
         },
         {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7
+        },
+        {
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_ReloadTime-02_AssaultRifle.Bonus_ReloadTime-02_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 7
+          "index": 8
         },
         {
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF1_AssaultRifle.OC_Bonus_RoF1_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 8
+          "index": 9
         }
       ],
       "finalLeafObjectPaths": [
@@ -1359,6 +1426,7 @@
         "/Game/DualOverclockReward/AdjustedLeaves/AssaultRifle/DORAdjusted_db47bb2a799378d4_01.DORAdjusted_db47bb2a799378d4_01",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_ReloadTime-02_AssaultRifle.Bonus_ReloadTime-02_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle"
       ],
@@ -1370,6 +1438,7 @@
         "/Game/DualOverclockReward/AdjustedLeaves/AssaultRifle/DORAdjusted_db47bb2a799378d4_01.DORAdjusted_db47bb2a799378d4_01",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_ReloadTime-02_AssaultRifle.Bonus_ReloadTime-02_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle"
       ],
@@ -1422,7 +1491,7 @@
               "side": "B",
               "sideIndex": 1,
               "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF1_AssaultRifle.OC_Bonus_RoF1_AssaultRifle",
-              "index": 8,
+              "index": 9,
               "amount": {
                 "field": "Amount",
                 "value": 1,
@@ -1446,7 +1515,7 @@
           ],
           "consumedSourceIndices": [
             4,
-            8
+            9
           ],
           "placements": [
             {
@@ -1456,7 +1525,7 @@
               ]
             },
             {
-              "index": 8,
+              "index": 9,
               "paths": [
                 "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle"
               ]
@@ -1518,7 +1587,7 @@
               "side": "B",
               "sideIndex": 1,
               "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF1_AssaultRifle.OC_Bonus_RoF1_AssaultRifle",
-              "index": 8,
+              "index": 9,
               "amount": {
                 "field": "Amount",
                 "value": 1,
@@ -1641,11 +1710,19 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 7,
+          "index": 8,
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_ReloadTime-02_AssaultRifle.Bonus_ReloadTime-02_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
+          "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
+        },
+        {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7,
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         }
       ],
@@ -1671,6 +1748,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DisableFullAuto_AssaultRifle.OC_Bonus_DisableFullAuto_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_ReloadTime-02_AssaultRifle.Bonus_ReloadTime-02_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RoF1_AssaultRifle.OC_Bonus_RoF1_AssaultRifle"
       ]
@@ -1760,18 +1838,25 @@
           "index": 6
         },
         {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7
+        },
+        {
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize5_AssaultRifle.OC_Bonus_ClipSize5_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 7
+          "index": 8
         },
         {
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Recoil_AssaultRifle.Bonus_Recoil_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 8
+          "index": 9
         }
       ],
       "orderedLeafObjectPaths": [
@@ -1782,6 +1867,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize5_AssaultRifle.OC_Bonus_ClipSize5_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Recoil_AssaultRifle.Bonus_Recoil_AssaultRifle"
       ],
@@ -1836,18 +1922,25 @@
           "index": 6
         },
         {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7
+        },
+        {
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize5_AssaultRifle.OC_Bonus_ClipSize5_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 7
+          "index": 8
         },
         {
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Recoil_AssaultRifle.Bonus_Recoil_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 8
+          "index": 9
         }
       ],
       "finalLeafObjectPaths": [
@@ -1858,6 +1951,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize5_AssaultRifle.OC_Bonus_ClipSize5_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Recoil_AssaultRifle.Bonus_Recoil_AssaultRifle"
       ],
@@ -1869,6 +1963,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize5_AssaultRifle.OC_Bonus_ClipSize5_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Recoil_AssaultRifle.Bonus_Recoil_AssaultRifle"
       ],
@@ -1921,7 +2016,7 @@
               "side": "B",
               "sideIndex": 0,
               "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize5_AssaultRifle.OC_Bonus_ClipSize5_AssaultRifle",
-              "index": 7,
+              "index": 8,
               "amount": {
                 "field": "Amount",
                 "value": 5,
@@ -1945,7 +2040,7 @@
           ],
           "consumedSourceIndices": [
             3,
-            7
+            8
           ],
           "placements": [
             {
@@ -1955,7 +2050,7 @@
               ]
             },
             {
-              "index": 7,
+              "index": 8,
               "paths": [
                 "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize5_AssaultRifle.OC_Bonus_ClipSize5_AssaultRifle"
               ]
@@ -2053,11 +2148,19 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 8,
+          "index": 9,
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Recoil_AssaultRifle.Bonus_Recoil_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
+          "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
+        },
+        {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7,
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         }
       ],
@@ -2083,6 +2186,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DisableFullAuto_AssaultRifle.OC_Bonus_DisableFullAuto_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Recoil_AssaultRifle.Bonus_Recoil_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize5_AssaultRifle.OC_Bonus_ClipSize5_AssaultRifle"
       ]
@@ -2172,46 +2276,53 @@
           "index": 6
         },
         {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7
+        },
+        {
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoRecoil_AssaultRifle.OC_Bonus_NoRecoil_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 7
+          "index": 8
         },
         {
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoShotSpread_AssaultRifle.OC_Bonus_NoShotSpread_AssaultRifle",
           "sourceClassPath": "/Script/FSD.HitscanBaseUpgrade",
-          "index": 8
+          "index": 9
         },
         {
           "side": "B",
           "sideIndex": 2,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoSpreadWhileWalking_AssaultRifle.OC_Bonus_NoSpreadWhileWalking_AssaultRifle",
           "sourceClassPath": "/Script/FSD.HitscanBaseUpgrade",
-          "index": 9
+          "index": 10
         },
         {
           "side": "B",
           "sideIndex": 3,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Damage-2_AssaultRifle.OC_Penalty_Damage-2_AssaultRifle",
           "sourceClassPath": "/Script/FSD.DamageUpgrade",
-          "index": 10
+          "index": 11
         },
         {
           "side": "B",
           "sideIndex": 4,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-2_AssaultRifle.OC_Penalty_RoF-2_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 11
+          "index": 12
         },
         {
           "side": "B",
           "sideIndex": 5,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_WeakpointDamage_20p_AssaultRifle.OC_Bonus_WeakpointDamage_20p_AssaultRifle",
           "sourceClassPath": "/Script/FSD.DamageUpgrade",
-          "index": 12
+          "index": 13
         }
       ],
       "orderedLeafObjectPaths": [
@@ -2222,6 +2333,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoRecoil_AssaultRifle.OC_Bonus_NoRecoil_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoShotSpread_AssaultRifle.OC_Bonus_NoShotSpread_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoSpreadWhileWalking_AssaultRifle.OC_Bonus_NoSpreadWhileWalking_AssaultRifle",
@@ -2280,46 +2392,53 @@
           "index": 6
         },
         {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7
+        },
+        {
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoRecoil_AssaultRifle.OC_Bonus_NoRecoil_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 7
+          "index": 8
         },
         {
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoShotSpread_AssaultRifle.OC_Bonus_NoShotSpread_AssaultRifle",
           "sourceClassPath": "/Script/FSD.HitscanBaseUpgrade",
-          "index": 8
+          "index": 9
         },
         {
           "side": "B",
           "sideIndex": 2,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoSpreadWhileWalking_AssaultRifle.OC_Bonus_NoSpreadWhileWalking_AssaultRifle",
           "sourceClassPath": "/Script/FSD.HitscanBaseUpgrade",
-          "index": 9
+          "index": 10
         },
         {
           "side": "B",
           "sideIndex": 3,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Damage-2_AssaultRifle.OC_Penalty_Damage-2_AssaultRifle",
           "sourceClassPath": "/Script/FSD.DamageUpgrade",
-          "index": 10
+          "index": 11
         },
         {
           "side": "B",
           "sideIndex": 4,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-2_AssaultRifle.OC_Penalty_RoF-2_AssaultRifle",
           "sourceClassPath": "/Script/FSD.AmmoDrivenWeaponUpgrade",
-          "index": 11
+          "index": 12
         },
         {
           "side": "B",
           "sideIndex": 5,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_WeakpointDamage_20p_AssaultRifle.OC_Bonus_WeakpointDamage_20p_AssaultRifle",
           "sourceClassPath": "/Script/FSD.DamageUpgrade",
-          "index": 12
+          "index": 13
         }
       ],
       "finalLeafObjectPaths": [
@@ -2330,6 +2449,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-2_AssaultRifle.OC_Penalty_RoF-2_AssaultRifle",
         "/Game/DualOverclockReward/MergedLeaves/AssaultRifle/DORMerged_96f1db6528f01103_01.DORMerged_96f1db6528f01103_01",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoRecoil_AssaultRifle.OC_Bonus_NoRecoil_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoShotSpread_AssaultRifle.OC_Bonus_NoShotSpread_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoSpreadWhileWalking_AssaultRifle.OC_Bonus_NoSpreadWhileWalking_AssaultRifle",
@@ -2344,6 +2464,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-2_AssaultRifle.OC_Penalty_RoF-2_AssaultRifle",
         "/Game/DualOverclockReward/MergedLeaves/AssaultRifle/DORMerged_96f1db6528f01103_01.DORMerged_96f1db6528f01103_01",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Stun_10_AssaultRifle.Bonus_Stun_10_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoRecoil_AssaultRifle.OC_Bonus_NoRecoil_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoShotSpread_AssaultRifle.OC_Bonus_NoShotSpread_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoSpreadWhileWalking_AssaultRifle.OC_Bonus_NoSpreadWhileWalking_AssaultRifle",
@@ -2413,7 +2534,7 @@
               "side": "B",
               "sideIndex": 3,
               "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Damage-2_AssaultRifle.OC_Penalty_Damage-2_AssaultRifle",
-              "index": 10,
+              "index": 11,
               "amount": {
                 "field": "Amount",
                 "value": -1,
@@ -2449,7 +2570,7 @@
           ],
           "consumedSourceIndices": [
             5,
-            10
+            11
           ],
           "placements": [
             {
@@ -2527,7 +2648,7 @@
               "side": "B",
               "sideIndex": 4,
               "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-2_AssaultRifle.OC_Penalty_RoF-2_AssaultRifle",
-              "index": 11,
+              "index": 12,
               "amount": {
                 "field": "Amount",
                 "value": -2,
@@ -2551,7 +2672,7 @@
           ],
           "consumedSourceIndices": [
             4,
-            11
+            12
           ],
           "placements": [
             {
@@ -2561,7 +2682,7 @@
               ]
             },
             {
-              "index": 11,
+              "index": 12,
               "paths": [
                 "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle"
               ]
@@ -2662,7 +2783,7 @@
               "side": "B",
               "sideIndex": 3,
               "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Damage-2_AssaultRifle.OC_Penalty_Damage-2_AssaultRifle",
-              "index": 10,
+              "index": 11,
               "amount": {
                 "field": "Amount",
                 "value": -1,
@@ -2774,7 +2895,7 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 7,
+          "index": 8,
           "side": "B",
           "sideIndex": 0,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoRecoil_AssaultRifle.OC_Bonus_NoRecoil_AssaultRifle",
@@ -2782,7 +2903,7 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 8,
+          "index": 9,
           "side": "B",
           "sideIndex": 1,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoShotSpread_AssaultRifle.OC_Bonus_NoShotSpread_AssaultRifle",
@@ -2790,7 +2911,7 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 9,
+          "index": 10,
           "side": "B",
           "sideIndex": 2,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoSpreadWhileWalking_AssaultRifle.OC_Bonus_NoSpreadWhileWalking_AssaultRifle",
@@ -2798,11 +2919,19 @@
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         },
         {
-          "index": 12,
+          "index": 13,
           "side": "B",
           "sideIndex": 5,
           "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_WeakpointDamage_20p_AssaultRifle.OC_Bonus_WeakpointDamage_20p_AssaultRifle",
           "sourceClassPath": "/Script/FSD.DamageUpgrade",
+          "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
+        },
+        {
+          "side": "A",
+          "sideIndex": 7,
+          "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
+          "sourceClassPath": "/Script/FSD.AssaultRifleUpgrade",
+          "index": 7,
           "preservation": "original identity/order/multiplicity/owner; no DOR event handler/component/RPC/timer"
         }
       ],
@@ -2828,6 +2957,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DisableFullAuto_AssaultRifle.OC_Bonus_DisableFullAuto_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoRecoil_AssaultRifle.OC_Bonus_NoRecoil_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoShotSpread_AssaultRifle.OC_Bonus_NoShotSpread_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_NoSpreadWhileWalking_AssaultRifle.OC_Bonus_NoSpreadWhileWalking_AssaultRifle",

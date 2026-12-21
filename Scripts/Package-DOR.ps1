@@ -14,8 +14,8 @@ $staging = if($StagingDirectory){[IO.Path]::GetFullPath($StagingDirectory)}else{
 $builds = if($OutputDirectory){[IO.Path]::GetFullPath($OutputDirectory)}else{Join-Path $script:DORRoot 'Builds'}
 $responseFile = Join-Path $staging 'DOR-pak-response.txt'
 # Historical diagnostics artifact is retained and must never be overwritten: DualOverclockReward-alpha86-apply001-diagnostics.pak
-$buildTag='0.93.15-alpha172-fast-build-nonrelease'
-$pakFile = Join-Path $builds 'SecondOverclock-alpha172-fast-build-nonrelease-final.pak'
+$buildTag='0.93.15'
+$pakFile = Join-Path $builds 'SecondOverclock-0.93.15.pak'
 New-Item -ItemType Directory -Path $staging -Force | Out-Null
 New-Item -ItemType Directory -Path $builds -Force | Out-Null
 if (Test-Path -LiteralPath $pakFile) {
@@ -42,7 +42,7 @@ Assert-DORPath -LiteralPath $pakFile -Description 'DOR pak'
 if(-not $EvidenceDirectory){$EvidenceDirectory=$staging}
 New-Item -ItemType Directory -Path $EvidenceDirectory -Force | Out-Null
 Copy-Item -LiteralPath $responseFile -Destination (Join-Path $EvidenceDirectory 'pak-response.txt')
-foreach($action in @('Test','List')){
+foreach($action in @('Verify','List')){
     & $script:UnrealPak $pakFile "-$action" *> (Join-Path $EvidenceDirectory "pak-$($action.ToLowerInvariant()).log")
     if($LASTEXITCODE -ne 0){throw "UnrealPak $action failed with exit code $LASTEXITCODE"}
 }

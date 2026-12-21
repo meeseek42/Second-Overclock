@@ -10,7 +10,7 @@ struct FDORRewardSourceGraph : FDORNativeReadinessGraph
 
 // Reward observation uses the selected original OC GUID, independently of the
 // number or ordering of ordinary mod tiers. These maps do not admit producers.
-bool BuildDORRewardSource(UBlueprint* Master,const TArray<TSharedPtr<FJsonObject>>& Pairs)
+bool BuildDORRewardSource(UBlueprint* Master,const TArray<TSharedPtr<FJsonObject>>& Overclocks)
 {
     auto* RootClass=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.OverclockUpgrade"));auto* Savable=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.SavableDataAsset"));auto* SC=LoadObject<UClass>(nullptr,TEXT("/Script/FSD.SaveGameStateComponent"));
     if(!RootClass||!Savable||!SC)return false;
@@ -53,7 +53,13 @@ bool BuildDORRewardSource(UBlueprint* Master,const TArray<TSharedPtr<FJsonObject
     if(!Gate||!OldPath)return false;auto Prev=Gate->GetExecPin()->LinkedTo;Gate->GetExecPin()->BreakAllPinLinks();Gate->GetConditionPin()->BreakAllPinLinks();auto* Observe=AddSelfCall(G,TEXT("DOR_RewardObserveBaseRoot"),0,0);Connect(FindFunctionEntry(G)->FindPin(TEXT("Player")),FindPin(Observe,TEXT("Player")));Connect(FindFunctionEntry(G)->FindPin(TEXT("SlotName")),FindPin(Observe,TEXT("SlotName")));Connect(AddVariableGet(G,TEXT("RewardProbeItem"),0,0)->GetValuePin(),FindPin(Observe,TEXT("Item")));Connect(AddVariableGet(G,TEXT("RewardProbeUpgrades"),0,0)->GetValuePin(),FindPin(Observe,TEXT("Upgrades")));for(auto* P:Prev)Connect(P,Observe->GetExecPin());Connect(Observe->GetThenPin(),Gate->GetExecPin());Connect(Observe->GetReturnValuePin(),Gate->GetConditionPin());auto Uses=OldPath->GetReturnValuePin()->LinkedTo;OldPath->GetReturnValuePin()->BreakAllPinLinks();for(auto* P:Uses)Connect(AddVariableGet(G,TEXT("RewardProbeOriginalOC"),0,0)->GetValuePin(),P);
     FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(Master);FKismetEditorUtilities::CompileBlueprint(Master);if(Master->Status==BS_Error)return false;
     auto* CDO=Master->GeneratedClass->GetDefaultObject();auto* WP=FindFProperty<FMapProperty>(Master->GeneratedClass,TEXT("RewardKnownOriginalWeapons"));FScriptMapHelper WV(WP,WP->ContainerPtrToValuePtr<void>(CDO));
-    for(const auto& Row:Pairs)if(DORSupportedPairTestIndices().Contains(Row->GetIntegerField(TEXT("testIndex"))))for(const TCHAR* Side:{TEXT("overclockAObjectPath"),TEXT("overclockBObjectPath")})
-    {const FString R=Row->GetStringField(Side),W=Row->GetStringField(TEXT("weaponIdObjectPath"));if(R.IsEmpty()||W.IsEmpty())return false;const int32 Existing=WV.FindMapIndexWithKey(&R);if(Existing!=INDEX_NONE){if(*reinterpret_cast<FString*>(WV.GetValuePtr(Existing))!=W)return false;}else WV.AddPair(&R,&W);}
-    UE_LOG(LogTemp,Display,TEXT("DOR-REWARD-SOURCE original-path-ownership-bindings=%d scope=existing-supported-pair-sides-runtime-bank-read-only"),WV.Num());return WV.Num()>0;
+    for(const auto& Row:Overclocks)
+    {
+        const FString Root=Row->GetStringField(TEXT("objectPath"));
+        const FString Weapon=Row->GetStringField(TEXT("weaponIdObjectPath"));
+        if(Root.IsEmpty()||Weapon.IsEmpty()||WV.FindMapIndexWithKey(&Root)!=INDEX_NONE)return false;
+        WV.AddPair(&Root,&Weapon);
+    }
+    UE_LOG(LogTemp,Display,TEXT("DOR-REWARD-SOURCE original-path-ownership-bindings=%d scope=stock-roots-runtime-bank-read-only"),WV.Num());
+    return WV.Num()==DORCatalogOverclockCount;
 }

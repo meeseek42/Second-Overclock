@@ -3264,6 +3264,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DisableFullAuto_AssaultRifle.OC_Bonus_DisableFullAuto_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DamageVsStatusAndState_GK2.OC_Bonus_DamageVsStatusAndState_GK2",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize_50p_AssaultRifle.Penalty_ClipSize_50p_AssaultRifle"
       ],
@@ -3300,7 +3301,7 @@
               }
             },
             {
-              "index": 8,
+              "index": 9,
               "side": "B",
               "sourceObjectPath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize_50p_AssaultRifle.Penalty_ClipSize_50p_AssaultRifle",
               "amount": {
@@ -3359,7 +3360,7 @@
           },
           "consumedSourceIndices": [
             3,
-            8
+            9
           ],
           "outputLeafObjectPaths": [
             "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize_Burst_AssaultRifle.OC_Bonus_ClipSize_Burst_AssaultRifle",
@@ -3373,7 +3374,7 @@
               ]
             },
             {
-              "index": 8,
+              "index": 9,
               "paths": [
                 "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize_50p_AssaultRifle.Penalty_ClipSize_50p_AssaultRifle"
               ]
@@ -3391,6 +3392,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DisableFullAuto_AssaultRifle.OC_Bonus_DisableFullAuto_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DamageVsStatusAndState_GK2.OC_Bonus_DamageVsStatusAndState_GK2",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize_50p_AssaultRifle.Penalty_ClipSize_50p_AssaultRifle"
       ],
@@ -3412,6 +3414,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DisableFullAuto_AssaultRifle.OC_Bonus_DisableFullAuto_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DamageVsStatusAndState_GK2.OC_Bonus_DamageVsStatusAndState_GK2",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize_50p_AssaultRifle.Penalty_ClipSize_50p_AssaultRifle"
       ]
@@ -8847,6 +8850,10 @@
           "executionGate": {
             "status": "ready-after-normal-native-input-check",
             "productionEmissionAllowed": true
+          },
+          "outputOverride": {
+            "value": -3.8,
+            "reason": "Apply both remaining fractions to the 5 s base only (0.6 x 0.4). Keep the full +2 s duration upgrade."
           }
         },
         {

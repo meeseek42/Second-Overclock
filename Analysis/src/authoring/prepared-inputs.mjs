@@ -34,7 +34,8 @@ export function verifySourceReceipt(filename, profileFile) {
   requireFact(members.has('native-facts.json') && members.has('dependency-inventory.json'),'Native receipt lacks facts/inventory');
   const facts=json(member(root,'native-facts.json'));
   requireFact(facts.schema==='dor.prepared-native-facts.v2' && facts.profileSha256===receipt.profileSha256,'Native facts profile mismatch');
-  requireFact(facts.roots.length===160 && facts.inputs.length===profile.inputs.length && facts.shippingDefaultsCertified===false,'Native fact count/stage');
+  requireFact(facts.roots.length===profile.roots.length && facts.inputs.length===profile.inputs.length && facts.shippingDefaultsCertified===false,'Native fact count/stage');
+  requireFact(canonical(facts.stockReferences??[])===canonical(profile.stockReferences??[]),'Stock reference facts changed');
   const actualInputs=new Map(facts.inputs.map(i=>[i.sourceObjectPath,i]));
   requireFact(actualInputs.size===facts.inputs.length,'Duplicate native input');
   for(const expected of profile.inputs) {
@@ -65,7 +66,7 @@ export function verifySourceReceipt(filename, profileFile) {
     }
   }
   const packageIdentities=new Set([...byPackage.keys()].map(p=>p.toLowerCase()));
-  for(const fact of [...profile.inputs,...profile.roots,...profile.carrierSources]) requireFact(packageIdentities.has(fact.sourceObjectPath.split('.')[0].toLowerCase()),'Missing native fact package: '+fact.factId);
+  for(const fact of [...profile.inputs,...profile.roots,...profile.carrierSources,...(profile.stockReferences??[])]) requireFact(packageIdentities.has(fact.sourceObjectPath.split('.')[0].toLowerCase()),'Missing native fact package: '+fact.sourceObjectPath);
   return {receipt,root,facts,profile};
 }
 export function verifyPreparedInputs(filename, publicRoot) {

@@ -165,8 +165,8 @@
       "weaponFolder": "AssaultRifle",
       "nameZh": "点射扳机",
       "nameEn": "Burst Fire",
-      "effectZh": "▲ 射击模式变为 3 发点射；▲ 提升伤害和击晕概率；▲ 提升弹匣容量；▼ 降低射速",
-      "effectEn": "▲ Changes firing mode to 3-round burst; ▲ Increased damage and stun chance; ▲ Increased magazine size; ▼ Reduced rate of fire"
+      "effectZh": "▲ 射击模式变为 3 发点射；▲ 提升伤害和击晕概率；▲ 点射最后一发造成额外伤害；▲ 提升弹匣容量；▼ 降低射速",
+      "effectEn": "▲ Changes firing mode to 3-round burst; ▲ Increased damage and stun chance; ▲ Final shot of the burst deals bonus damage; ▲ Increased magazine size; ▼ Reduced rate of fire"
     },
     {
       "overclockId": "e257e79e46681c66",
@@ -1589,6 +1589,204 @@
       "nameEn": "Super-Slim Rounds",
       "effectZh": "▲ 提升弹匣容量；▲ 缩小基础散布",
       "effectEn": "▲ Increased magazine size; ▲ Less base spread"
+    },
+    {
+      "overclockId": "7c721de3b13fa199",
+      "objectPath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_MagneticBarrelAlignment_C.OC_BRT_MagneticBarrelAlignment_C",
+      "weaponFolder": "BurstFirePistol",
+      "nameZh": "电磁校准",
+      "nameEn": "Magnetic Barrel Alignment",
+      "effectZh": "▲ 更小的后坐力；▲ 提高射速",
+      "effectEn": "▲ Less recoil; ▲ Faster rate of fire"
+    },
+    {
+      "overclockId": "df4f1861dffb9162",
+      "objectPath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_EPC_SelfSustainingPlasma_U.OC_EPC_SelfSustainingPlasma_U",
+      "weaponFolder": "ChargeBlaster",
+      "nameZh": "空域扩张",
+      "nameEn": "Field Magnifier",
+      "effectZh": "▲ 发射物的大小与伤害逐渐提升；▲ 普通射击也能造成溅射伤害；▼ 低速发射物；▼ 降低射速",
+      "effectEn": "▲ Shots grow in size and damage over time; ▲ Added splash damage to normal shots; ▼ Lower initial damage output; ▼ Slower projectiles; ▼ Slower rate of fire"
+    },
+    {
+      "overclockId": "9c6a1bc977d9b310",
+      "objectPath": "/Game/WeaponsNTools/CoilGun/OCs/OC_Coilgun_LightningBolt.OC_Coilgun_LightningBolt",
+      "weaponFolder": "CoilGun",
+      "nameZh": "延后击穿",
+      "nameEn": "Delayed Discharge",
+      "effectZh": "▲ 尾迹持续时间结束时释放电击；▼ 降低备弹量",
+      "effectEn": "▲ Trail creates a lightning burst when it expires; ▼ Shorter trail duration; ▼ Less ammo"
+    },
+    {
+      "overclockId": "f112302ce3b564b4",
+      "objectPath": "/Game/WeaponsNTools/CoilGun/OCs/OC_Coilgun_TrickShot_B.OC_Coilgun_TrickShot_B",
+      "weaponFolder": "CoilGun",
+      "nameZh": "花式射击",
+      "nameEn": "Trick Shot",
+      "effectZh": "▲ 弹丸将弹射到附近的敌人身上；▲ 更快的充能速率；▼ 无法穿透地形",
+      "effectEn": "▲ Ricochet shots; ▲ Faster charge rate; ▼ No terrain penetration; ▼ Shorter trail duration"
+    },
+    {
+      "overclockId": "a882debe9f244b41",
+      "objectPath": "/Game/WeaponsNTools/Crossbow/Overclocks/OC_Crossbow_QuickFireMechanism.OC_Crossbow_QuickFireMechanism",
+      "weaponFolder": "Crossbow",
+      "nameZh": "速取箭袋",
+      "nameEn": "Quickdraw Quiver",
+      "effectZh": "▲ 更快的换弹速度；▲ 更多弹药；▼ 更少的特殊弩箭；▼ 降低弩箭切换速度",
+      "effectEn": "▲ Faster reload; ▲ More ammo; ▼ Fewer special arrows; ▼ Longer special arrow switching time"
+    },
+    {
+      "overclockId": "c01967c8a75566b9",
+      "objectPath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_DualMP_FearBerzerkovs_B.OC_DualMP_FearBerzerkovs_B",
+      "weaponFolder": "DualMachinePistols",
+      "nameZh": "狂躁双枪",
+      "nameEn": "Berzerkovs",
+      "effectZh": "▲ 清空弹匣将释放恐惧；▲ 略微提升伤害；▼ 显著降低精准度",
+      "effectEn": "▲ Cause fear on emptying a clip; ▲ Small damage bonus; ▼ Significant accuracy decrease"
+    },
+    {
+      "overclockId": "350f9ac22e05ed50",
+      "objectPath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_DualMP_Heavy_U.OC_DualMP_Heavy_U",
+      "weaponFolder": "DualMachinePistols",
+      "nameZh": "扩膛改装",
+      "nameEn": "High Caliber Rounds",
+      "effectZh": "▲ 显著提升伤害；▲ 提高弱点伤害；▲ 显著缩小基础散布；▼ 大幅降低射速；▼ 降低备弹量；▼ 降低弹匣容量",
+      "effectEn": "▲ Significant damage boost; ▲ Increased weakpoint damage; ▲ Significantly reduced base spread; ▼ Significantly slower rate of fire; ▼ Less ammo; ▼ Decreased magazine capacity"
+    },
+    {
+      "overclockId": "2dd639e00cf0b528",
+      "objectPath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_DualMP_RunGun_B.OC_DualMP_RunGun_B",
+      "weaponFolder": "DualMachinePistols",
+      "nameZh": "机动战术",
+      "nameEn": "Tactical Mobility",
+      "effectZh": "▲ 提升射击期间的移动速度；▲ 减少横向子弹散布；▼ 降低射速",
+      "effectEn": "▲ Increased movement speed while firing; ▲ Reduced horizontal spread; ▼ Slower rate of fire"
+    },
+    {
+      "overclockId": "843661f11c82e07b",
+      "objectPath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_PGL_ClusterMunitions_U.OC_PGL_ClusterMunitions_U",
+      "weaponFolder": "GrenadeLauncher",
+      "nameZh": "分型智导",
+      "nameEn": "Smart Cluster",
+      "effectZh": "▲ 榴弹将分裂为多枚爆炸范围较小的追踪榴弹；▼ 降低备弹量；▼ 低速发射物",
+      "effectEn": "▲ Grenades split into multiple target-seeking grenades that trigger smaller explosions; ▼ Less ammo; ▼ Slower projectiles"
+    },
+    {
+      "overclockId": "393cfa2c858f45d9",
+      "objectPath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_PGL_ManualDetonator_B.OC_PGL_ManualDetonator_B",
+      "weaponFolder": "GrenadeLauncher",
+      "nameZh": "手动引爆",
+      "nameEn": "Manual Detonator",
+      "effectZh": "▲ 榴弹需要手动引爆；▲ 略微增大作用范围；▼ 更慢的发射物飞行速度",
+      "effectEn": "▲ Manual Detonation; ▲ Slightly larger AoE; ▼ Slower Projectile Velocity"
+    },
+    {
+      "overclockId": "ece27cb63e2d7dce",
+      "objectPath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_PGL_SupercellPayload_U.OC_PGL_SupercellPayload_U",
+      "weaponFolder": "GrenadeLauncher",
+      "nameZh": "磁暴弹头",
+      "nameEn": "Supercell Payload",
+      "effectZh": "▲ 发射物落点将留下能持续造成伤害的电场；▼ 发射物不再爆炸",
+      "effectEn": "▲ Projectiles leave lingering electric hazards on impact; ▼ No projectile explosion"
+    },
+    {
+      "overclockId": "8cea5be7cae7889b",
+      "objectPath": "/Game/WeaponsNTools/HeavyParticleCannon/Overclocks/OC_HeavyParticleCannon_PrismaticLens_B.OC_HeavyParticleCannon_PrismaticLens_B",
+      "weaponFolder": "HeavyParticleCannon",
+      "nameZh": "分光棱镜",
+      "nameEn": "Prismatic Lens",
+      "effectZh": "▲ 发射存在散布的多条光束；▲ 光束优先聚焦于准星周围的目标；▼ 降低造成的伤害；▼ 减少范围伤害和作用半径",
+      "effectEn": "▲ Fire multiple beams in a spread pattern; ▲ Most beams lock to targets within crosshair; ▼ Lower damage output; ▼ Reduced AoE damage and range"
+    },
+    {
+      "overclockId": "afef8534e4ca79ad",
+      "objectPath": "/Game/WeaponsNTools/HeavyParticleCannon/Overclocks/OC_HeavyParticleCannon_ShieldTransferModule_U.OC_HeavyParticleCannon_ShieldTransferModule_U",
+      "weaponFolder": "HeavyParticleCannon",
+      "nameZh": "护能传导",
+      "nameEn": "Shield Transfer Module",
+      "effectZh": "▲ 为命中的矮人恢复护盾；▲ 命中炮台或矮人将造成更大范围的伤害；▲ 显著增加直接伤害；▲ 略微提高范围伤害；▼ 无加热效果和火焰伤害；▼ 命中其他事物不再造成范围伤害",
+      "effectEn": "▲ Restore shields to targeted dwarves; ▲ Shooting dwarves and turrets radiates AoE in a larger area; ▲ Significant direct damage increase; ▲ A bit more AoE damage; ▼ No heating and fire damage; ▼ No AoE on regular hits"
+    },
+    {
+      "overclockId": "9d3f4c82cd0d000d",
+      "objectPath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_LineCutter_HighSpeed_B.OC_LineCutter_HighSpeed_B",
+      "weaponFolder": "LineCutter",
+      "nameZh": "能量疾增",
+      "nameEn": "Velocity Rounds",
+      "effectZh": "▲ 发射物飞行速度更快；▲ 伤害逐渐提升；▲ 大幅提升弹匣容量和备弹量；▼ 降低对护甲造成的伤害",
+      "effectEn": "▲ Faster projectiles; ▲ Damage grows over time; ▲ Significantly increased magazine and ammo capacity; ▼ Less damage to armor"
+    },
+    {
+      "overclockId": "0f8eafc97387c8f1",
+      "objectPath": "/Game/WeaponsNTools/MicrowaveGun/Overclocks/OC_BrainWaveScrambler.OC_BrainWaveScrambler",
+      "weaponFolder": "MicrowaveGun",
+      "nameZh": "脑波搅乱",
+      "nameEn": "Brain Wave Scrambler",
+      "effectZh": "▲ 有几率将战士异虫的思维短暂搅乱；▼ 降低伤害",
+      "effectEn": "▲ Chance to mind control Glyphid Grunts for a short duration; ▼ Reduced damage"
+    },
+    {
+      "overclockId": "71319e013b9eefa2",
+      "objectPath": "/Game/WeaponsNTools/MicrowaveGun/Overclocks/OC_SinusoidalAmplifierV2.OC_SinusoidalAmplifierV2",
+      "weaponFolder": "MicrowaveGun",
+      "nameZh": "正弦放大",
+      "nameEn": "Sinusoidal Amplifier",
+      "effectZh": "▲ 武器伤害随时间增减；▲ 提升冷却效率",
+      "effectEn": "▲ Weapon damage changes over time; ▲ Increased cooling efficiency"
+    },
+    {
+      "overclockId": "e95a3f405599fd33",
+      "objectPath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_Pistol_ConductorBullets_B.OC_Pistol_ConductorBullets_B",
+      "weaponFolder": "Pistol",
+      "nameZh": "元素底火",
+      "nameEn": "Elemental Primer",
+      "effectZh": "▲ 命中敌人将在短时间内增加其受到的所有元素伤害；▼ 降低造成的伤害；▼ 降低备弹量",
+      "effectEn": "▲ Applies temporary buff to all elemental damage on hit; ▲ Applies temporary burn and freeze threshold debuff on hit; ▼ Lower damage output; ▼ Less ammo"
+    },
+    {
+      "overclockId": "e7ed39adb9f5edda",
+      "objectPath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_Pistol_NeurotoxinMinelets_U.OC_Pistol_NeurotoxinMinelets_U",
+      "weaponFolder": "Pistol",
+      "nameZh": "毒气陷阱",
+      "nameEn": "Neurotoxin Minelets",
+      "effectZh": "▲ 毒气陷阱；▼ 略微减少伤害；▼ 降低射速",
+      "effectEn": "▲ Neurotoxin Minelets; ▼ Small decrease in damage; ▼ Slower rate of fire"
+    },
+    {
+      "overclockId": "7ae0bdc8f842bb53",
+      "objectPath": "/Game/WeaponsNTools/Revolver/Overclocks/OC_Revolver_DismantlerRounds.OC_Revolver_DismantlerRounds",
+      "weaponFolder": "Revolver",
+      "nameZh": "碎甲弹药",
+      "nameEn": "Dismantler Rounds",
+      "effectZh": "▲ 命中护甲时产生延时爆炸；破坏护甲时立刻产生爆炸；▼ 降低造成的伤害；▼ 大幅降低射速",
+      "effectEn": "▲ Armor impacts cause explosions on break or after a short delay; ▼ Lower damage output; ▼ Significantly slower rate of fire"
+    },
+    {
+      "overclockId": "7d9e7c36d7fd1853",
+      "objectPath": "/Game/WeaponsNTools/Revolver/Overclocks/OC_Revolver_Stun_C.OC_Revolver_Stun_C",
+      "weaponFolder": "Revolver",
+      "nameZh": "强效失能",
+      "nameEn": "Stopping Power",
+      "effectZh": "▲ 必定造成击晕或减速；▲ 延长眩晕持续时间；▲ 提升对击晕目标伤害",
+      "effectEn": "▲ Guaranteed chance to stun or slow targets; ▲ Increased stun duration; ▲ Increased damage to stunned targets"
+    },
+    {
+      "overclockId": "d115fa241129cee8",
+      "objectPath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_HighPressureRounds_U.OC_SawedOff_HighPressureRounds_U",
+      "weaponFolder": "SawedOffShotgun",
+      "nameZh": "冲击增幅",
+      "nameEn": "Shockwave Amplifier",
+      "effectZh": "▲ 释放爆炸性冲击波；▲ 大幅提升冲击波伤害；▼ 降低备弹量；▲ 更快的换弹速度；▼ 武器不再发射弹丸",
+      "effectEn": "▲ Fires a bursting shockwave projectile; ▲ Huge increase in Blast Wave damage; ▼ Less ammo; ▲ Faster reload; ▼ No longer shoots pellets"
+    },
+    {
+      "overclockId": "327828e609263208",
+      "objectPath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_ShellShocker_U.OC_SawedOff_ShellShocker_U",
+      "weaponFolder": "SawedOffShotgun",
+      "nameZh": "广域电留",
+      "nameEn": "Shell Shocker",
+      "effectZh": "▲ 射出的弹丸将产生电击区域；▼ 每发霰弹射出更少弹丸；▼ 显著增加横向散布",
+      "effectEn": "▲ Each pellet creates an electric area of effect; ▼ Fewer pellets in each shell; ▼ Significantly wider spread"
     }
   ]
 }

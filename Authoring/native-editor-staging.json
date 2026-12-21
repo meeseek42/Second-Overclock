@@ -3,6 +3,107 @@
   "policy": "Explicit reviewed phase availability, never transitive staging from original hard imports. All other receipt-bound packages remain provenance-only.",
   "packages": [
     {
+      "packagePath": "/Game/WeaponsNTools/CoilGun/OCs/Bonuses/OC_Bonus_ExplodingTrail_CoilGun",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 source edit validation for #602"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Bonus_ManualDetonationUpgrade_PGL",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 mother-only manual event source validation for #584"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Bonus_SmartVolley_PGL",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 source edit validation for #584"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Penalty_ClusterMunitions_ProjectileSpeed_PGL",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 source edit validation for #585"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/HeavyParticleCannon/Overclocks/OC_BonussesAndPenalties/OC_HPC_Bonus_ArmorHeal_ShieldTransferModule",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 source edit validation for #598"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/HeavyParticleCannon/Overclocks/OC_BonussesAndPenalties/OC_HPC_Bonus_ShieldModuleField",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 source edit validation for #598"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_BonusesAndPenalties/OC_Bonus_LineCutter_IncreaseVelocity",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 source edit validation for #588"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_ElectricField_ShellShocker_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 source edit validation for #600"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ProjectileLauncher_SawedOff_HighPressureRounds",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 source edit validation for #589, #599, #600"
+      ]
+    },
+    {
+      "packagePath": "/Game/Audio/SFX/WeaponsNTools/ExplosionSinus/ExplosionSinusDistant_Cue",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "S7-02 miniature radiation or impact reference"
+      ]
+    },
+    {
+      "packagePath": "/Game/Audio/SFX/WeaponsNTools/ITM_Grenades/ExplodingBulletsInside/ExplosiveReload_BeepExlode_Cue",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "Embedded Detonators child component parent and HitEffect payload"
+      ]
+    },
+    {
       "packagePath": "/Game/Audio/SFX/WeaponsNTools/WPN_CryoSpray/SnowballExplosion_Cryocannon_Cue",
       "roles": [
         "generate",
@@ -10,6 +111,16 @@
       ],
       "consumers": [
         "DORCryoSnowball copies ProjectileExplosion template; DORBulldogCryoReadback checks exact particle/audio pointers"
+      ]
+    },
+    {
+      "packagePath": "/Game/Character/Camera/CameraShakes/CameraShake_Generic_Explosions",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "S7-02 miniature radiation or impact reference"
       ]
     },
     {
@@ -30,6 +141,87 @@
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates",
         "explicit Cook seed"
+      ]
+    },
+    {
+      "packagePath": "/Game/GameElements/Damage/DMG_Electric",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "OLD-05 Neuro Lasso native movement status",
+        "S7-20 terminal damage types"
+      ]
+    },
+    {
+      "packagePath": "/Game/GameElements/Damage/DMG_Fire",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "S7-20 terminal damage types"
+      ]
+    },
+    {
+      "packagePath": "/Game/GameElements/Damage/DMG_Radiation",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "S7-02 miniature radiation or impact reference"
+      ]
+    },
+    {
+      "packagePath": "/Game/GameElements/GameEvents/GuntowerEvent/GunTower_Weakpoint/DMG_InternalDamage",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "Embedded Detonators child component parent and HitEffect payload"
+      ]
+    },
+    {
+      "packagePath": "/Game/GameElements/PawnAffliction/PAF_NeuroLassoSlowed_Enemies",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "OLD-05 Neuro Lasso native movement status"
+      ]
+    },
+    {
+      "packagePath": "/Game/GameElements/PawnAffliction/PAF_Radiated",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "S7-02 miniature radiation or impact reference"
+      ]
+    },
+    {
+      "packagePath": "/Game/GameElements/PawnStats/PST_ElectricResistance",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "OLD-05 Neuro Lasso native movement status"
+      ]
+    },
+    {
+      "packagePath": "/Game/GameElements/PawnStats/PST_MovementSpeedPenalty",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "OLD-05 Neuro Lasso native movement status"
       ]
     },
     {
@@ -85,6 +277,73 @@
       "consumers": [
         "Mod/Source/DOREditor/Private/DORRewardContainment.inl",
         "Canonical runtime identity or skipped Actor fixture; not read by normal native generation"
+      ]
+    },
+    {
+      "packagePath": "/Game/UI/Art/Icons/Icons_Player_State/Player_State_Electricity",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "OLD-05 Neuro Lasso native movement status"
+      ]
+    },
+    {
+      "packagePath": "/Game/UI/Art/Icons/Icons_Upgrades/Updated_Icons/Icon_Upgrade_Slowdown",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "OLD-05 Neuro Lasso native movement status"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/_UpgradeCategories/UPC_Accuracy",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/_UpgradeCategories/UPC_ProjectileSpeed",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "explicit Cook seed"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/_UpgradeCategories/UPC_RateOfFire",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/_UpgradeCategories/UPC_ReloadSpeed",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/_UpgradeCategories/UPC_TotalAmmo",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
       ]
     },
     {
@@ -170,24 +429,6 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/BP_ElectricReload_DMG_Component",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/BP_ElectricReload_STE_Component",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
       "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Bonus_Recoil_AssaultRifle",
       "roles": [
         "generate"
@@ -215,7 +456,16 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFireSpeed_AssaultRifle",
+      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/BP_ElectricReload_DMG_Component",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/BP_ElectricReload_STE_Component",
       "roles": [
         "generate"
       ],
@@ -233,7 +483,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize5_AssaultRifle",
+      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFireSpeed_AssaultRifle",
       "roles": [
         "generate"
       ],
@@ -251,7 +501,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DamageVsStatusAndState_GK2",
+      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ClipSize5_AssaultRifle",
       "roles": [
         "generate"
       ],
@@ -261,6 +511,15 @@
     },
     {
       "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DamageVsStatusAndState_GK2",
       "roles": [
         "generate"
       ],
@@ -413,7 +672,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize5_AssaultRifle",
+      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize_50p_AssaultRifle",
       "roles": [
         "generate"
       ],
@@ -422,7 +681,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize_50p_AssaultRifle",
+      "packagePath": "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize5_AssaultRifle",
       "roles": [
         "generate"
       ],
@@ -720,15 +979,6 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/Autocannon/Overclocks/OC_BonusesAndPenalties/Penalty_MaxAmmo-110_AC",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
       "packagePath": "/Game/WeaponsNTools/Autocannon/Overclocks/OC_BonusesAndPenalties/Penalty_MaxAmmo_10P_AC",
       "roles": [
         "generate"
@@ -739,6 +989,15 @@
     },
     {
       "packagePath": "/Game/WeaponsNTools/Autocannon/Overclocks/OC_BonusesAndPenalties/Penalty_MaxAmmo_40p_AutoCannon",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/Autocannon/Overclocks/OC_BonusesAndPenalties/Penalty_MaxAmmo-110_AC",
       "roles": [
         "generate"
       ],
@@ -864,7 +1123,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/BoltActionRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_FocusSTE_M1000",
+      "packagePath": "/Game/WeaponsNTools/BoltActionRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_FocusSpeed_M1000",
       "roles": [
         "generate"
       ],
@@ -873,7 +1132,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/BoltActionRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_FocusSpeed_M1000",
+      "packagePath": "/Game/WeaponsNTools/BoltActionRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_FocusSTE_M1000",
       "roles": [
         "generate"
       ],
@@ -1125,7 +1384,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/BP_BRT_Bomb",
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_Ammo_C",
       "roles": [
         "generate"
       ],
@@ -1134,7 +1393,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/BP_CreateBombOnHit",
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_AmmoB_B",
       "roles": [
         "generate"
       ],
@@ -1143,7 +1402,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/BP_DamageOnReloadComponent_BRT",
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_BombOnHit_C",
       "roles": [
         "generate"
       ],
@@ -1152,7 +1411,43 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/BP_Zhukov_IceMines",
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_Damage_C",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_DamageB_B",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_MagneticBarrelAlignment_C",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_MicroFlechettes_U",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_RandomDamage_C",
       "roles": [
         "generate"
       ],
@@ -1278,6 +1573,42 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/BP_BRT_Bomb",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/BP_CreateBombOnHit",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/BP_DamageOnReloadComponent_BRT",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/BP_Zhukov_IceMines",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/M_BurstMineElectric",
       "roles": [
         "generate"
@@ -1293,6 +1624,15 @@
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/OC_Bonus_RoF-1_BRT",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 common emitted numeric leaf source and inherited-field check"
       ]
     },
     {
@@ -1314,7 +1654,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/Penalty_ClipSizeBig_BRT",
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/Penalty_ClipSize_BRT",
       "roles": [
         "generate"
       ],
@@ -1323,7 +1663,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/Penalty_ClipSize_BRT",
+      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OCBonusPenalty/Penalty_ClipSizeBig_BRT",
       "roles": [
         "generate"
       ],
@@ -1386,75 +1726,22 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_AmmoB_B",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_Ammo_C",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_BombOnHit_C",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_DamageB_B",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_Damage_C",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_MicroFlechettes_U",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OC_BRT_RandomDamage_C",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
       "packagePath": "/Game/WeaponsNTools/BurstFirePistol/Overclocks/OSB_BRT",
       "roles": [
         "generate"
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/ESelfSustainingPlasmaStage",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "Typed enum keys for the Season 7 stock PRJ_ChargedBlasterShot StageSizeScales and StageEffectScales maps"
       ]
     },
     {
@@ -1504,7 +1791,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Bonus_ChargeDirectDMG_EPC",
+      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Bonus_ChargedDamageRadius_EPC",
       "roles": [
         "generate"
       ],
@@ -1513,7 +1800,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Bonus_ChargeSpeed035_EPC",
+      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Bonus_ChargeDirectDMG_EPC",
       "roles": [
         "generate"
       ],
@@ -1531,7 +1818,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Bonus_ChargedDamageRadius_EPC",
+      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Bonus_ChargeSpeed035_EPC",
       "roles": [
         "generate"
       ],
@@ -1549,12 +1836,22 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Bonus_NormalAoEDamage_SelfSustainingPlasma_EPC",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Bonus_NormalAoEDamage5_EPC",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -1594,7 +1891,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Penalty_ChargeDirectDmg_EPC",
+      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Penalty_ChargedExplosionDamage-20_EPC",
       "roles": [
         "generate"
       ],
@@ -1603,12 +1900,22 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Penalty_ChargedExplosionDamage-20_EPC",
+      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Penalty_ChargeDirectDmg_EPC",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_BonusAndPenalty/OC_Penalty_DamageReduction_SelfSustainingPlasma_EPC",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -1702,6 +2009,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OC_EPC_SelfSustainingPlasma_U",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/ChargeBlaster/Overclocks/OSB_EPC",
       "roles": [
         "generate"
@@ -1722,6 +2038,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/ChargeBlaster/PRJ_NormalBlasterShot",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 #494 native RequiredClass equality for both preserved damage leaves"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/CoilGun/OCs/Bonuses/OC_Bonus_Coilgun_AfflictionTransfer",
       "roles": [
         "generate"
@@ -1731,12 +2056,22 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/CoilGun/OCs/Bonuses/OC_Bonus_Coilgun_ChargerateIncrease",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/CoilGun/OCs/Bonuses/OC_Bonus_Coilgun_ContrailDuraion_1",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -1763,7 +2098,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -1817,7 +2153,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -1826,7 +2163,17 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/CoilGun/OCs/Bonuses/OC_Penalty_Coilgun_ContrailDuraion_4",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -1835,7 +2182,17 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/CoilGun/OCs/Bonuses/OC_Penalty_Coilgun_ContrailDuration_TrickShot",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -1845,6 +2202,15 @@
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/CoilGun/OCs/Bonuses/OC_Penalty_Coilgun_MaxAmmo_240",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -1872,6 +2238,15 @@
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/CoilGun/OCs/OC_Coilgun_LightningBolt",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
       ]
     },
     {
@@ -1920,12 +2295,31 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/CoilGun/OCs/OC_Coilgun_TrickShot_B",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/CoilGun/OCs/OSB_Coilgun",
       "roles": [
         "generate"
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/CoilGun/Trails/BP_CoilgunTrail_Burn",
+      "roles": [
+        "cook"
+      ],
+      "consumers": [
+        "S7-01 verified runtime parent",
+        "S7-20 verified runtime parent"
       ]
     },
     {
@@ -2083,15 +2477,6 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/CombatShotgun/Overclocks/OC_BonusesAndPenalties/OC_PenaltyExtreme_RoF_CombatShotgun",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
       "packagePath": "/Game/WeaponsNTools/CombatShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_AmmoHalved_CombatShotgun",
       "roles": [
         "generate"
@@ -2146,6 +2531,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/CombatShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Stagger_CShot",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/CombatShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_StaggerDuration_CShot",
       "roles": [
         "generate"
@@ -2155,7 +2549,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/CombatShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Stagger_CShot",
+      "packagePath": "/Game/WeaponsNTools/CombatShotgun/Overclocks/OC_BonusesAndPenalties/OC_PenaltyExtreme_RoF_CombatShotgun",
       "roles": [
         "generate"
       ],
@@ -2245,6 +2639,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/Crossbow/Overclocks/OC_BonusesAndPenalties/Bonus_CryoArrow_Crossbow",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/Crossbow/Overclocks/OC_BonusesAndPenalties/Bonus_CryoArrowUpgrade_Crossbow",
       "roles": [
         "generate"
@@ -2254,12 +2657,12 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/Crossbow/Overclocks/OC_BonusesAndPenalties/Bonus_CryoArrow_Crossbow",
+      "packagePath": "/Game/WeaponsNTools/Crossbow/Overclocks/OC_BonusesAndPenalties/Bonus_DefaultReloadTime_80p_Crossbow",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2277,7 +2680,17 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/Crossbow/Overclocks/OC_BonusesAndPenalties/Bonus_MaxAmmo_QuickDraw_Crossbow",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2358,7 +2771,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2386,6 +2800,15 @@
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/Crossbow/Overclocks/OC_BonusesAndPenalties/Penalty_SpecialAmmo_Crossbow",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 common emitted numeric leaf source and inherited-field check"
       ]
     },
     {
@@ -2425,6 +2848,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/Crossbow/Overclocks/OC_Crossbow_QuickFireMechanism",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/Crossbow/Overclocks/OC_Crossbow_Specialist",
       "roles": [
         "generate"
@@ -2454,10 +2886,12 @@
     {
       "packagePath": "/Game/WeaponsNTools/Crossbow/Projectiles/BP_Crossbow_Projectile_Stuck",
       "roles": [
-        "generate"
+        "generate",
+        "cook"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "Thermal arrow stock class and shock domain"
       ]
     },
     {
@@ -2508,10 +2942,12 @@
     {
       "packagePath": "/Game/WeaponsNTools/Crossbow/Projectiles/PRJ_Crossbow_Projectile",
       "roles": [
-        "generate"
+        "generate",
+        "cook"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "Thermal arrow stock class and shock domain"
       ]
     },
     {
@@ -2542,7 +2978,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Bonus_DamageVsFrozenMult_Cryo",
+      "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Bonus_Damage_Cryo",
       "roles": [
         "generate"
       ],
@@ -2551,7 +2987,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Bonus_Damage_Cryo",
+      "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Bonus_DamageVsFrozenMult_Cryo",
       "roles": [
         "generate"
       ],
@@ -2569,7 +3005,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Bonus_RoF2_Cryo",
+      "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Bonus_RoF_Cryo",
       "roles": [
         "generate"
       ],
@@ -2578,7 +3014,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Bonus_RoF_Cryo",
+      "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Bonus_RoF2_Cryo",
       "roles": [
         "generate"
       ],
@@ -2614,6 +3050,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Penalty_Ammo_20P_Cryo",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Penalty_Ammo-50_Cryo",
       "roles": [
         "generate"
@@ -2624,15 +3069,6 @@
     },
     {
       "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Penalty_Ammo-75_Cryo",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/Cryospray/Overclocks/OC_BonusesAndPenalties/Penalty_Ammo_20P_Cryo",
       "roles": [
         "generate"
       ],
@@ -2776,6 +3212,16 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/Cryospray/Particles/P_Snowball_Explosion_Cryocannon",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "DORCryoSnowball copies ProjectileExplosion template; DORBulldogCryoReadback checks exact particle/audio pointers"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/Cryospray/PRJ_Crye_SnowBall",
       "roles": [
         "generate",
@@ -2798,16 +3244,6 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/Cryospray/Particles/P_Snowball_Explosion_Cryocannon",
-      "roles": [
-        "generate",
-        "cook"
-      ],
-      "consumers": [
-        "DORCryoSnowball copies ProjectileExplosion template; DORBulldogCryoReadback checks exact particle/audio pointers"
-      ]
-    },
-    {
       "packagePath": "/Game/WeaponsNTools/Cryospray/STE_Snowball_LingeringCold",
       "roles": [
         "generate",
@@ -2819,30 +3255,13 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/BP_CreateBombOnHit_DualMP",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/BP_ExplosiveReloadComponent_DualMP",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
       "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/Bonuis_ClipSize15_DualMP",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2855,6 +3274,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/Bonus_BaseSpread_HighCaliberRounds_DualMP",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/Bonus_CreateBombOnHit_DualMP",
       "roles": [
         "generate"
@@ -2864,12 +3292,23 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/Bonus_Dmg_DualMP",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 common emitted numeric leaf source and inherited-field check",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/Bonus_DmgBig_DualMP",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2879,6 +3318,15 @@
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/Bonus_MovementSpeed_DualMP",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2896,7 +3344,37 @@
         "generate"
       ],
       "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/Bonus_WPBonus_DualMP",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/BP_CreateBombOnHit_DualMP",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/BP_ExplosiveReloadComponent_DualMP",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "Embedded Detonators child component parent and HitEffect payload"
       ]
     },
     {
@@ -2905,7 +3383,26 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/Penalty_AccuracyLarge_DualMP",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/Penalty_Ammo-200_DualMP",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2914,7 +3411,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2923,7 +3421,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2932,7 +3431,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2941,7 +3441,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2950,7 +3451,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2959,7 +3461,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -2977,7 +3480,17 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_BonusesAndPenalties/Penalty_RoFBig_DualMP",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -3017,6 +3530,27 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_DualMP_FearBerzerkovs_B",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_DualMP_Heavy_U",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification",
+        "S7 stock root presentation element",
+        "S7 fusion root hard reference to stock presentation element"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_DualMP_ReloadSpeed_C",
       "roles": [
         "generate"
@@ -3026,16 +3560,16 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OSB_DualMP",
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OC_DualMP_RunGun_B",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "S7 stock overclock root identity and ordered soft leaf verification"
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/FlameThrower/Overclocks/OC_BonusesAndPenalties/BOnus_StickyDuration+1",
+      "packagePath": "/Game/WeaponsNTools/DualMachinePistols/Overclocks/OSB_DualMP",
       "roles": [
         "generate"
       ],
@@ -3062,7 +3596,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/FlameThrower/Overclocks/OC_BonusesAndPenalties/Bonus_DMG+3_Flamethrower",
+      "packagePath": "/Game/WeaponsNTools/FlameThrower/Overclocks/OC_BonusesAndPenalties/Bonus_Dmg+1_Flamethrower",
       "roles": [
         "generate"
       ],
@@ -3071,7 +3605,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/FlameThrower/Overclocks/OC_BonusesAndPenalties/Bonus_Dmg+1_Flamethrower",
+      "packagePath": "/Game/WeaponsNTools/FlameThrower/Overclocks/OC_BonusesAndPenalties/Bonus_DMG+3_Flamethrower",
       "roles": [
         "generate"
       ],
@@ -3099,6 +3633,15 @@
     },
     {
       "packagePath": "/Game/WeaponsNTools/FlameThrower/Overclocks/OC_BonusesAndPenalties/Bonus_StickyDamage_Flamethrower",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/FlameThrower/Overclocks/OC_BonusesAndPenalties/BOnus_StickyDuration+1",
       "roles": [
         "generate"
       ],
@@ -3323,15 +3866,6 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Ammo300_Gatling",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
       "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Ammo_800",
       "roles": [
         "generate"
@@ -3341,7 +3875,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BarrelProximityDamage",
+      "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Ammo300_Gatling",
       "roles": [
         "generate"
       ],
@@ -3350,7 +3884,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage1",
+      "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BarrelProximityDamage",
       "roles": [
         "generate"
       ],
@@ -3369,6 +3903,15 @@
     },
     {
       "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_5",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage1",
       "roles": [
         "generate"
       ],
@@ -3476,6 +4019,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_Gatling_Ammo_B",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_Gatling_AmmoNew_C",
       "roles": [
         "generate"
@@ -3485,7 +4037,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_Gatling_Ammo_B",
+      "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_Gatling_Damage_U",
       "roles": [
         "generate"
       ],
@@ -3504,15 +4056,6 @@
     },
     {
       "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_Gatling_DamageNew_C",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/GatlingGun/Overclocks/OC_Gatling_Damage_U",
       "roles": [
         "generate"
       ],
@@ -3644,6 +4187,18 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_Buckshot_Enabled_GooCannon",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "sludge explicit asset",
+        "explicit Cook seed",
+        "Sludge trail fusion source"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_BuckshotDamage",
       "roles": [
         "generate",
@@ -3651,7 +4206,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
@@ -3662,7 +4218,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
@@ -3673,11 +4230,12 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_Buckshot_Enabled_GooCannon",
+      "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_ChargedShotDamage_GC",
       "roles": [
         "generate",
         "cook"
@@ -3695,33 +4253,12 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_ChargedShotDamage_GC",
-      "roles": [
-        "generate",
-        "cook"
-      ],
-      "consumers": [
-        "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
       "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_ExplosiveGoo_GooCannon",
-      "roles": [
-        "generate",
-        "cook"
-      ],
-      "consumers": [
-        "sludge explicit asset",
-        "explicit Cook seed"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_FragmentAmount2_GC",
       "roles": [
         "generate",
         "cook"
@@ -3739,7 +4276,20 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_FragmentAmount2_GC",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "sludge explicit asset",
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
@@ -3750,7 +4300,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
@@ -3761,7 +4312,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
@@ -3798,7 +4350,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_PuddleLifeTimeBig_GooCannon",
+      "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_PuddleLifeTime_GooCannon",
       "roles": [
         "generate",
         "cook"
@@ -3809,14 +4361,15 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_PuddleLifeTime_GooCannon",
+      "packagePath": "/Game/WeaponsNTools/GooCannon/Overclocks/OC_BonusesAndPenalties/Bonus_PuddleLifeTimeBig_GooCannon",
       "roles": [
         "generate",
         "cook"
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
@@ -3849,7 +4402,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
@@ -3893,7 +4447,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
@@ -3904,7 +4459,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
@@ -3926,7 +4482,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion source"
       ]
     },
     {
@@ -4036,7 +4593,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion parent or native payload"
       ]
     },
     {
@@ -4047,7 +4605,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion parent or native payload"
       ]
     },
     {
@@ -4059,6 +4618,18 @@
       "consumers": [
         "sludge explicit asset",
         "explicit Cook seed"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/GooCannon/PRJ_BigGoo_Buckshot",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "sludge explicit asset",
+        "explicit Cook seed",
+        "Sludge trail fusion parent or native payload"
       ]
     },
     {
@@ -4080,18 +4651,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/GooCannon/PRJ_BigGoo_Buckshot",
-      "roles": [
-        "generate",
-        "cook"
-      ],
-      "consumers": [
-        "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion parent or native payload"
       ]
     },
     {
@@ -4113,7 +4674,8 @@
       ],
       "consumers": [
         "sludge explicit asset",
-        "explicit Cook seed"
+        "explicit Cook seed",
+        "Sludge trail fusion parent or native payload"
       ]
     },
     {
@@ -4193,7 +4755,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4211,7 +4774,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4260,7 +4824,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Bonus_Radius50_PGL",
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Bonus_Radius_100_PGL",
       "roles": [
         "generate"
       ],
@@ -4269,12 +4833,13 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Bonus_Radius_100_PGL",
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Bonus_Radius50_PGL",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4296,6 +4861,16 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Penalty_Ammo_ClusterMunitions_PGL",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 common emitted numeric leaf source and inherited-field check",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Penalty_Ammo-2_PGL",
       "roles": [
         "generate"
@@ -4314,12 +4889,22 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Penalty_AoEDamage_ClusterMunitions_PGL",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Penalty_AoEDamage-10_PGL",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4328,7 +4913,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4338,6 +4924,15 @@
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Penalty_Radius_ClusterMunitions_PGL1",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4355,7 +4950,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4395,6 +4991,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_PGL_Ammo_C",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_PGL_AmmoB_B",
       "roles": [
         "generate"
@@ -4404,12 +5009,21 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_PGL_Ammo_C",
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_PGL_ClusterMunitions_U",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_PGL_ManualDetonator_B",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
       ]
     },
     {
@@ -4440,6 +5054,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_PGL_SupercellPayload_U",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_PGL_SuperFast_U",
       "roles": [
         "generate"
@@ -4465,6 +5088,15 @@
       "consumers": [
         "Mod/Source/DOREditor/Private/DORMaintenance165.inl",
         "Canonical runtime identity or skipped Actor fixture; not read by normal native generation"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/GrenadeLauncher/UPG_GrenadeLauncher_A_CometicDamage",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4612,12 +5244,22 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/HeavyParticleCannon/Overclocks/OC_BonussesAndPenalties/OC_Penalty_PrismaticLens_AoERadius_HPC",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/HeavyParticleCannon/Overclocks/OC_BonussesAndPenalties/Penalty_AoERange_25_HPC",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4648,6 +5290,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/HeavyParticleCannon/Overclocks/OC_HeavyParticleCannon_PrismaticLens_B",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/HeavyParticleCannon/Overclocks/OC_HeavyParticleCannon_ProjectionModule",
       "roles": [
         "generate"
@@ -4675,6 +5326,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/HeavyParticleCannon/Overclocks/OC_HeavyParticleCannon_ShieldTransferModule_U",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/HeavyParticleCannon/Overclocks/OC_HeavyParticleCannon_VolatileImpact",
       "roles": [
         "generate"
@@ -4695,11 +5355,12 @@
     {
       "packagePath": "/Game/WeaponsNTools/HeavyParticleCannon/WPN_HeavyParticleCannon",
       "roles": [
-        "runtime-reference-only"
+        "generate",
+        "cook"
       ],
       "consumers": [
         "Mod/Source/DOREditor/Private/DORNativeLegacyFlow.inl; Mod/Source/DOREditor/Private/DORNativeProof.inl",
-        "Canonical runtime identity or skipped Actor fixture; not read by normal native generation"
+        "Season 7 #521 native RequiredClass equality and merged radial range leaf"
       ]
     },
     {
@@ -4708,7 +5369,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4717,7 +5379,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4775,12 +5438,39 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Ammo5_LineCutter",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_LineCutter_HighSpeed",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Homing",
       "roles": [
         "generate"
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_BonusesAndPenalties/OC_Bonus_MagazineSize_LineCutter",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4816,7 +5506,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4834,7 +5525,17 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_BonusesAndPenalties/Penalty_ArmorDmg_x05_LineCutter_HighSpeed",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4843,7 +5544,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4861,7 +5563,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -4910,7 +5613,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_BonusesAndPenalties/YawMan_Lifetime_LineCutter",
+      "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_BonusesAndPenalties/YawMan__Linesize_LineCutter",
       "roles": [
         "generate"
       ],
@@ -4919,7 +5622,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_BonusesAndPenalties/YawMan__Linesize_LineCutter",
+      "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_BonusesAndPenalties/YawMan_Lifetime_LineCutter",
       "roles": [
         "generate"
       ],
@@ -4964,6 +5667,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_LineCutter_HighSpeed_B",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/LineCutter/Overclocks/OC_LineCutter_ReverseIt_B",
       "roles": [
         "generate"
@@ -4997,6 +5709,16 @@
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/LineCutter/PRJ_LineCutter2",
+      "roles": [
+        "cook"
+      ],
+      "consumers": [
+        "S7-15 verified runtime parent",
+        "OLD-04 verified runtime parent"
       ]
     },
     {
@@ -5065,7 +5787,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/Bonus_LockOnRateOfFireModifier_LockOnRifle",
+      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/Bonus_LockOnRate_50P_LockOnRifle",
       "roles": [
         "generate"
       ],
@@ -5074,7 +5796,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/Bonus_LockOnRate_50P_LockOnRifle",
+      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/Bonus_LockOnRateOfFireModifier_LockOnRifle",
       "roles": [
         "generate"
       ],
@@ -5137,7 +5859,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_LockOnRate_LockOnRifle",
+      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_LockedROF_LockOnRifle",
       "roles": [
         "generate"
       ],
@@ -5146,7 +5868,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_LockedROF_LockOnRifle",
+      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_LockOnRate_LockOnRifle",
       "roles": [
         "generate"
       ],
@@ -5182,7 +5904,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/Penalty_LockLifetime_LockOnRifle",
+      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/Penalty_LockedShotsRoF_LockOnRifle",
       "roles": [
         "generate"
       ],
@@ -5191,7 +5913,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/Penalty_LockedShotsRoF_LockOnRifle",
+      "packagePath": "/Game/WeaponsNTools/LockOnRifle/Overclocks/OC_BonusesAndPenalties/Penalty_LockLifetime_LockOnRifle",
       "roles": [
         "generate"
       ],
@@ -5316,7 +6038,8 @@
       "consumers": [
         "salvo explicit asset",
         "explicit Cook seed",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion parent or native payload"
       ]
     },
     {
@@ -5340,456 +6063,6 @@
       "consumers": [
         "salvo explicit asset",
         "explicit Cook seed",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_Accuracy_Horizontal_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_Accuracy_HugeHorizontal_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_Accuracy_HugeVertical_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_Accuracy_Vertical_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_AoERadius_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_AreaDamage_1_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_AreaDamage_2x_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_Buckshot_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_ChargeDamage_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_ChargeRate_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_ClusterEnabled_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_ClusterMissile_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_DirectDamage_12_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_DirectDamage_2x_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_DumbfireMissile_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_H_ShotOffset_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_InstantAcceleration_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_InstantSpeed_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_MaxAmmo_2x_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_MaxSpeed_20percent_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_MineHeadMissile_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_PlasmaBursterMissile_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_RateOfFire_Big_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_RateOfFire_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_TurnRate_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_V_ShotOffset_MML_2",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/OC_Bonus_NormalMovementSpeed_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_AoERadius_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_AreaDamage_50p_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_AreaDamage_5_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_AreaDamage_Dumb_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_Butcher_AoERadius_MML_",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_ClipSize_18_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_ClipSize_50p_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_DirectDamage_5_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_DirectDamage_Dumb_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_MaxAmmo_-108_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_MaxAmmo_-36_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_MaxAmmo_-72_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_MaxAmmo_50p_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_MaxVelocity_50P_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_Maxspeed_25p_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_NoGuidance_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_RateOfFire_Cluster_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_velocity_50P_MML",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
         "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
       ]
     },
@@ -5874,6 +6147,477 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_Accuracy_Horizontal_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_Accuracy_HugeHorizontal_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_Accuracy_HugeVertical_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_Accuracy_Vertical_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_AoERadius_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_AreaDamage_1_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_AreaDamage_2x_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_Buckshot_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_ChargeDamage_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_ChargeRate_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_ClusterEnabled_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_ClusterMissile_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_DirectDamage_12_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_DirectDamage_2x_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_DumbfireMissile_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_H_ShotOffset_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_InstantAcceleration_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_InstantSpeed_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_MaxAmmo_2x_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_MaxSpeed_20percent_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_MineHeadMissile_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_PlasmaBursterMissile_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_RateOfFire_Big_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_RateOfFire_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_TurnRate_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Bonus_V_ShotOffset_MML_2",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/OC_Bonus_NormalMovementSpeed_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_AoERadius_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_AreaDamage_5_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_AreaDamage_50p_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_AreaDamage_Dumb_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_Butcher_AoERadius_MML_",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_ClipSize_18_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_ClipSize_50p_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_DirectDamage_5_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_DirectDamage_Dumb_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_MaxAmmo_-108_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_MaxAmmo_-36_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_MaxAmmo_-72_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_MaxAmmo_50p_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_Maxspeed_25p_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_MaxVelocity_50P_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_NoGuidance_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_RateOfFire_Cluster_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OCBonusesAndPenalties/Penalty_velocity_50P_MML",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion source"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/MicroMissileLauncher/Overclocks/OSB_MicroMissileLauncher",
       "roles": [
         "generate"
@@ -5892,7 +6636,8 @@
       "consumers": [
         "salvo explicit asset",
         "explicit Cook seed",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion parent or native payload"
       ]
     },
     {
@@ -5916,7 +6661,8 @@
       "consumers": [
         "salvo explicit asset",
         "explicit Cook seed",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion parent or native payload"
       ]
     },
     {
@@ -5928,7 +6674,8 @@
       "consumers": [
         "salvo explicit asset",
         "explicit Cook seed",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion parent or native payload"
       ]
     },
     {
@@ -5940,7 +6687,8 @@
       "consumers": [
         "salvo explicit asset",
         "explicit Cook seed",
-        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve"
+        "DORValidateNumericSources / CreateDORHurricaneCarriers: exact source leaf, parent, movement template or explicit curve",
+        "Hurricane mine fusion parent or native payload"
       ]
     },
     {
@@ -5958,7 +6706,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -6039,7 +6788,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -6048,7 +6798,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -6057,7 +6808,26 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicrowaveGun/Overclocks/Bonuses/Penalty_Damage_4_MG",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicrowaveGun/Overclocks/Bonuses/Penalty_Damage30P_MG_BrainWave",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -6124,6 +6894,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/MicrowaveGun/Overclocks/OC_BrainWaveScrambler",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/MicrowaveGun/Overclocks/OC_DiffusionRay",
       "roles": [
         "generate"
@@ -6160,6 +6939,18 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/MicrowaveGun/Overclocks/OC_SinusoidalAmplifierV2",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification",
+        "S7 stock root presentation element",
+        "S7 fusion root hard reference to stock presentation element"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/MicrowaveGun/Overclocks/OC_SuperFocusLens",
       "roles": [
         "generate"
@@ -6175,6 +6966,15 @@
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/MicrowaveGun/Upgrades/UPG_MG_CooldownRate",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -6256,7 +7056,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -6305,6 +7106,33 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Damage_NeurotoxinMinelets_Pistol",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Damage4_Pistol",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_BonusesAndPenalties/OC_Penalty_NeurotoxinMinelets_RoF_Pistol",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Recoil_Pistol",
       "roles": [
         "generate"
@@ -6328,7 +7156,17 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_BonusesAndPenalties/Penalty_Ammo-48_Pistol",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -6337,7 +7175,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -6361,10 +7200,12 @@
     {
       "packagePath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_BonusesAndPenalties/STE_DeadBugWalking",
       "roles": [
-        "generate"
+        "generate",
+        "cook"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "Embedded Detonators child component parent and HitEffect payload"
       ]
     },
     {
@@ -6395,6 +7236,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_Pistol_ConductorBullets_B",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_Pistol_ExplosiveReload_U",
       "roles": [
         "generate"
@@ -6410,6 +7260,15 @@
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/Pistol/Overclocks/OC_Pistol_NeurotoxinMinelets_U",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
       ]
     },
     {
@@ -6440,6 +7299,16 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/Pistol/Particles/P_ExplosiveReload_Pistol",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "Embedded Detonators child component parent and HitEffect payload"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/PlasmaCarbine/ID_PlasmaCarbine",
       "roles": [
         "mirror-only"
@@ -6449,7 +7318,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/PlasmaCarbine/Overclocks/OC_BonusesAndPenalties/Bonus_AmmoReturn_PlasmaCarbine",
+      "packagePath": "/Game/WeaponsNTools/PlasmaCarbine/Overclocks/OC_BonusesAndPenalties/Bonus_Ammo_25P_PlasmaCarbine",
       "roles": [
         "generate"
       ],
@@ -6458,7 +7327,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/PlasmaCarbine/Overclocks/OC_BonusesAndPenalties/Bonus_Ammo_25P_PlasmaCarbine",
+      "packagePath": "/Game/WeaponsNTools/PlasmaCarbine/Overclocks/OC_BonusesAndPenalties/Bonus_AmmoReturn_PlasmaCarbine",
       "roles": [
         "generate"
       ],
@@ -6485,6 +7354,15 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/PlasmaCarbine/Overclocks/OC_BonusesAndPenalties/Bonus_Damage_8_PlasmaCarbine",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/PlasmaCarbine/Overclocks/OC_BonusesAndPenalties/Bonus_DBSTE_ElementalWeakness_PlasmaCarbine",
       "roles": [
         "generate"
@@ -6495,15 +7373,6 @@
     },
     {
       "packagePath": "/Game/WeaponsNTools/PlasmaCarbine/Overclocks/OC_BonusesAndPenalties/Bonus_DBSTE_TemperatureWeakness_PlasmaCarbine",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/PlasmaCarbine/Overclocks/OC_BonusesAndPenalties/Bonus_Damage_8_PlasmaCarbine",
       "roles": [
         "generate"
       ],
@@ -7097,7 +7966,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -7124,7 +7994,8 @@
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -7155,21 +8026,23 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/Revolver/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Damage20",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "dual explicit asset"
-      ]
-    },
-    {
       "packagePath": "/Game/WeaponsNTools/Revolver/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Damage_50p",
       "roles": [
         "generate"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/Revolver/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Damage20",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "dual explicit asset",
+        "S7 targeted typed numerical source and inherited-field equality"
       ]
     },
     {
@@ -7218,6 +8091,24 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/Revolver/Overclocks/OC_BonusesAndPenalties/Shrapnel/OC_Penalty_RateOfFire_Revolver",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/Revolver/Overclocks/OC_BonusesAndPenalties/Shrapnel/OC_Penalty_Shrapnel_Damage_DismantlingRounds",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/Revolver/Overclocks/OC_Revolver_ClipSize_B",
       "roles": [
         "generate"
@@ -7233,6 +8124,15 @@
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/Revolver/Overclocks/OC_Revolver_DismantlerRounds",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
       ]
     },
     {
@@ -7272,12 +8172,352 @@
       ]
     },
     {
+      "packagePath": "/Game/WeaponsNTools/Revolver/Overclocks/OC_Revolver_Stun_C",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification"
+      ]
+    },
+    {
       "packagePath": "/Game/WeaponsNTools/Revolver/Overclocks/OSB_Revolver",
       "roles": [
         "generate"
       ],
       "consumers": [
         "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/HighPressureAssets/PRJ_HighPressureRounds",
+      "roles": [
+        "cook"
+      ],
+      "consumers": [
+        "S7-17 verified runtime parent",
+        "S7-16 verified runtime parent",
+        "S7-18 verified runtime parent"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_Ammo6_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_Damage1_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_NumPellets_2x_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_NumPellets1_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_Pellets_ShockwaveAmplifier_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_Reload_SawefOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFire_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage8_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Dmg-BlastWave_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_HorizontalSpread_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ReloadSpeed_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ShockWaveDamage_SawedOff_HighPressure",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ShotgunJump_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Spread_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Ammo_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_AmmoPercentage_HPR_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_AmmoSmall_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Recoil_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_ReloadSpeed_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Spread_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Pen_Ammo2x_SawefOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates",
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Penalty_PelletCount_ShellShocker_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Penalty_Spread_ShellShocker_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 targeted typed numerical source and inherited-field equality"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_Accuracy_B",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_Damage_U",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_DMG_C",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_DoubleBarrel_C",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_HighPressureRounds_U",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification",
+        "S7 stock root presentation element",
+        "S7 fusion root hard reference to stock presentation element"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_MaxAmmo_C",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_ShellShocker_U",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "S7 stock overclock root identity and ordered soft leaf verification",
+        "S7 stock root presentation element"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_ShotgunJump_C",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OSB_SawedOff",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/UPG_SawedOff_C_LoadedShells",
+      "roles": [
+        "generate",
+        "cook"
+      ],
+      "consumers": [
+        "S7-17 stock loaded-shell mod"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/WPN_SawedOffShotgun",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Season 7 #561 native RequiredClass equality for both preserved damage leaves"
       ]
     },
     {
@@ -7327,15 +8567,6 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_BonusesAndPenalties/Bonus_EMPDischarge_SMG",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
       "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_BonusesAndPenalties/Bonus_ElectricDamage_SMG",
       "roles": [
         "generate"
@@ -7346,6 +8577,15 @@
     },
     {
       "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_BonusesAndPenalties/Bonus_ElectrifyPlatform_SMG",
+      "roles": [
+        "generate"
+      ],
+      "consumers": [
+        "Reviewed existing native authoring roots, leaves, categories and templates"
+      ]
+    },
+    {
+      "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_BonusesAndPenalties/Bonus_EMPDischarge_SMG",
       "roles": [
         "generate"
       ],
@@ -7435,7 +8675,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSizeBig_SMG",
+      "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize_SMG",
       "roles": [
         "generate"
       ],
@@ -7444,7 +8684,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSize_SMG",
+      "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_BonusesAndPenalties/Penalty_ClipSizeBig_SMG",
       "roles": [
         "generate"
       ],
@@ -7516,7 +8756,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_SMG_RoF-new_C",
+      "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_SMG_RoF_U",
       "roles": [
         "generate"
       ],
@@ -7525,7 +8765,7 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_SMG_RoF_U",
+      "packagePath": "/Game/WeaponsNTools/SMG/Overclocks/OC_SMG_RoF-new_C",
       "roles": [
         "generate"
       ],
@@ -7579,266 +8819,13 @@
       ]
     },
     {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_Ammo6_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_Damage1_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_NumPellets1_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_NumPellets_2x_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_Reload_SawefOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFire_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage8_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Dmg-BlastWave_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_HorizontalSpread_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_ShotgunJump_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Spread_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_AmmoSmall_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Ammo_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Recoil_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_ReloadSpeed_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/OC_Penalty_Spread_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Pen_Ammo2x_SawefOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_Accuracy_B",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_DMG_C",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_Damage_U",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_DoubleBarrel_C",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_MaxAmmo_C",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_SawedOff_ShotgunJump_C",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OSB_SawedOff",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/_UpgradeCategories/UPC_Accuracy",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/_UpgradeCategories/UPC_ProjectileSpeed",
+      "packagePath": "/Game/GameElements/Damage/DMG_Disintegrate",
       "roles": [
         "generate",
         "cook"
       ],
       "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates",
-        "explicit Cook seed"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/_UpgradeCategories/UPC_RateOfFire",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/_UpgradeCategories/UPC_ReloadSpeed",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
-      ]
-    },
-    {
-      "packagePath": "/Game/WeaponsNTools/_UpgradeCategories/UPC_TotalAmmo",
-      "roles": [
-        "generate"
-      ],
-      "consumers": [
-        "Reviewed existing native authoring roots, leaves, categories and templates"
+        "Thermal arrow stock class and shock domain"
       ]
     }
   ],

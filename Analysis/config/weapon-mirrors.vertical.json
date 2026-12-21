@@ -1,6 +1,6 @@
 {
   "schema": "dual-overclock-reward.weapon-mirrors.v1",
-  "gameBuild": "FSD main CL 148500",
+  "gameBuild": "Steam build 27284476",
   "verticalOnly": true,
   "weapons": [
     {
@@ -9,8 +9,8 @@
       "pairId": "a2edc4fa1d61b86f",
       "sourceWeaponPackage": "/Game/WeaponsNTools/PlasmaCarbine/WPN_PlasmaCarbine",
       "sourceWeaponObject": "WPN_PlasmaCarbine",
-      "sourceWeaponUassetSha256": "ca78876bd94e3a6ac2ead84f0d89d858a4e82aa77027c9b14cb638aac3a7c8c8",
-      "sourceWeaponUexpSha256": "f80837347644fb9f2ee860c3155117a6149aafa971b0f30fe467185a78080812",
+      "sourceWeaponUassetSha256": "b70ebd6a5ef8908e8358ce6e1b9337854946224e47d4986e5da3359148c82753",
+      "sourceWeaponUexpSha256": "4100742753b858aaa315a7d3b280edb6d50f17354c244dc771e0e4375e74e061",
       "sourceBankPackage": "/Game/WeaponsNTools/PlasmaCarbine/Overclocks/OSB_PlasmaCarbine",
       "sourceBankObject": "OSB_PlasmaCarbine",
       "sourceBankUassetSha256": "08faf409bfe950aa59a31957ac7f1ff0c903f9b2ccff450b659408cc7e0b2637",

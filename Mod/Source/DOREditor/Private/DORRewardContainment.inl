@@ -768,7 +768,7 @@ bool BuildDORRewardContainment(UBlueprint* Safety, UBlueprint* Rig, UBlueprint* 
         WeaponIndices.Add(Paths.FindOrAdd(TEXT("DOR_RewardWeaponPaths")).AddUnique(WeaponPath));
         TestIndices.Add(Index);
     }
-    if(PairIds.Num()!=453 || Legacy!=5 || OverridesUsed!=CarrierOverrides.Num())return false;
+    if(PairIds.Num()!=DORSupportedPairTestIndices().Num() || Legacy!=5 || OverridesUsed!=CarrierOverrides.Num())return false;
     auto* Defaults=Safety->GeneratedClass->GetDefaultObject();
     for(const auto& Column:Objects)
     {

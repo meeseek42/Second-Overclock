@@ -1,8 +1,8 @@
 # 第二超频，肉鸽深岩 | Second Overclock, Roguelike DRG
 
-[English](README.en.md) · [mod.io 主页](https://mod.io/g/drg/m/second-overclock-roguelike-drg) · [已知问题与待实现组合](Docs/KNOWN_ISSUES.zh-CN.md)
+[English](README.en.md) · [mod.io 主页](https://mod.io/g/drg/m/second-overclock-roguelike-drg) · [已知问题与定制组合](Docs/KNOWN_ISSUES.zh-CN.md)
 
-本项目是《深岩银河》（Deep Rock Galactic）的机制扩展 Mod，支持在保留原版超频正负属性与特殊机制的前提下，为武器注入并融合**第二枚超频**。目前已适配全部 4 个职业的 24 把主副武器，共计 **453 种可用融合组合**，处理了底层的机制冲突、装备动态加载与多人联机同步。
+本项目是《深岩银河》（Deep Rock Galactic）的机制扩展 Mod，支持在保留原版超频正负属性与特殊机制的前提下，为武器注入并融合**第二枚超频**。目前已适配全部 4 个职业的 24 把主副武器，共计 **604 种可用融合组合**，处理了底层的机制冲突、装备动态加载与多人联机同步。
 
 > **玩家指引**：本仓库仅托管源码、数据配表与构建工具链，直接下载源码 ZIP 无法作为 Mod 安装。**普通玩家请前往 [mod.io 页面](https://mod.io/g/drg/m/second-overclock-roguelike-drg)订阅游玩并查看完整说明**（需配合 [ModHub](https://mod.io/g/drg/m/mod-hub) 使用，兼容游戏内原生订阅与 MINT / mintcat 加载器）。
 
@@ -18,7 +18,7 @@
 
 - **环境要求**：Windows、PowerShell 7、Node.js 22、.NET 8 SDK、Unreal Engine 4.27.2，以及固定版本的兼容 FSD 模板。
 - **构建入口**：新环境请按 `PUBLIC-TOOLCHAIN.md` 准备输入，并显式使用 `-StartAt Generate`；`Build-DORMod.ps1` 默认从匹配的已生成资产继续 Cook、镜像及打包，缺少前置产物直接停止。
-- **版本标识**：面向玩家的已发布版本为 **0.93.14**；源码中的 `0.93.15-alpha171-storage-namespace` 为目录迁移候选，尚待实机验证。
+- **版本标识**：当前源码版本为 **0.93.15**，玩家可在 mod.io 查看已发布版本。
 
 ## 后续开发计划 (TODO)
 
@@ -30,7 +30,7 @@
 
 ## 问题反馈与日志提取
 
-当前已确认 Bug、架构边界及 8 组暂未实装的冲突组合详见[已知问题与待实现组合](Docs/KNOWN_ISSUES.zh-CN.md)。
+当前已确认 Bug、架构边界及 定制组合详见[已知问题与定制组合](Docs/KNOWN_ISSUES.zh-CN.md)。
 
 - **GitHub Issues**：[Bug 反馈、功能建议、机制讨论及构建问题](https://github.com/meeseek42/Second-Overclock/issues)
 - **mod.io 评论区**：[日常游玩反馈](https://mod.io/g/drg/m/second-overclock-roguelike-drg)

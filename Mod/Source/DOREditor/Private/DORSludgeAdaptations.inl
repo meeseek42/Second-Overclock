@@ -13,13 +13,30 @@ bool DORSetOriginalRootElements(UItemUpgrade* Root, const TSharedPtr<FJsonObject
     {
         auto Ref = Value->AsObject();
         auto* Source = LoadObject<UItemUpgrade>(nullptr, *Ref->GetStringField(TEXT("sourceRoot")));
-        if (!Source || Ref->GetStringField(TEXT("property")) != TEXT("Elements") || Ref->GetStringField(TEXT("sourceField")) != TEXT("Elements[0]")) return false;
+        int32 SourceIndex = 0;
+        int32 SourceCount = 1;
+        Ref->TryGetNumberField(TEXT("sourceIndex"), SourceIndex);
+        Ref->TryGetNumberField(TEXT("sourceCount"), SourceCount);
+        if (!Source || Ref->GetStringField(TEXT("property")) != TEXT("Elements") ||
+            Ref->GetStringField(TEXT("sourceField")) != FString::Printf(TEXT("Elements[%d]"), SourceIndex)) return false;
         FScriptArrayHelper Original(Array, Array->ContainerPtrToValuePtr<void>(Source));
-        if (Original.Num() != 1) return false;
-        UObject* Element = Inner->GetObjectPropertyValue(Original.GetRawPtr(0));
-        if (!Element || Element->GetOuter() != Source || !Element->HasAnyFlags(RF_Public) ||
+        if (Original.Num() != SourceCount || !Original.IsValidIndex(SourceIndex)) return false;
+        UObject* Element = Inner->GetObjectPropertyValue(Original.GetRawPtr(SourceIndex));
+        if (!Element || Element->GetOuter() != Source ||
             Element->GetName() != Ref->GetStringField(TEXT("expectedObjectName")) ||
             Element->GetClass()->GetPathName() != Ref->GetStringField(TEXT("expectedClassPath"))) return false;
+        bool bCopyOwned = false;
+        Ref->TryGetBoolField(TEXT("copyOwned"), bCopyOwned);
+        if (bCopyOwned)
+        {
+            // Private stock subobjects cannot be imported across packages.
+            if (Element->HasAnyFlags(RF_Public)) return false;
+            const FName CopyName(*FString::Printf(TEXT("DORRootElement_%d"), Destination.Num()));
+            UObject* Copy = StaticDuplicateObject(Element, Root, CopyName);
+            if (!Copy || Copy == Element || Copy->GetOuter() != Root || Copy->GetClass() != Element->GetClass()) return false;
+            Element = Copy;
+        }
+        else if (!Element->HasAnyFlags(RF_Public)) return false;
         bool Present = false;
         for (int32 I=0; I<Destination.Num(); ++I) Present |= Inner->GetObjectPropertyValue(Destination.GetRawPtr(I)) == Element;
         if (!Present) Inner->SetObjectPropertyValue(Destination.GetRawPtr(Destination.AddValue()), Element);
@@ -127,6 +144,19 @@ bool CreateDORSludgeAdaptations(const TArray<TSharedPtr<FJsonObject>>& Pairs)
                 P->SetObjectPropertyValue_InContainer(Clone,Target);
                 Changed = TEXT("RequiredClass");
             }
+            else if (Kind == TEXT("sludge-buckshot-velocity"))
+            {
+                if (Pair->GetIntegerField(TEXT("testIndex")) != 594 || Pair->GetStringField(TEXT("pairId")) != TEXT("5dd43c2715d8da9c") ||
+                    Source->GetClass()->GetPathName() != TEXT("/Script/FSD.ProjectileUpgrade") ||
+                    Source->GetName() != TEXT("Bonus_BuckshotVelocity_GC")) return false;
+                auto* P = FindFProperty<FClassProperty>(Clone->GetClass(), TEXT("ProjectileClass"));
+                auto* Target = LoadObject<UClass>(nullptr, *Write->GetStringField(TEXT("value")));
+                if (!P || !Target || !Target->IsChildOf(P->MetaClass) ||
+                    GetPathNameSafe(P->GetObjectPropertyValue_InContainer(Source)) != Write->GetStringField(TEXT("expected")) ||
+                    Target->GetName() != TEXT("PRJ_DOR594_BuckshotTrail_C")) return false;
+                P->SetObjectPropertyValue_InContainer(Clone, Target);
+                Changed = TEXT("ProjectileClass");
+            }
             else if (Kind == TEXT("charged-projectile-switch"))
             {
                 if (Source->GetClass()->GetPathName()!=TEXT("/Script/FSD.WeaponSwitchProjectileUpgrade")) return false;
@@ -162,6 +192,16 @@ bool CreateDORSludgeAdaptations(const TArray<TSharedPtr<FJsonObject>>& Pairs)
                 P->SetObjectPropertyValue_InContainer(Struct,Target);
                 for (TFieldIterator<FProperty> F(S->Struct); F; ++F) if (*F!=P && *F!=C && !F->Identical_InContainer(Struct,Original)) return false;
                 Changed=TEXT("Projectile");
+            }
+            else if (Kind == TEXT("embedded-detonators-component"))
+            {
+                if (Pair->GetIntegerField(TEXT("testIndex"))!=577 || Pair->GetStringField(TEXT("pairId"))!=TEXT("a0183d0be5435ca9") ||
+                    !DOR577AdaptCounter(Source,Clone,Write))
+                {
+                    UE_LOG(LogDORGenerateAssets,Error,TEXT("DOR577 isolated counter creation failed for %s"),*Path);
+                    return false;
+                }
+                Changed = TEXT("ComponentClass");
             }
             else if (Kind == TEXT("full-lock-auto-component"))
             {

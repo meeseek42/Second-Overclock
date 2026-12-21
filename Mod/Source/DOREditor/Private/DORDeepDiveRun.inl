@@ -15,7 +15,7 @@ bool BuildDORDeepDiveRun(UBlueprint* Master,UBlueprint* Safety,UBlueprint* Prefe
 
     const TArray<FName> Ints={TEXT("Schema"),TEXT("EntryStage"),TEXT("DDStage1"),TEXT("DDStage2"),TEXT("Revision")};
 
-    const TArray<FName> Bools={TEXT("ActiveHideHighLoad"),TEXT("ActiveModEnabled"),TEXT("DDMode"),TEXT("ManualRewardBlocked")};
+    const TArray<FName> Bools={TEXT("ActiveHideHighLoad"),TEXT("ActiveHideUnstable"),TEXT("ActiveModEnabled"),TEXT("DDMode"),TEXT("ManualRewardBlocked")};
 
     const TArray<FName> StringArrays={TEXT("DDRosterKeys"),TEXT("ReplayPlayerKeys"),TEXT("RewardedPlayerSlotKeys"),TEXT("IssuedOpportunities"),TEXT("OpportunitySources"),TEXT("OriginalGroupKeys"),TEXT("OpportunityWaveClosed")};
 
@@ -256,6 +256,7 @@ bool BuildDORDeepDiveRun(UBlueprint* Master,UBlueprint* Safety,UBlueprint* Prefe
         F.Set(TEXT("ActiveModEnabled"),F.Field(P,Preferences->GeneratedClass,TEXT("Enabled")));
         F.Set(TEXT("DDMode"),F.Field(P,Preferences->GeneratedClass,TEXT("DeepDive")));
         F.Set(TEXT("ActiveHideHighLoad"),F.Field(P,Preferences->GeneratedClass,TEXT("HideHighLoad")));
+        F.Set(TEXT("ActiveHideUnstable"),F.Field(P,Preferences->GeneratedClass,TEXT("HideUnstable")));
         F.Set(TEXT("DDStage1"),ClampStage(F,F.Field(P,Preferences->GeneratedClass,TEXT("DDStage1"))));
         F.Set(TEXT("DDStage2"),F.Math(TEXT("Max"),F.Get(TEXT("DDStage1")),ClampStage(F,F.Field(P,Preferences->GeneratedClass,TEXT("DDStage2")))));
         F.Put(F.Get(TEXT("DDRun")),RC,TEXT("RunId"),F.Text(F.Call(UKismetGuidLibrary::StaticClass(),TEXT("NewGuid"))->GetReturnValuePin(),TEXT("Conv_GuidToString")));

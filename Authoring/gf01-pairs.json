@@ -88,7 +88,7 @@
       "schematicGuid": "EC8A4144-C83000E8-53434845-4D413039",
       "modHubOptionLabel": "9 | 侦察兵 · GK2突击步枪 · 点射扳机 + 自制火药",
       "originalLeafCounts": [
-        7,
+        8,
         1
       ],
       "orderedLeafObjectPaths": [
@@ -99,6 +99,7 @@
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_Damage_2_AssaultRifle.OC_Bonus_Damage_2_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_DisableFullAuto_AssaultRifle.OC_Bonus_DisableFullAuto_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Penalty_RoF-X_AssaultRifle.OC_Penalty_RoF-X_AssaultRifle",
+        "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle.OC_Bonus_BurstFinalShotBonusDamage_AssaultRifle",
         "/Game/WeaponsNTools/AssaultRifle/Overclocks/OC_BonusesAndPenalties/OC_Bonus_RandomDamage_AssaultRifle.OC_Bonus_RandomDamage_AssaultRifle"
       ],
       "componentOwnerLeaves": [],

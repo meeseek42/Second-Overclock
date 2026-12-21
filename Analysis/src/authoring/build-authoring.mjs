@@ -65,6 +65,7 @@ export function buildAuthoring({sourceReceipt,publicRoot=projectDir}) {
   publicRoot=path.resolve(publicRoot);
   const native=verifySourceReceipt(sourceReceipt,path.join(publicRoot,'Authoring/native-compatibility.json'));
   const {profile,facts,root}=native, read=name=>json(path.join(publicRoot,name));
+  const expectationShippingExeSha256=profile.source.expectationShippingExeSha256??profile.source.shippingExeSha256;
   const inputs=maintainedFiles(publicRoot), families={};
   for(const [name,expected] of Object.entries(profile.authoringLocks??{})) {
     const value=read(name);
@@ -73,9 +74,14 @@ export function buildAuthoring({sourceReceipt,publicRoot=projectDir}) {
   requireFact(Object.keys(profile.authoringLocks??{}).length>=10,'Compatibility profile lacks reviewed authoring locks');
   const base=read('Authoring/runtime-base.json'), identities=read('Authoring/stable-identities.json').pairs;
   const overclocks=read('Authoring/overclock-identities.json').overclocks, admission=read('Authoring/admission.json');
-  requireFact(base.pairs.length===456 && identities.length===456 && overclocks.length===160,'Public identity count changed');
-  requireFact(admission.pairs.length===456 && admission.pairs.filter(x=>x.admitted).length===453,'Admission changed');
-  base.pairs.forEach((row,i)=>{requireFact(row.pairId===identities[i].pairId && row.testIndex===identities[i].testIndex,'Ordered runtime identity changed');requireFact(admission.pairs[i].pairId===row.pairId && admission.pairs[i].runtimeCode===row.testIndex,'Admission identity changed');});
+  const admittedCodes=admission.pairs.filter(row=>row.admitted).map(row=>row.runtimeCode);
+  requireFact(base.pairs.length===admission.catalogPairs && identities.length===admission.catalogPairs &&
+    admission.pairs.length===admission.catalogPairs && admittedCodes.length===admission.admittedPairs &&
+    overclocks.length===profile.roots.length,'Catalog or admission count changed');
+  base.pairs.forEach((row,i)=>{
+    requireFact(row.pairId===identities[i].pairId && row.testIndex===i+1 && row.testIndex===identities[i].testIndex,'Ordered runtime identity changed');
+    requireFact(admission.pairs[i].pairId===row.pairId && admission.pairs[i].runtimeCode===row.testIndex,'Admission identity changed');
+  });
   const authoring=path.join(root,'authoring'), receiptPath=path.join(authoring,'prepared-inputs.json');
   fs.mkdirSync(authoring,{recursive:true}); if(fs.existsSync(receiptPath))fs.unlinkSync(receiptPath);
   const provenance={schema:'dor.public-prepared.v1',profileId:profile.profileId,profileSha256:fileHash(path.join(publicRoot,'Authoring/native-compatibility.json')),sourceReceiptSha256:fileHash(sourceReceipt),adapterVersion:1};
@@ -83,21 +89,32 @@ export function buildAuthoring({sourceReceipt,publicRoot=projectDir}) {
   const gf01Contract={...gf01,schema:gf01.legacySchema,provenance};delete gf01Contract.legacySchema;
   requireFact(gf01Contract.pairs.length===155,'GF01 count');
   writeJson(path.join(authoring,'gf01-contract.json'),gf01Contract);
+  const numericSources=new Set(facts.inputs.map(input=>input.sourceObjectPath));
   for(const family of familyNames) {
     const authored=read(`Authoring/recipes/${family}.json`), contract={...authored,schema:authored.legacySchema,provenance,recipes:authored.recipes.map(compileRecipe)};
     delete contract.legacySchema;delete contract.family;
     const contractFile=path.join(authoring,`${family}-recipes.json`);writeJson(contractFile,contract);
-    const evidence={schema:`dor.${family}.resolved-native-inputs.v1`,contractSha256:fileHash(contractFile),shippingExeSha256:native.receipt.source.shippingExe.sha256.toUpperCase(),expectationShippingExeSha256:profile.source.shippingExeSha256.toUpperCase(),provenance,
-      inputs:facts.inputs.map(input=>({...input,nativeEvidence:[{factId:input.factId,profileSha256:provenance.profileSha256,sourceIdentity:native.receipt.source.shippingExe.sha256,expectationBasis:profile.source.shippingExeSha256,validationStage:'loaded-UObject',shippingDefaultProved:false}]})),
+    const evidence={schema:`dor.${family}.resolved-native-inputs.v1`,contractSha256:fileHash(contractFile),shippingExeSha256:native.receipt.source.shippingExe.sha256.toUpperCase(),expectationShippingExeSha256:expectationShippingExeSha256.toUpperCase(),provenance,
+      inputs:facts.inputs.map(input=>({...input,nativeEvidence:[{factId:input.factId,profileSha256:provenance.profileSha256,sourceIdentity:native.receipt.source.shippingExe.sha256,expectationBasis:expectationShippingExeSha256,validationStage:'loaded-UObject',shippingDefaultProved:false}]})),
       roots:facts.roots,carriers:facts.carriers,carrierSources:facts.carrierSources};
+    const stockEdits=new Set(contract.recipes.flatMap(row=>(row.sourceEdits??[])
+      .map(edit=>edit.sourceObjectPath)).filter(name=>!numericSources.has(name)));
+    if(stockEdits.size)
+      evidence.stockSourceEdits=(facts.stockReferences??[]).filter(ref=>stockEdits.has(ref.sourceObjectPath));
     if(family==='gf02')validateGF02ResolvedInputs(contract,evidence);
     if(family==='gf03')validateGF03ResolvedInputs(contract,evidence);
     if(family==='gf04')validateGF04ResolvedInputs(contract,evidence);
     const evidenceFile=path.join(authoring,`${family}-resolved-native-inputs.json`);writeJson(evidenceFile,evidence);
     families[family]={contract,evidence,contractSha256:fileHash(contractFile),evidenceSha256:fileHash(evidenceFile)};
   }
-  requireFact(Object.values(families).reduce((n,f)=>n+f.contract.recipes.length,0)===294,'Recipe count');
-  const manifest=buildRuntimeManifest({runtimeManifest:path.join(authoring,'runtime-pairs.json'),runtimePairsCsv:path.join(authoring,'runtime-pairs.csv'),runtimeTestIndexCsv:path.join(authoring,'pair-test-index.csv')},{base,overclocks,families,provenance});
+  const manifest=buildRuntimeManifest({runtimeManifest:path.join(authoring,'runtime-pairs.json'),runtimePairsCsv:path.join(authoring,'runtime-pairs.csv'),runtimeTestIndexCsv:path.join(authoring,'pair-test-index.csv')},{base,overclocks,families,provenance,admittedCodes});
+  const stockReferences=new Set((facts.stockReferences??[]).map(row=>row.sourceObjectPath));
+  for(const row of manifest.pairs.slice(456)){
+    const identity=identities[row.testIndex-1];
+    requireFact(admittedCodes.includes(row.testIndex) && canonical(row.finalLeafObjectPaths)===canonical(identity.finalLeafObjectPaths),
+      'Appended fusion has missing admission or changed leaves '+row.testIndex);
+    requireFact(row.orderedLeafObjectPaths.every(path=>stockReferences.has(path)),'Missing validated stock reference for fusion '+row.testIndex);
+  }
   for(const row of gf01Contract.pairs) {
     const actual=manifest.pairs.find(p=>p.pairId===row.pairId);
     requireFact(actual.testIndex===row.testIndex && canonical(actual.finalLeafObjectPaths)===canonical(row.orderedLeafObjectPaths),'GF01 immutable baseline changed '+row.pairId);
@@ -108,5 +125,5 @@ export function buildAuthoring({sourceReceipt,publicRoot=projectDir}) {
   const names=['gf01-contract.json',...familyNames.flatMap(f=>[`${f}-recipes.json`,`${f}-resolved-native-inputs.json`]),'runtime-pairs.json','runtime-pairs.csv','pair-test-index.csv','display-overrides.json'];
   const receipt={...provenance,complete:true,sourceReceiptSha256:fileHash(sourceReceipt),authoringInputs:inventory(publicRoot,inputs),members:inventory(root,['source-receipt.json',...names.map(n=>'authoring/'+n)]),runtimeManifestHash:manifest.manifestHash};
   const pending=path.join(authoring,'prepared-inputs.pending.json');writeJson(pending,receipt);verifyPreparedInputs(pending,publicRoot);fs.renameSync(pending,receiptPath);
-  return {receiptPath,manifestHash:manifest.manifestHash,pairs:manifest.pairs.length,admitted:453};
+  return {receiptPath,manifestHash:manifest.manifestHash,pairs:manifest.pairs.length,admitted:admittedCodes.length};
 }

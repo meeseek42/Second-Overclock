@@ -23,11 +23,27 @@ Fresh preparation hashes actual originals, passes one disposable PAK copy to `Un
 
 Ten explicit ownership entries prevent generated stubs, validator test literals and the runtime-only DropPod soft-class expectation from becoming original package seeds. Dynamic authoring selectors use the same ownership rules. The dependency inventory distinguishes these expectations from staged originals and marks the mirror source triple.
 
-To prepare a second private output from a verified cache, add `-ReuseReceipt <completed source-receipt.json>`. Cache reuse verifies the complete member closure, profile, actual original-source provenance and semantic validator/inspector identities. Changed whole-source provenance requires fresh preparation for cache freshness; it does not make that source version incompatible. The cache path performs no extraction or inspector launches. Changed/missing prepared members always fail integrity checks.
+### Shared native cache
+
+Use the same command with a **new, empty output directory** for each batch. By default the CLI shares `.local/native-cache` across batches. Use `-CacheDirectory <private directory>` to choose another location. Keep this directory separate from outputs. Retain the first successful output for each source version. The cache records its absolute source receipt path and a copy of the matching profile. Every use verifies the receipt, profile, actual PAK and Shipping EXE hashes and the complete prepared member closure. Each output still has independent Content files, native facts and inventories, so a finished build can be verified without the cache.
+
+To start with an existing verified preparation, register it **before changing its profile**. Registration reads the completed receipt and its members. It does not extract the PAK, copy Content or adopt historical Inspector JSON files.
+
+```powershell
+node Scripts/Prepare-DORNativeInputs.mjs --register-source --reuse-receipt .local/prepared/current/source-receipt.json
+```
+
+Add `--reuse-profile <exact original profile file>` if the maintained profile has already changed, and `--cache-directory <directory>` for a custom cache. Register again if the retained output moves. A stale record stops preparation. For damaged inspection records, select a clean cache directory and register the verified source there.
+
+Automatic reuse recomputes the dependency closure and semantic facts for the current recipes and profile. A package needs inspection only when its cached record is absent or its identity, original members (including companions), Inspector build, dependencies, host or parser options differ. Compressed records are checksummed against those cache keys. The CLI reports hits and misses. Raw JSON is transient for one batch of at most 128 packages. Use `-KeepInspection` with a registered source or explicit receipt for a full research capture. This reruns the Inspector and keeps the raw output in that batch.
+
+A new PAK or Shipping EXE selects a separate source record. Byte-identical packages with matching identities and tools can still reuse inspection results. If a recipe needs a package outside the retained closure, rerun with `-FreshExtraction` to refresh the reference from the actual original. Extraction uses a disposable copy and temporary unpacking. Both are discarded on normal completion or handled failure. An interrupted process may leave private scratch under the output directory.
+
+For explicit reuse, `-ReuseReceipt <completed source-receipt.json>` alone retains strict same-profile, same-validator, same-Inspector fact reuse. Add `-ReuseProfile <profile matching the receipt>` to revalidate packages after a profile or validator update. A mismatch with the supplied original files or a changed prepared member stops explicit reuse.
 
 ## Compare native overclocks across game versions
 
-Run the comparison before updating maintained expectations or preparing the new build. Use a separate, complete original `FSD/Content` extraction for each version. For a version you still have in PAK form, run `UnrealPak.exe <disposable-original-pak-copy> -Extract <private-extraction-directory>` and pass the resulting `FSD/Content` directory. A previous preparation's full `extraction/unpacked/FSD/Content` can supply the baseline. The prepared `Content` subset may omit assets outside its selected dependency inventory.
+Run the comparison before updating maintained expectations or preparing the new build. Use a separate, complete original `FSD/Content` extraction for each version. For a version you still have in PAK form, run `UnrealPak.exe <disposable-original-pak-copy> -Extract <private-extraction-directory>` and pass the resulting `FSD/Content` directory. A historical full `extraction/unpacked/FSD/Content` can supply the baseline. New preparations discard this temporary extraction. The prepared `Content` subset may omit assets outside its selected dependency inventory.
 
 ```powershell
 dotnet build Analysis/tools/UAssetInspector -c Release

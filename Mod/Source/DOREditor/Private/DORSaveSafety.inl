@@ -41,6 +41,27 @@ struct FDORSafeGraph
     {
         auto* R = AddSelfCall(G, N, ++Serial * 160, 0); Run(R); return R;
     }
+    bool VerifyForwardCall(FName Name) const
+    {
+        int32 Count = 0;
+        for (auto* Node : G->Nodes)
+        {
+            auto* CallNode = ::Cast<UK2Node_CallFunction>(Node);
+            if (!CallNode || CallNode->FunctionReference.GetMemberName() != Name) continue;
+            ++Count;
+            for (FName Pin : {UEdGraphSchema_K2::PN_Execute, UEdGraphSchema_K2::PN_Then})
+            {
+                auto* Exec = CallNode->FindPin(Pin);
+                if (!Exec || Exec->LinkedTo.Num() != 1 || Exec->LinkedTo[0]->GetOwningNode() == Node)
+                {
+                    UE_LOG(LogTemp, Error, TEXT("DOR exec link invalid %s.%s.%s"), *G->GetPathName(), *Name.ToString(), *Pin.ToString());
+                    return false;
+                }
+            }
+        }
+        UE_LOG(LogTemp, Display, TEXT("DOR forward call %s.%s count=%d"), *G->GetPathName(), *Name.ToString(), Count);
+        return Count == 1;
+    }
     UEdGraphPin* Get(const FName N)
     {
         auto* P=AddVariableGet(G, N, ++Serial * 160, 100)->GetValuePin();

@@ -22,9 +22,14 @@ bool BuildDOR154NoticeRegistration(UBlueprint* Cave,UBlueprint* Rig,const FStrin
     Add(TEXT("SupplyUnpromotedDelivered"),TEXT("[管理层] {0}的当前职业尚未晋升，已自动发放标准战地补给。"),TEXT("[Management] {0}'s current class is unpromoted; automatic Field Resupply delivered."));
     Add(TEXT("SupplyUnpromotedPending"),TEXT("[管理层] {0}的当前职业尚未晋升，已自动选择标准战地补给，将在救起后发放。"),TEXT("[Management] {0}'s current class is unpromoted; automatic Field Resupply is pending revival."));
     Add(TEXT("UnpromotedManual"),TEXT("[管理层] {0}的当前职业尚未晋升，无法应用融合。"),TEXT("[Management] {0}'s current class is unpromoted; fusion cannot be applied."));
-    for(auto V:Data->GetArrayField(TEXT("weapons"))){auto W=V->AsObject();Add(W->GetStringField(TEXT("weaponIdObjectPath")),W->GetStringField(TEXT("nameZh")),W->GetStringField(TEXT("nameEn")));}
-    for(auto V:Data->GetArrayField(TEXT("overclocks"))){auto O=V->AsObject();Add(O->GetStringField(TEXT("overclockId")),O->GetStringField(TEXT("nameZh")),O->GetStringField(TEXT("nameEn")));}
-    auto* ST=FindObject<UScriptStruct>(nullptr,TEXT("/Script/CoreUObject.PolyglotTextData"));if(!ST||Rows.Num()!=192)return false;
+    const auto& Weapons = Data->GetArrayField(TEXT("weapons"));
+    const auto& Overclocks = Data->GetArrayField(TEXT("overclocks"));
+    if (Weapons.Num() != DORCatalogWeaponCount || Overclocks.Num() != DORCatalogOverclockCount) return false;
+    for(auto V:Weapons){auto W=V->AsObject();Add(W->GetStringField(TEXT("weaponIdObjectPath")),W->GetStringField(TEXT("nameZh")),W->GetStringField(TEXT("nameEn")));}
+    for(auto V:Overclocks){auto O=V->AsObject();Add(O->GetStringField(TEXT("overclockId")),O->GetStringField(TEXT("nameZh")),O->GetStringField(TEXT("nameEn")));}
+    auto* ST=FindObject<UScriptStruct>(nullptr,TEXT("/Script/CoreUObject.PolyglotTextData"));
+    if (!ST || Rows.Num() != 8 + DORCatalogWeaponCount + DORCatalogOverclockCount ||
+        DOR154NoticeSources.Num() != Rows.Num() || DOR154NoticeSources.Contains(FString())) return false;
     FEdGraphPinType TextType;TextType.PinCategory=UEdGraphSchema_K2::PC_Text;
     for(auto* Init:{Cave,Rig})
     {

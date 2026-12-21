@@ -73,7 +73,7 @@ foreach ($sourceName in @('classification', 'families', 'runtime', 'implementati
     }
 }
 }
-$expectedBuild = '0.93.15-alpha172-fast-build-nonrelease'
+$expectedBuild = '0.93.15'
 $auditPath = Join-Path $script:FSDTemplate 'Saved\DORGraphAudit.json'
 $generationStartedUtc = [DateTime]::UtcNow
 if(-not $readbackOnly -and (Test-Path -LiteralPath $auditPath)){

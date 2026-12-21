@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { AsyncLocalStorage } from "node:async_hooks";
 import {
   files,
   inspectorDll,
@@ -32,7 +33,20 @@ function shouldFollow(packagePath) {
   );
 }
 
+// Scope batch caching to a single native preparation. Research captures keep
+// their usual fresh-output contract, even when running in the same process.
+const nativeBatch = new AsyncLocalStorage();
+export function withNativeInspectorCache(cache, prepare) {
+  return nativeBatch.run(cache, prepare);
+}
+
 export function runInspector(dotnet, list, outputDirectory, options = {}) {
+  const cache = nativeBatch.getStore();
+  const inspect = inputs => inspectFresh(dotnet, inputs, outputDirectory, options);
+  return cache ? cache(list, outputDirectory, inspect) : inspect(list);
+}
+
+function inspectFresh(dotnet, list, outputDirectory, options) {
   if (!fs.existsSync(outputDirectory)) {
     throw new Error(`Inspector output directory does not exist: ${outputDirectory}`);
   }

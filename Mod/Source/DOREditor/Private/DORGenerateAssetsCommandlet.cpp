@@ -18,6 +18,7 @@
 #include "Components/HorizontalBox.h"
 #include "Components/HorizontalBoxSlot.h"
 #include "Components/Image.h"
+#include "Components/Overlay.h"
 #include "Components/SizeBox.h"
 #include "Components/ScaleBox.h"
 #include "Components/ScrollBox.h"
@@ -27,7 +28,16 @@
 #include "Components/VerticalBoxSlot.h"
 #include "Components/WidgetSwitcher.h"
 #include "Components/ActorComponent.h"
+#include "Components/AudioComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Animation/AnimMontage.h"
+#include "Materials/MaterialInterface.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Sound/SoundBase.h"
+#include "Components/TimelineComponent.h"
+#include "Components/SkinnedMeshComponent.h"
 #include "Components/SceneCaptureComponent2D.h"
+#include "Components/SphereComponent.h"
 #include "CombinedUpgrade.h"
 #include "CommunicationComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -39,6 +49,7 @@
 #include "EdGraphSchema_K2.h"
 #include "EItemCategory.h"
 #include "Engine/Blueprint.h"
+#include "Engine/InheritableComponentHandler.h"
 #include "Engine/SCS_Node.h"
 #include "Engine/SimpleConstructionScript.h"
 #include "Engine/DataTable.h"
@@ -63,6 +74,7 @@
 #include "GameFramework/Controller.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerState.h"
+#include "GameFramework/ProjectileMovementComponent.h"
 #include "GameFramework/SaveGame.h"
 #include "GameFunctionLibrary.h"
 #include "GameData.h"
@@ -96,6 +108,7 @@
 #include "K2Node_FunctionEntry.h"
 #include "K2Node_FunctionResult.h"
 #include "K2Node_SetFieldsInStruct.h"
+#include "K2Node_AssignmentStatement.h"
 #include "K2Node_GetSubsystem.h"
 #include "K2Node_IfThenElse.h"
 #include "K2Node_InputKey.h"
@@ -127,6 +140,7 @@
 #include "Serialization/JsonSerializer.h"
 #include "SpawningBlueprintLibrary.h"
 #include "UObject/Package.h"
+#include "UObject/LinkerLoad.h"
 #include "UObject/UObjectHash.h"
 #include "UObject/SoftObjectPtr.h"
 #include "UObject/UnrealType.h"
@@ -153,10 +167,32 @@
 
 DEFINE_LOG_CATEGORY_STATIC(LogDORGenerateAssets, Log, All);
 
+#include "Particles/ParticleSystem.h"
+#include "Particles/ParticleSystemComponent.h"
+#include "Particles/ParticleSpriteEmitter.h"
+#include "Particles/ParticleLODLevel.h"
+#include "Particles/Color/ParticleModuleColorOverLife.h"
+#include "Particles/Location/ParticleModuleLocationPrimitiveSphere.h"
+#include "Particles/Parameter/ParticleModuleParameterDynamic.h"
+#include "Distributions/DistributionFloatConstantCurve.h"
+#include "Distributions/DistributionFloatUniform.h"
+#include "Distributions/DistributionVectorConstantCurve.h"
+#include "Particles/ParticleModuleRequired.h"
+#include "Particles/Spawn/ParticleModuleSpawn.h"
+#include "Particles/Lifetime/ParticleModuleLifetime.h"
+#include "Particles/Size/ParticleModuleSize.h"
+#include "Particles/Size/ParticleModuleSizeMultiplyLife.h"
+#include "Particles/Color/ParticleModuleColor.h"
+#include "Particles/Velocity/ParticleModuleVelocity.h"
+#include "Particles/Location/ParticleModuleLocationPrimitiveCylinder.h"
+#include "Distributions/DistributionFloatParticleParameter.h"
+#include "Distributions/DistributionFloatConstant.h"
+#include "Distributions/DistributionVectorConstant.h"
+
 namespace
 {
 constexpr TCHAR RuntimeRoot[] = TEXT("/Game/DualOverclockReward");
-constexpr TCHAR DORResearchBuildTag[] = TEXT("0.93.15-alpha172-fast-build-nonrelease");
+constexpr TCHAR DORResearchBuildTag[] = TEXT("0.93.15");
 
 struct FDORBuildTiming
 {
@@ -237,6 +273,78 @@ bool DORPairHasRJ250Double(const TSharedPtr<FJsonObject>& P)
 {return P->GetIntegerField(TEXT("testIndex"))==259&&P->GetStringField(TEXT("pairId"))==TEXT("8a3b70ef101cffc8")&&P->HasField(TEXT("rj250Double"));}
 FString DORRJ250DoubleLeafPath()
 {return FString(RuntimeRoot)/TEXT("AdjustedLeaves/GrenadeLauncher/DOR_RJ250Double.DOR_RJ250Double");}
+namespace DORPresentation
+{
+FString Mode(const TSharedPtr<FJsonObject>& Pair)
+{
+    const FString Folder = Pair->GetStringField(TEXT("weaponFolder"));
+    const auto Has = [&](const TCHAR* Name) {
+        const FString Root = FString(TEXT("/Game/WeaponsNTools")) / Folder / TEXT("Overclocks") / Name + TEXT(".") + Name;
+        return Pair->GetStringField(TEXT("overclockAObjectPath")) == Root ||
+               Pair->GetStringField(TEXT("overclockBObjectPath")) == Root;
+    };
+    if (Folder == TEXT("MicrowaveGun") && Has(TEXT("OC_SinusoidalAmplifierV2"))) return TEXT("Sine");
+    if (Folder == TEXT("DualMachinePistols") && Has(TEXT("OC_DualMP_Heavy_U"))) return TEXT("Heavy");
+    if (Folder == TEXT("HeavyParticleCannon"))
+    {
+        const bool Prism = Has(TEXT("OC_HeavyParticleCannon_PrismaticLens_B"));
+        const bool Shield = Has(TEXT("OC_HeavyParticleCannon_ShieldTransferModule_U"));
+        if (Shield) return Prism ? TEXT("BluePrism") : TEXT("Shield");
+        if (Prism) return TEXT("Prism");
+    }
+    return FString();
+}
+
+FString LeafPackage(const FString& Folder, const FString& Style)
+{
+    return FString(RuntimeRoot) / TEXT("AdaptedLeaves") / Folder / (TEXT("UPG_DOR_") + Style + TEXT("Presentation"));
+}
+
+// Only these five exact roots gain a server leaf. Neither the slot order
+// nor the presence of an unrelated stock upgrade identifies the fusion.
+struct FSineLink
+{
+    int32 Code;
+    const TCHAR* Id;
+    const TCHAR* Partner;
+};
+constexpr FSineLink SineLinks[] = {
+    {532, TEXT("239b5bf7c131de59"), TEXT("OC_BrainWaveScrambler")},
+    {534, TEXT("c082e5fee6ce0ca6"), TEXT("OC_BlisteringNecrosis")},
+    {535, TEXT("4f986c83cee8e8f8"), TEXT("OC_DiffusionRay")},
+    {537, TEXT("25357231bf3f3d0c"), TEXT("OC_MicrowaveGun_GammaContamination")},
+    {539, TEXT("6c5d0ad6512a841b"), TEXT("OC_SuperFocusLens")}
+};
+
+bool MatchesSine(const TSharedPtr<FJsonObject>& Pair, const FSineLink& Link)
+{
+    if (Pair->GetIntegerField(TEXT("testIndex")) != Link.Code ||
+        Pair->GetStringField(TEXT("pairId")) != Link.Id || Mode(Pair) != TEXT("Sine")) return false;
+    const FString Partner = FString(TEXT("/Game/WeaponsNTools/MicrowaveGun/Overclocks/")) +
+        Link.Partner + TEXT(".") + Link.Partner;
+    return Pair->GetStringField(TEXT("overclockAObjectPath")) == Partner ||
+           Pair->GetStringField(TEXT("overclockBObjectPath")) == Partner;
+}
+
+FString SineLeaf(int32 Code)
+{
+    return FString(RuntimeRoot) / TEXT("AdaptedLeaves/MicrowaveGun") / FString::Printf(TEXT("UPG_DOR%d_Sine"), Code);
+}
+
+// Append only after checking the prepared mechanical contract. The generated
+// pair readback includes the presentation and authority leaves in exact order.
+void Append(const TSharedPtr<FJsonObject>& Pair, TArray<FString>& Leaves)
+{
+    const FString Style = Mode(Pair);
+    if (Style.IsEmpty()) return;
+    const FString Leaf = LeafPackage(Pair->GetStringField(TEXT("weaponFolder")), Style);
+    Leaves.Add(Leaf + TEXT(".") + FPackageName::GetShortName(Leaf));
+    if (Style == TEXT("Sine"))
+        for (const auto& Link : SineLinks)
+            if (MatchesSine(Pair, Link))
+                Leaves.Add(SineLeaf(Link.Code) + TEXT(".") + FPackageName::GetShortName(SineLeaf(Link.Code)));
+}
+}
 constexpr TCHAR DORResearchDefaultNetMode[] = TEXT("all-installed");
 
 TSet<int32>& DORSupportedPairTestIndices()
@@ -451,6 +559,15 @@ void DeleteGeneratedFile(const FString& LongPackageName)
     }
 }
 
+extern bool DORPublicPreparedClosureVerified;
+constexpr int32 DORLegacyPairCount = 456;
+constexpr int32 DORLegacyOverclockCount = 160;
+constexpr int32 DORCatalogWeaponCount = 24;
+constexpr int32 DORLegacyAdmittedCount = 453;
+int32 DORCatalogPairCount = DORLegacyPairCount;
+int32 DORCatalogOverclockCount = DORLegacyOverclockCount;
+TSet<int32> DORCatalogAdmission;
+
 bool ReadManifestMetadata(
     const FString& Filename,
     FString& OutManifestHash,
@@ -484,7 +601,25 @@ bool ReadManifestMetadata(
     }
     OutPairCount = static_cast<int32>((*Metadata)->GetNumberField(TEXT("supportedPairCount")));
     OutOverclockCount = static_cast<int32>((*Metadata)->GetNumberField(TEXT("overclockCount")));
-    if (OutPairCount != 456 || OutOverclockCount != 160)
+    DORCatalogAdmission.Reset();
+    const TArray<TSharedPtr<FJsonValue>>* AdmittedCodes = nullptr;
+    if ((*Metadata)->TryGetArrayField(TEXT("admittedCodes"), AdmittedCodes))
+    {
+        if (!DORPublicPreparedClosureVerified || !AdmittedCodes ||
+            OutPairCount < DORLegacyPairCount || OutOverclockCount < DORLegacyOverclockCount)
+        {
+            return false;
+        }
+        for (const auto& Value : *AdmittedCodes)
+        {
+            const int32 Code = static_cast<int32>(Value->AsNumber());
+            if (Code < 1 || Code > OutPairCount || DORCatalogAdmission.Contains(Code))
+                return false;
+            DORCatalogAdmission.Add(Code);
+        }
+        if (DORCatalogAdmission.Num() < DORLegacyAdmittedCount) return false;
+    }
+    else if (OutPairCount != DORLegacyPairCount || OutOverclockCount != DORLegacyOverclockCount)
     {
         UE_LOG(
             LogDORGenerateAssets,
@@ -494,10 +629,10 @@ bool ReadManifestMetadata(
             OutOverclockCount);
         return false;
     }
+    DORCatalogPairCount = OutPairCount;
+    DORCatalogOverclockCount = OutOverclockCount;
     return true;
 }
-
-extern bool DORPublicPreparedClosureVerified;
 
 bool ReadManifestPairs(const FString& Filename, TArray<TSharedPtr<FJsonObject>>& OutPairs)
 {
@@ -519,13 +654,13 @@ bool ReadManifestPairs(const FString& Filename, TArray<TSharedPtr<FJsonObject>>&
     for (const TSharedPtr<FJsonValue>& Value : *Values)
     {
         const TSharedPtr<FJsonObject> Pair = Value->AsObject();
-        if (!Pair.IsValid())
+        if (!Pair.IsValid() || Pair->GetIntegerField(TEXT("testIndex")) != OutPairs.Num() + 1)
         {
             return false;
         }
         OutPairs.Add(Pair);
     }
-    return OutPairs.Num() == 456;
+    return OutPairs.Num() == DORCatalogPairCount;
 }
 
 bool ReadManifestOverclocks(
@@ -555,7 +690,7 @@ bool ReadManifestOverclocks(
         }
         OutOverclocks.Add(Overclock);
     }
-    return OutOverclocks.Num() == 160;
+    return OutOverclocks.Num() == DORCatalogOverclockCount;
 }
 
 struct FDORGF01PairSpec
@@ -639,7 +774,13 @@ bool DORMigrateLegacyPrepared(const TArray<TSharedPtr<FJsonObject>>& Pairs)
         MigratedPreparedSpecs.Add(MoveTemp(Spec));
     }
     UE_LOG(LogDORGenerateAssets,Display,TEXT("DOR-MIGRATED-PREPARED members=%d admissions=%d"),MigratedPreparedSpecs.Num(),DORSupportedPairTestIndices().Num());
-    return MigratedPreparedSpecs.Num()==2 && DORSupportedPairTestIndices().Num()==453;
+    if (MigratedPreparedSpecs.Num()!=2) return false;
+    const auto& Admitted = DORSupportedPairTestIndices();
+    if (DORCatalogAdmission.Num()==0) return Admitted.Num()==DORLegacyAdmittedCount;
+    if (Admitted.Num()!=DORCatalogAdmission.Num()) return false;
+    for (const int32 Code : DORCatalogAdmission)
+        if (!Admitted.Contains(Code)) return false;
+    return true;
 }
 
 bool DORAdmitGF01Candidates()
@@ -796,6 +937,95 @@ bool ReadGF01Contract(const FString& Filename,
 
 
 bool DORValidateNumericSources(const TSharedPtr<FJsonObject>& Contract);
+bool DORValidateRemovedExport(const FString& Source, const FString& ClassPath);
+
+// The pinned editor lacks this S7 class. The electric variant removes its stock
+// leaf entirely, so its only consumed facts are the export and class identities.
+bool DORValidateRemovedElectricField(const TSharedPtr<FJsonObject>& Edit,
+                                    const TSharedPtr<FJsonObject>& Pair, const TArray<FString>& Final)
+{
+    const FString Source = TEXT("/Game/WeaponsNTools/SawedOffShotgun/Overclocks/OC_BonusesAndPenalties/Bonus_ElectricField_ShellShocker_SawedOff.Bonus_ElectricField_ShellShocker_SawedOff");
+    const FString Replacement = TEXT("/Game/DualOverclockReward/AdaptedLeaves/SawedOffShotgun/UPG_DOR600_Launcher.UPG_DOR600_Launcher");
+    const FString ClassPath = TEXT("/Script/FSD.HitscanSpawnActorUpgrade");
+    const auto& Inputs = Pair->GetArrayField(TEXT("orderedLeafObjectPaths"));
+    const auto& Sources = Edit->GetArrayField(TEXT("sourceOccurrences"));
+    const TSharedPtr<FJsonObject>* Spec = nullptr;
+    if (Pair->GetStringField(TEXT("pairId")) != TEXT("57b8bbbe45cdb099") ||
+        !Pair->TryGetObjectField(TEXT("shockwaveFusion"), Spec) ||
+        (*Spec)->GetStringField(TEXT("mode")) != TEXT("electric") ||
+        (*Spec)->GetStringField(TEXT("leafObjectPath")) != Replacement ||
+        Final.Contains(Source) || !Final.Contains(Replacement) ||
+        Edit->GetStringField(TEXT("operation")) != TEXT("remove-original-source") ||
+        Edit->GetStringField(TEXT("sourceObjectPath")) != Source ||
+        Edit->GetStringField(TEXT("sourceClassPath")) != ClassPath ||
+        Edit->GetIntegerField(TEXT("sourceIndex")) != 6 || !Inputs.IsValidIndex(6) ||
+        Inputs[6]->AsString() != Source || Sources.Num() != 1) return false;
+    const auto Occurrence = Sources[0]->AsObject();
+    if (!Occurrence || Occurrence->Values.Num() != 2 || Occurrence->GetIntegerField(TEXT("index")) != 6 ||
+        Occurrence->GetStringField(TEXT("sourceObjectPath")) != Source) return false;
+    if (FindObject<UClass>(nullptr, *ClassPath)) return DORValidateNumericSources(Edit);
+    const bool Verified = DORValidateRemovedExport(Source, ClassPath);
+    UE_LOG(LogDORGenerateAssets, Display, TEXT("DOR600 removed stock export and class matches=%d electric launcher retained"), int32(Verified));
+    return Verified;
+}
+
+bool DORValidateRemovedExport(const FString& Source, const FString& ClassPath)
+{
+    int32 Matches = 0;
+    LoadPackageLinker(nullptr, *FPackageName::ObjectPathToPackageName(Source), LOAD_None, nullptr, nullptr, nullptr,
+        [&](FLinkerLoad* Linker)
+        {
+            if (!Linker) return;
+            for (int32 I = 0; I < Linker->ExportMap.Num(); ++I)
+            {
+                const auto& Export = Linker->ExportMap[I];
+                if (Export.OuterIndex.IsNull() && Export.ClassIndex.IsImport() &&
+                    Linker->GetExportPathName(I) == Source &&
+                    Linker->ImportMap[Export.ClassIndex.ToImport()].ClassName == NAME_Class &&
+                    Linker->GetImportPathName(Export.ClassIndex) == ClassPath) ++Matches;
+            }
+        });
+    return Matches == 1;
+}
+
+// The old editor has no ManualDetonationUpgrade class. Verify the staged
+// export and the three serialized parameters bound by the native receipt.
+bool DORValidateMotherManual(const TSharedPtr<FJsonObject>& Edit, const TSharedPtr<FJsonObject>& Pair,
+                             const TArray<FString>& Final, const TSharedPtr<FJsonObject>& Evidence)
+{
+    const FString Source = TEXT("/Game/WeaponsNTools/GrenadeLauncher/Overclocks/OC_BonusAndPenalty/Bonus_ManualDetonationUpgrade_PGL.Bonus_ManualDetonationUpgrade_PGL");
+    const FString ClassPath = TEXT("/Script/FSD.ManualDetonationUpgrade");
+    const auto& Inputs = Pair->GetArrayField(TEXT("orderedLeafObjectPaths"));
+    const auto& Sources = Edit->GetArrayField(TEXT("sourceOccurrences"));
+    if (Pair->GetStringField(TEXT("pairId")) != TEXT("faf015ad0a9229da") ||
+        !Pair->HasField(TEXT("smartClusterManual")) || !Inputs.IsValidIndex(7) || Inputs[7]->AsString() != Source ||
+        Final.Contains(Source) || Final.Contains(Inputs[0]->AsString()) ||
+        !Final.Contains(Pair->GetObjectField(TEXT("smartClusterManual"))->GetStringField(TEXT("leafObjectPath"))) ||
+        Edit->GetStringField(TEXT("operation")) != TEXT("remove-original-source") ||
+        Edit->GetStringField(TEXT("sourceObjectPath")) != Source || Edit->GetStringField(TEXT("sourceClassPath")) != ClassPath ||
+        Edit->GetIntegerField(TEXT("sourceIndex")) != 7 || Sources.Num() != 1) return false;
+    const auto Occurrence = Sources[0]->AsObject();
+    if (!Occurrence || Occurrence->Values.Num() != 5 || Occurrence->GetIntegerField(TEXT("index")) != 7 ||
+        Occurrence->GetStringField(TEXT("sourceObjectPath")) != Source) return false;
+    int32 Matches = 0;
+    for (const auto& Value : Evidence->GetArrayField(TEXT("stockSourceEdits")))
+    {
+        const auto Row = Value->AsObject();
+        if (Row->GetStringField(TEXT("sourceObjectPath")) != Source) continue;
+        const auto Fields = Row->GetObjectField(TEXT("fields"));
+        auto Check = [&](const TCHAR* Key, const TCHAR* Name, double Expected) {
+            const auto Fact = Occurrence->GetObjectField(Key);
+            return Fact->GetStringField(TEXT("field")) == Name && Fact->GetNumberField(TEXT("value")) == Expected &&
+                Fields->GetNumberField(Name) == Expected;
+        };
+        if (Row->GetStringField(TEXT("classPath")) != ClassPath || !Check(TEXT("damage"), TEXT("DamagePerStage"), 70) ||
+            !Check(TEXT("interval"), TEXT("TimeBetweenStages"), 1) || !Check(TEXT("radius"), TEXT("RadiusPerStage"), 65)) return false;
+        ++Matches;
+    }
+    if (Matches != 1 || !DORValidateRemovedExport(Source, ClassPath)) return false;
+    UE_LOG(LogDORGenerateAssets, Display, TEXT("DOR584 verified manual stock export, class and receipt fields 70/1/65"));
+    return !FindObject<UClass>(nullptr, *ClassPath) || DORValidateNumericSources(Edit);
+}
 bool ReadPreparedNumericContract(const FString& Filename, const FString& EvidenceFilename,
                       const TArray<TSharedPtr<FJsonObject>>& ManifestPairs, int32 Family)
 {
@@ -894,11 +1124,27 @@ bool ReadPreparedNumericContract(const FString& Filename, const FString& Evidenc
         for (int32 I=0; I<Actual.Num(); ++I) if (Actual[I]->AsString() != Spec.OrderedLeaves[I]) return false;
         // Numeric contract above remains exact; the approved259 mechanism is appended separately.
         if(DORPairHasRJ250Double(*Match))Spec.OrderedLeaves.Add(DORRJ250DoubleLeafPath());
+        DORPresentation::Append(*Match, Spec.OrderedLeaves);
         if (IsGF03) for (const auto& Operation : Row->GetArrayField(TEXT("operations")))
             if (!Operation->AsObject()->GetObjectField(TEXT("executionGate"))->GetBoolField(TEXT("productionEmissionAllowed")) || !DORValidateNumericSources(Operation->AsObject())) return false;
         const TArray<TSharedPtr<FJsonValue>>* SourceEdits = nullptr;
         if (IsRemaining && Row->TryGetArrayField(TEXT("sourceEdits"), SourceEdits))
-            for (const auto& Edit : *SourceEdits) if (!DORValidateNumericSources(Edit->AsObject())) return false;
+            for (const auto& Edit : *SourceEdits)
+            {
+                const auto Change = Edit->AsObject();
+                FString SourceClass;
+                if (Spec.TestIndex == 600 && Change->TryGetStringField(TEXT("sourceClassPath"), SourceClass) &&
+                    SourceClass == TEXT("/Script/FSD.HitscanSpawnActorUpgrade"))
+                {
+                    if (!DORValidateRemovedElectricField(Change, *Match, Spec.OrderedLeaves)) return false;
+                }
+                else if (Spec.TestIndex == 584 && Change->TryGetStringField(TEXT("sourceClassPath"), SourceClass) &&
+                         SourceClass == TEXT("/Script/FSD.ManualDetonationUpgrade"))
+                {
+                    if (!DORValidateMotherManual(Change, *Match, Spec.OrderedLeaves, Evidence)) return false;
+                }
+                else if (!DORValidateNumericSources(Change)) return false;
+            }
         const auto& Ops = Row->GetArrayField(IsGF03 ? TEXT("generatedNumericLeaves") : TEXT("operations"));
         const auto& Merges = (*Match)->GetArrayField(TEXT("mergedSharedLeaves"));
         int32 MergeIndex=0, AdjustmentIndex=0;
@@ -1436,6 +1682,7 @@ bool CreatePairUpgradeAssets(const TArray<TSharedPtr<FJsonObject>>& Pairs)
         }
         if (DORPairHasRotary(Pair)) LeafPaths.AddUnique(DORRotaryLeafPath());
         if (DORPairHasRJ250Double(Pair)) LeafPaths.Add(DORRJ250DoubleLeafPath());
+        DORPresentation::Append(Pair, LeafPaths);
 
         DeleteGeneratedFile(PackageName);
         UPackage* Package = CreatePackage(nullptr, *PackageName);
@@ -1925,12 +2172,13 @@ UDataTable* CreateRuntimePairTable(UUserDefinedStruct* RowStruct, const FString&
     {
         UE_LOG(LogDORGenerateAssets, Warning, TEXT("DT_DOR_RuntimePairs: %s"), *Problem);
     }
-    if (Table->GetRowMap().Num() != 456)
+    if (Table->GetRowMap().Num() != DORCatalogPairCount)
     {
         UE_LOG(
             LogDORGenerateAssets,
             Error,
-            TEXT("Runtime pair DataTable expected 456 rows, got %d"),
+            TEXT("Runtime pair DataTable expected %d rows, got %d"),
+            DORCatalogPairCount,
             Table->GetRowMap().Num());
         return nullptr;
     }
@@ -14899,7 +15147,7 @@ bool BuildDebugClearFunction(UBlueprint* Blueprint)
         520,
         -180);
     FindPin(InRange, TEXT("Min"))->DefaultValue = TEXT("1");
-    FindPin(InRange, TEXT("Max"))->DefaultValue = TEXT("456");
+    FindPin(InRange, TEXT("Max"))->DefaultValue = FString::FromInt(DORCatalogPairCount);
     UK2Node_IfThenElse* RangeBranch = AddNode<UK2Node_IfThenElse>(Graph, 780, -320);
     RangeBranch->AllocateDefaultPins();
     UK2Node_CallFunction* NoOverrideLog = AddDORLog(
@@ -15052,7 +15300,7 @@ bool BuildDebugSetIndexFunction(UBlueprint* Blueprint)
         260,
         -280);
     FindPin(InRange, TEXT("Min"))->DefaultValue = TEXT("1");
-    FindPin(InRange, TEXT("Max"))->DefaultValue = TEXT("456");
+    FindPin(InRange, TEXT("Max"))->DefaultValue = FString::FromInt(DORCatalogPairCount);
     FindPin(InRange, TEXT("InclusiveMin"))->DefaultValue = TEXT("true");
     FindPin(InRange, TEXT("InclusiveMax"))->DefaultValue = TEXT("true");
     UK2Node_IfThenElse* RangeBranch = AddNode<UK2Node_IfThenElse>(Graph, 520, -420);
@@ -15247,7 +15495,7 @@ bool BuildDebugStepFunction(UBlueprint* Blueprint)
         520,
         -180);
     FindPin(InRange, TEXT("Min"))->DefaultValue = TEXT("1");
-    FindPin(InRange, TEXT("Max"))->DefaultValue = TEXT("456");
+    FindPin(InRange, TEXT("Max"))->DefaultValue = FString::FromInt(DORCatalogPairCount);
     UK2Node_IfThenElse* ValidBranch = AddNode<UK2Node_IfThenElse>(Graph, 780, -320);
     ValidBranch->AllocateDefaultPins();
     UK2Node_CallFunction* NoCurrentLog = AddDORLog(
@@ -20229,8 +20477,8 @@ bool PopulateMasterRuntimeDefaults(
     const TArray<TSharedPtr<FJsonObject>>& Pairs,
     const TArray<TSharedPtr<FJsonObject>>& Overclocks)
 {
-    if (!Blueprint || !Blueprint->GeneratedClass || Pairs.Num() != 456 ||
-        Overclocks.Num() != 160)
+    if (!Blueprint || !Blueprint->GeneratedClass || Pairs.Num() != DORCatalogPairCount ||
+        Overclocks.Num() != DORCatalogOverclockCount)
     {
         return false;
     }
@@ -20496,7 +20744,7 @@ bool PopulateMasterRuntimeDefaults(
         Display,
         TEXT("DOR runtime arrays populated: total=%d enabled=%d activeBridgeHandlers=%d"),
         Pairs.Num(),
-        Pairs.Num(),
+        DORSupportedPairTestIndices().Num(),
         2);
     return true;
 }
@@ -22177,7 +22425,7 @@ bool BuildProxyRemoteFusionBridge(UBlueprint* Proxy, UBlueprint* Master)
         780,
         220);
     FindPin(ServerClearInRange, TEXT("Min"))->DefaultValue = TEXT("1");
-    FindPin(ServerClearInRange, TEXT("Max"))->DefaultValue = TEXT("456");
+    FindPin(ServerClearInRange, TEXT("Max"))->DefaultValue = FString::FromInt(DORCatalogPairCount);
     UK2Node_IfThenElse* ServerClearRangeBranch = AddNode<UK2Node_IfThenElse>(
         ServerClearGraph, 1040, 0);
     ServerClearRangeBranch->AllocateDefaultPins();
@@ -28268,6 +28516,7 @@ bool BuildChoiceWidgetButtonLogic(UWidgetBlueprint* Blueprint, UBlueprint* Proxy
 #include "DORHurricaneCarriers.inl"
 #include "DORCryoSnowball.inl"
 #include "DORBulldogRicochet.inl"
+#include "DOREmbeddedDetonators.inl"
 #include "DORSludgeAdaptations.inl"
 #include "DORBulldogCryoReadback.inl"
 #include "DORSludgeActualProbe.inl"
@@ -28289,6 +28538,7 @@ bool BuildChoiceWidgetButtonLogic(UWidgetBlueprint* Blueprint, UBlueprint* Proxy
 #include "DOR154LocalizedNotices.inl"
 #include "DORStage4Presentation.inl"
 #include "DORNormalDiagnostics.inl"
+#include "DORForgeQueue.inl"
 #include "DORConnectionEquipment.inl"
 #include "DORRigEquipmentUI.inl"
 #include "DOR153Presentation.inl"
@@ -28305,8 +28555,82 @@ UDORGenerateAssetsCommandlet::UDORGenerateAssetsCommandlet()
 
 #include "DORMaintenance164.inl"
 #include "DORMaintenance165.inl"
+#include "DORSupercellRadiation.inl"
+#include "DORCutterFusions.inl"
+#include "DORBoomstickFusions.inl"
+#include "DORShardFusions.inl"
+#include "DORWeaponPresentation.inl"
+#include "DORSineFusions.inl"
+#include "DORNeuroLasso.inl"
+#include "DORCoilFusions.inl"
+#include "DORHurricaneMineFusions.inl"
+#include "DORThermalArrow.inl"
+#include "DORPlasmaCluster.inl"
+#include "DORSludgeTrailFusions.inl"
+#include "DORField180.inl"
 #include "DORMaintenance164Readback.inl"
 #include "DORMaintenance165Readback.inl"
+
+// The template predates three S7 stock leaves. UE4 reads their tagged enum
+// values by name. Allocate temporary editor tokens only for these verified names.
+// None is a Shipping ordinal or a generated upgrade: these are stock references
+// and source removals only. Restore each UEnum even on a failed generation.
+struct FDORStockEnumScope
+{
+    TMap<UEnum*, TArray<TPair<FName,int64>>> Saved;
+    ~FDORStockEnumScope()
+    {
+        for (auto& Row : Saved)
+            Row.Key->SetEnums(Row.Value, Row.Key->GetCppForm(), EEnumFlags::None, false);
+    }
+    bool Bind(const FString& Filename)
+    {
+        FString Text;
+        TSharedPtr<FJsonObject> Evidence;
+        if (!FFileHelper::LoadFileToString(Text,*Filename) ||
+            !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Evidence)) return false;
+        const TArray<TSharedPtr<FJsonValue>>* Rows = nullptr;
+        if (!Evidence->TryGetArrayField(TEXT("stockSourceEdits"),Rows)) return true;
+        const TMap<FString,FString> Symbols = {
+            {TEXT("OC_Bonus_ExplodingTrail_CoilGun"),TEXT("ECoilgunUpgrades::EExplodingTrail")},
+            {TEXT("OC_HPC_Bonus_ArmorHeal_ShieldTransferModule"),TEXT("EReflectionHitscanUpgradeType::ArmorHeal")},
+            {TEXT("OC_HPC_Bonus_ShieldModuleField"),TEXT("EHeavyParticleCannonUpgrade::ShieldModuleField")}
+        };
+        for (const auto& Entry : *Rows)
+        {
+            const auto Row = Entry->AsObject();
+            const FString Path = Row->GetStringField(TEXT("sourceObjectPath"));
+            const FString* Symbol = Symbols.Find(FSoftObjectPath(Path).GetAssetName());
+            if (!Symbol) continue;
+            const auto Fields = Row->GetObjectField(TEXT("fields"));
+            if (Fields->GetStringField(TEXT("UpgradeType")) != *Symbol || Fields->GetNumberField(TEXT("Amount")) != 1) return false;
+            auto* Class = LoadObject<UClass>(nullptr,*Row->GetStringField(TEXT("classPath")));
+            auto* Property = Class ? FindFProperty<FEnumProperty>(Class,TEXT("UpgradeType")) : nullptr;
+            auto* Enum = Property ? Property->GetEnum() : nullptr;
+            if (!Enum || !Symbol->StartsWith(Enum->GetName()+TEXT("::"))) return false;
+            if (Enum->GetValueByNameString(*Symbol) == INDEX_NONE)
+            {
+                if (Enum->HasAnyEnumFlags(EEnumFlags::Flags) || Enum->NumEnums()<2 ||
+                    !Enum->GetNameStringByIndex(Enum->NumEnums()-1).EndsWith(TEXT("_MAX")) ||
+                    Enum->GetMaxEnumValue() >= 254) return false;
+                auto& Original = Saved.Add(Enum);
+                for (int32 I=0; I<Enum->NumEnums(); ++I)
+                    Original.Emplace(Enum->GetNameByIndex(I),Enum->GetValueByIndex(I));
+                auto Names = Original;
+                auto Max = Names.Pop();
+                Names.Emplace(FName(**Symbol),Enum->GetMaxEnumValue());
+                Names.Emplace(Max.Key,Enum->GetMaxEnumValue()+1);
+                if (!Enum->SetEnums(Names,Enum->GetCppForm(),EEnumFlags::None,false)) return false;
+            }
+            auto* Source = LoadObject<UObject>(nullptr,*Path);
+            if (!Source || Source->GetClass()!=Class ||
+                !DORNumericFieldMatches(Source,TEXT("UpgradeType"),Fields->Values[TEXT("UpgradeType")]) ||
+                !DORNumericFieldMatches(Source,TEXT("Amount"),Fields->Values[TEXT("Amount")])) return false;
+            UE_LOG(LogDORGenerateAssets,Display,TEXT("Verified stock enum and amount: %s %s"),*Path,**Symbol);
+        }
+        return true;
+    }
+};
 
 int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
 {
@@ -28344,6 +28668,7 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
         return ValidateDORConnectionProtocol(S,M,E,P)?0:3;
     }
     if (FParse::Param(*Params,TEXT("SelectedSixReadbackOnly"))) return DORVerifySelectedSixReload()?0:3;
+    if (FParse::Param(*Params,TEXT("EmbeddedDetonatorsReadbackOnly"))) return DOR577VerifyReload()?0:3;
     if (FParse::Param(*Params,TEXT("HurricaneReadbackOnly"))) return DORVerifyHurricaneCarriersReload()?0:3;
     if (FParse::Param(*Params,TEXT("BulldogCryoReadbackOnly"))) return DORVerifyBulldogCryoReload()?0:3;
     FString ManifestFilename;
@@ -28391,6 +28716,12 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
             return 2;
         }
     }
+    FDORStockEnumScope StockEnums;
+    if (DORPublicPreparedClosureVerified && !StockEnums.Bind(RemainingEvidenceFilename))
+    {
+        UE_LOG(LogDORGenerateAssets,Error,TEXT("Prepared stock enum names or loaded source values did not match."));
+        return 2;
+    }
     FString ManifestHash;
     int32 PairCount = 0;
     int32 OverclockCount = 0;
@@ -28401,7 +28732,7 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     TArray<TSharedPtr<FJsonObject>> ManifestPairs;
     if (!ReadManifestPairs(ManifestFilename, ManifestPairs))
     {
-        UE_LOG(LogDORGenerateAssets, Error, TEXT("Could not read the 456 pair rows."));
+        UE_LOG(LogDORGenerateAssets, Error, TEXT("Could not read %d pair rows in runtime index order."), DORCatalogPairCount);
         return 2;
     }
     if (!ReadGF01Contract(GF01ContractFilename, ManifestPairs))
@@ -28446,7 +28777,7 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     TArray<TSharedPtr<FJsonObject>> ManifestOverclocks;
     if (!ReadManifestOverclocks(ManifestFilename, ManifestOverclocks))
     {
-        UE_LOG(LogDORGenerateAssets, Error, TEXT("Could not read the 160 overclock rows."));
+        UE_LOG(LogDORGenerateAssets, Error, TEXT("Could not read %d stock overclock rows."), DORCatalogOverclockCount);
         return 2;
     }
 
@@ -28458,7 +28789,10 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
         !PairTable ||
         !CreateDORFullLock() ||
         !CreateDORHurricaneCarriers(ManifestPairs) ||
+        !DORThermalArrow::Build(ManifestPairs) ||
+        !DORPlasmaCluster::Build(ManifestPairs) ||
         !CreateDORCryoSnowball(ManifestPairs) ||
+        !DORSludgeTrail::Build(ManifestPairs) ||
         !CreateDORSludgeAdaptations(ManifestPairs) ||
         !CreateMergedSharedLeafAssets(ManifestPairs) ||
         !CreatePairUpgradeAssets(ManifestPairs) ||
@@ -28621,6 +28955,22 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     if (!BuildDORRotaryPresentation(Master, ManifestPairs, ManifestFilename)) return 5;
     if (!BuildDORSpecialPowder(Master, ManifestPairs)) return 5;
     if (!BuildDOR165RJ250(Master, ManifestPairs)) return 5;
+    // Publish the cached preference before the field probes. The real
+    // settings graph replaces this fail-closed body later in the same build.
+    {FDORNativeGraph F(Master,TEXT("DOR_DetailedDiagnosticsEnabled"),Master->GeneratedClass);F.Return();F.Compile();}
+    FKismetEditorUtilities::CompileBlueprint(Master);
+    if (Master->Status == BS_Error) return 5;
+    UBlueprint* SupercellFieldParent = nullptr;
+    if (!BuildDORSupercellFields(Master, ManifestPairs, SupercellFieldParent)) { UE_LOG(LogDORGenerateAssets, Error, TEXT("Failed BuildDORSupercellFields")); return 5; }
+    if (!BuildDORManualImpactProjectiles(Master, ManifestPairs)) { UE_LOG(LogDORGenerateAssets, Error, TEXT("Failed BuildDORManualImpactProjectiles")); return 5; }
+    if (!BuildDORSmartClusterProjectiles(Master, ManifestPairs, SupercellFieldParent)) { UE_LOG(LogDORGenerateAssets, Error, TEXT("Failed BuildDORSmartClusterProjectiles")); return 5; }
+    if (!DORCutter::Build(Master->GeneratedClass, ManifestPairs)) { UE_LOG(LogDORGenerateAssets, Error, TEXT("Failed DORCutter::Build")); return 5; }
+    if (!DORBoomstick::Build(Master->GeneratedClass, ManifestPairs)) { UE_LOG(LogDORGenerateAssets, Error, TEXT("Failed DORBoomstick::Build")); return 5; }
+    if (!DORShard::Build(Master->GeneratedClass, ManifestPairs)) { UE_LOG(LogDORGenerateAssets, Error, TEXT("Failed DORShard::Build")); return 5; }
+    if (!DORPresentation::Build(Master->GeneratedClass, ManifestPairs)) { UE_LOG(LogDORGenerateAssets, Error, TEXT("Failed DORPresentation::Build")); return 5; }
+    if (!DORSine::Build(ManifestPairs)) { UE_LOG(LogDORGenerateAssets, Error, TEXT("Failed DORSine::Build")); return 5; }
+    if (!DORNeuroLasso::Build(Master->GeneratedClass, ManifestPairs)) { UE_LOG(LogDORGenerateAssets, Error, TEXT("Failed DORNeuroLasso::Build")); return 5; }
+    if (!DORCoil::Build(Master->GeneratedClass, ManifestPairs)) { UE_LOG(LogDORGenerateAssets, Error, TEXT("Failed DORCoil::Build")); return 5; }
     if (!BuildDORBulldogRicochet(Master, ManifestPairs)) return 5;
     if (!BuildRemote359AuthorityProbe(Master, Proxy)) return 5;
     if (!BuildRemote435Diagnostics(Master, Proxy)) return 5;
@@ -28632,6 +28982,7 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     if (!BuildDORNativeAdmission(Master, NativeRequest)) return 5;
     if (RunActorWorldFixtures && !ValidateDORNativeAdmission(Master, NativeRequest, NativeContext)) return 5;
     if (!BuildDORRewardContainment(Safety, InitSpacerig, RecoveryGuard, ManifestPairs)) return 5;
+    if (!BuildDORForgeQueue(InitSpacerig, Safety)) return 5;
     if (!BuildDORNativeBankScope(Master, NativeRequest, Safety)) return 5;
     if (RunActorWorldFixtures && !ValidateDORNativeBankScope(Master, NativeRequest, Safety)) return 5;
     if (!BuildDORNativeBankJournal(Safety, Master, NativeRequest, ManifestPairs)) return 5;
@@ -28645,7 +28996,7 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     if (!BuildDORNativeOwnerFirstDeclarations(Master, NativeRequest, NativeContext)) return 5;
     if (!BuildDORNativeProof(Master, NativeRequest)) return 5;
     if (!BuildDORNativeProbeReadbacks(Master, NativeRequest)) return 5;
-    if (!BuildDORRewardSource(Master, ManifestPairs)) return 5;
+    if (!BuildDORRewardSource(Master, ManifestOverclocks)) return 5;
     if (RunActorWorldFixtures && !ValidateDORNativeInputs(Master)) return 5;
     if (!BuildDORNativeStages(Master, NativeRequest, Safety)) return 5;
     if (RunActorWorldFixtures && !ValidateDORNativeStages(Master, NativeRequest, Safety)) return 5;
@@ -28732,6 +29083,7 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     if (!BuildDORDeepDiveRun(Master, Safety, LocalPreferences, RewardReceipt, Proxy, DeepDiveRun)) return 5;
     if (!BuildDORRecoveryDiagnostics(Safety, Master, NativeRequest, NativeContext, Proxy, ChoiceWidget)) return 5;
     if (!BuildDORApplicationDiagnostics(Master, NativeRequest, NativeContext, Proxy, ChoiceWidget)) return 5;
+    if (!BuildDORField180(Master)) return 5;
     if (!InstallDORSludgeActualProbe(Master, NativeRequest, NativeContext)) { UE_LOG(LogDORGenerateAssets,Error,TEXT("Actual projectile receipt graph installation failed.")); return 5; }
     if (!BuildDORDetailedDiagnosticsChange(Master, MenuHost, MenuPage, LocalPreferences)) return 5;
     if (!InstallDORSludgeCount(Master, NativeRequest, NativeContext)) return 5;
@@ -28811,6 +29163,10 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     FindFProperty<FBoolProperty>(Proxy->GeneratedClass,TEXT("NativeCommonMode"))
         ->SetPropertyValue_InContainer(Proxy->GeneratedClass->GetDefaultObject(),true);
     if (!SaveAsset(Master->GetOutermost(),Master) || !SaveAsset(Proxy->GetOutermost(),Proxy)) return 7;
+    // The mine classes reference both Master and cooked stock parents. Publish
+    // them only after Master's last compile so dependency refresh never asks
+    // the editor to reconstruct nodes from stripped stock Blueprint metadata.
+    if (!DORHurricaneMine::Build(ManifestPairs, Master->GeneratedClass)) return 7;
     if (!AnnotateDORRotaryAudit()) return 7;
     if (!DORTimeValidation(TEXT("connection-protocol"),[&]{return ValidateDORConnectionProtocol(Safety,Master,ConnectionEndpoint,MenuPage);})) return 7;
     UE_LOG(LogTemp,Display,TEXT("DOR-NATIVE-CANDIDATE enabled=true build=%s setupBudget=10s measured=false"),DORResearchBuildTag);

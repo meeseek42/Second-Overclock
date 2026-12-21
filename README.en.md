@@ -1,8 +1,8 @@
 # Second Overclock, Roguelike DRG | 第二超频，肉鸽深岩
 
-[中文](README.md) · [mod.io page](https://mod.io/g/drg/m/second-overclock-roguelike-drg) · [Known issues and unimplemented combinations](Docs/KNOWN_ISSUES.en.md)
+[中文](README.md) · [mod.io page](https://mod.io/g/drg/m/second-overclock-roguelike-drg) · [Known issues and custom combinations](Docs/KNOWN_ISSUES.en.md)
 
-This project is a gameplay-mechanic expansion mod for **Deep Rock Galactic**. It lets you add and fuse a **second Overclock** onto a weapon while retaining the benefits, penalties, and special mechanics of the original Overclocks. It currently supports all 4 classes and their 24 primary and secondary weapons, with **453 available fusion combinations**, including adaptations for underlying mechanic conflicts, dynamic equipment loading, and multiplayer synchronization.
+This project is a gameplay-mechanic expansion mod for **Deep Rock Galactic**. It lets you add and fuse a **second Overclock** onto a weapon while retaining the benefits, penalties, and special mechanics of the original Overclocks. It currently supports all 4 classes and their 24 primary and secondary weapons, with **604 available fusion combinations**, including adaptations for underlying mechanic conflicts, dynamic equipment loading, and multiplayer synchronization.
 
 > **For players:** This repository hosts source code, data tables, and build tools only. Downloading the source ZIP does not install the mod. **Visit the [mod.io page](https://mod.io/g/drg/m/second-overclock-roguelike-drg) to subscribe and read the full gameplay description.** Use it with [ModHub](https://mod.io/g/drg/m/mod-hub); both native in-game subscriptions and MINT / mintcat loaders are supported.
 
@@ -18,7 +18,7 @@ This repository does not include original game assets, Unreal Engine, third-part
 
 - **Requirements:** Windows, PowerShell 7, Node.js 22, .NET 8 SDK, Unreal Engine 4.27.2, and a compatible FSD template at the pinned version.
 - **Build entry point:** For a new environment, prepare inputs through `PUBLIC-TOOLCHAIN.md` and explicitly select `-StartAt Generate`. `Build-DORMod.ps1` defaults to Cook, Mirror and Package from matching saved assets; missing prerequisites stop the build.
-- **Version identities:** The published player version is **0.93.14**. The source tag `0.93.15-alpha171-storage-namespace` is a storage migration candidate awaiting game testing.
+- **Version** The source targets **0.93.15**. See mod.io for the published build.
 
 ## Development plans (TODO)
 
@@ -30,7 +30,7 @@ This repository does not include original game assets, Unreal Engine, third-part
 
 ## Feedback and log collection
 
-See [Known issues and unimplemented combinations](Docs/KNOWN_ISSUES.en.md) for confirmed bugs, architectural boundaries, and the 8 conflicting combinations not yet implemented.
+See [Known issues and custom combinations](Docs/KNOWN_ISSUES.en.md) for confirmed bugs, architectural boundaries, and custom combinations.
 
 - **GitHub Issues:** [Bug reports, feature suggestions, mechanic discussions, and build problems](https://github.com/meeseek42/Second-Overclock/issues)
 - **mod.io comments:** [Gameplay feedback](https://mod.io/g/drg/m/second-overclock-roguelike-drg)

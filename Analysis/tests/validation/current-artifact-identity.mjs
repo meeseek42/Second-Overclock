@@ -1,7 +1,7 @@
 // Single intentional update point for the accepted current artifact identity.
-export const ACCEPTED_BUILD_TAG = "0.93.15-alpha172-fast-build-nonrelease";
+export const ACCEPTED_BUILD_TAG = "0.93.15";
 export const EXPECTED_PACKAGE_FILENAME =
-  `SecondOverclock-${ACCEPTED_BUILD_TAG.slice(ACCEPTED_BUILD_TAG.indexOf("alpha"))}-final.pak`;
+  `SecondOverclock-${ACCEPTED_BUILD_TAG}.pak`;
 
 function capture(pattern, value, description) {
   const match = value.match(pattern);

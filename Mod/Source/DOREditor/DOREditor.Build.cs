@@ -17,6 +17,7 @@ public class DOREditor : ModuleRules
         {
             "AssetRegistry",
             "BlueprintGraph",
+            "GameplayTags",
             "InputCore",
             "Json",
             "JsonUtilities",

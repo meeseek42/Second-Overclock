@@ -70,7 +70,7 @@ for(const result of batch.results){
     }
   }
 }
-if(verified){assert.equal(runtime.pairs.length,456);assert.equal(overrideChecks.length,overrides.size,'Every authored override inspected');}
+if(verified){assert.equal(runtime.pairs.length,runtime.metadata.supportedPairCount);assert.equal(overrideChecks.length,overrides.size,'Every authored override inspected');}
 const report={schema:'dor.serialized-build-readback.v1',kind,build,assetRoot,passed:changes.length===0,scope:'Emitted function signatures, flags, resolved calls, statement control flow and CDO/native properties; no gameplay execution.',assets:records.length,functions:records.reduce((n,r)=>n+r.functions,0),defaults:records.reduce((n,r)=>n+r.defaults,0),overrideChecks,baselineDirectory:baselineDirectory||null,unexplainedChanges:changes,records};
 fs.writeFileSync(path.join(evidenceDirectory,kind+'-build-readback.json'),JSON.stringify(report,null,2)+'\n');
 assert.equal(changes.length,0,'Unexplained same-kind serialized semantic changes; see '+kind+'-build-readback.json');

@@ -2,9 +2,6 @@
 // Preparation facts survive the authority LegacyLaunch resetting its local result.
 bool BuildDORNativeOwnerFirstDeclarations(UBlueprint* Master,UBlueprint* Request,UBlueprint* Context)
 {
-    // Native builders precede local settings. Declare its existing cached-only
-    // bool signature now; BuildDOROrdinarySettings replaces this fail-closed body.
-    {FDORNativeGraph F(Master,TEXT("DOR_DetailedDiagnosticsEnabled"),Master->GeneratedClass);F.Return();F.Compile();}
     for(const TCHAR* N:{TEXT("NativeCompatibility"),TEXT("LegacyPrepStarted"),TEXT("LegacyPrepCompleted"),TEXT("LegacyPrepSourceClosed"),TEXT("LegacyPrepMarkerSent"),TEXT("OwnerAcceptedLegacyPreparation"),TEXT("LegacyFinalBound"),TEXT("LegacyFirstSourceProbeSeen")})AddTypedVariable(Request,N,MakeBoolPinType());
     AddTypedVariable(Request,TEXT("NativeContext"),MakeObjectPinType(Context->GeneratedClass));AddTypedVariable(Request,TEXT("LegacyPrepActor"),MakeObjectPinType(AItem::StaticClass()));AddTypedVariable(Request,TEXT("LegacyFinalActor"),MakeObjectPinType(AItem::StaticClass()));AddTypedVariable(Request,TEXT("LegacyPrepStructure"),MakeStringPinType());AddTypedVariable(Request,TEXT("LegacyPrepRoot"),MakeObjectPinType(LoadObject<UClass>(nullptr,TEXT("/Script/FSD.OverclockUpgrade"))));
     FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(Request);FKismetEditorUtilities::CompileBlueprint(Request);

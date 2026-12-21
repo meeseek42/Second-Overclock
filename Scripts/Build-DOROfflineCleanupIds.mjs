@@ -3,8 +3,12 @@ import { fileURLToPath } from 'node:url';
 
 const read = path => JSON.parse(fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
 const output = fileURLToPath(new URL('../Tools/OfflineSaveCleanup/identities.txt', import.meta.url));
-const admitted = read('Authoring/admission.json').pairs;
-const registration = read('Analysis/config/build-readback-expectations.json').registrationRows;
+// The v1.1 tool covers the identities verified before the Season 7 expansion.
+// A later tool must extend this range only with its own save-format and cooked evidence.
+const v11MaxCode = 456;
+const admitted = read('Authoring/admission.json').pairs.filter(row => row.runtimeCode <= v11MaxCode);
+const registration = read('Analysis/config/build-readback-expectations.json').registrationRows.filter(row =>
+  row.testIndex <= v11MaxCode);
 const native = new Set(read('Authoring/native-compatibility.json').roots.map(row =>
   row.nativeGuid.replace(/[^\da-f]/gi, '').toUpperCase()));
 
@@ -38,8 +42,8 @@ const legacy = [
   [444, 'DB0DC6F2B8B4F8ED534348454D413434'],
 ];
 
-// DOR_LoadOwnedIds and retained shipped registration readback establish this retired identity.
-const retired = {
+// DOR_LoadOwnedIds and the retained shipped readback establish this legacy identity.
+const legacy300 = {
   testIndex: 300,
   pairId: 'd64b7266c5d8d016',
   rootGuid: rootGuid('d64b7266c5d8d016'),
@@ -52,11 +56,15 @@ for (const guid of additionalProtected) native.add(guid);
 
 const rows = new Map(registration.map(row => [row.testIndex, row]));
 const active = admitted.filter(pair => pair.admitted);
+const restored = rows.get(legacy300.testIndex);
+const legacy300Matches = restored
+  ? ['pairId', 'rootGuid', 'schematicGuid'].every(key => restored[key] === legacy300[key])
+  : admitted.some(pair => !pair.admitted && pair.runtimeCode === legacy300.testIndex &&
+      pair.pairId === legacy300.pairId);
 if (rows.size !== registration.length || rows.size !== active.length ||
     active.some(pair => rows.get(pair.runtimeCode)?.pairId !== pair.pairId) ||
     legacy.some(([code, id]) => rows.get(code)?.schematicGuid !== id) ||
-    !admitted.some(pair => !pair.admitted && pair.runtimeCode === retired.testIndex &&
-      pair.pairId === retired.pairId)) {
+    !legacy300Matches) {
   throw new Error('Registration, admission or retained legacy IDs differ. Review before publishing.');
 }
 
@@ -66,7 +74,8 @@ const lines = [
   '# Generated from maintained registration readback and proven legacy identities.',
   '# kind code UE-FGuid (32 hex digits); protected rows require refusal if encountered.',
 ];
-for (const row of [...registration, retired].sort((a, b) => a.testIndex - b.testIndex)) {
+const owned = restored ? registration : [...registration, legacy300];
+for (const row of owned.sort((a, b) => a.testIndex - b.testIndex)) {
   if (row.rootGuid !== rootGuid(row.pairId)) throw new Error('Root GUID mismatch at ' + row.testIndex);
   for (const [kind, guid] of [['root', row.rootGuid], ['schematic', row.schematicGuid]]) {
     if (!/^[0-9A-F]{32}$/.test(guid) || seen.has(guid)) throw new Error('Invalid or duplicate GUID ' + guid);

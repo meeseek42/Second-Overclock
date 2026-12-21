@@ -20,7 +20,46 @@ struct FDORConnectionGraph : FDOROrdinaryGraph
     UEdGraphPin* GuidText()
     {auto* Gd=Call(UKismetGuidLibrary::StaticClass(),TEXT("NewGuid"));auto* S=Call(UKismetGuidLibrary::StaticClass(),TEXT("Conv_GuidToString"));Connect(Gd->GetReturnValuePin(),FindPin(S,TEXT("InGuid")));return S->GetReturnValuePin();}
     UEdGraphPin* LocalPC()
-    {auto* C=Call(UGameplayStatics::StaticClass(),TEXT("GetPlayerController"));return Cache(TEXT("LocalPC"),Cast(C->GetReturnValuePin(),AFSDPlayerController::StaticClass()));}
+    {
+        auto* C = Call(UGameplayStatics::StaticClass(), TEXT("GetPlayerController"));
+        auto* PC = Cache(TEXT("LocalPC"), Cast(C->GetReturnValuePin(), AFSDPlayerController::StaticClass()));
+        auto* Indexed = Branch(IsValid(PC));
+        auto* Remote = Branch(Not(Read(AController::StaticClass(), TEXT("IsLocalPlayerController"), PC)));
+        Set(Variable(PC), nullptr);
+        Merge(Indexed->GetElsePin());
+        auto* All = Call(UGameplayStatics::StaticClass(), TEXT("GetAllActorsOfClass"));
+        FindPin(All, TEXT("ActorClass"))->DefaultObject = AFSDPlayerController::StaticClass();
+        auto* Loop = Each(FindPin(All, TEXT("OutActors")));
+        auto* Candidate = Cache(TEXT("CandidatePC"), Cast(FindPin(Loop, TEXT("Array Element")), AFSDPlayerController::StaticClass()));
+        Branch(And(IsValid(Candidate), Not(IsValid(PC))));
+        Branch(Read(AController::StaticClass(), TEXT("IsLocalPlayerController"), Candidate));
+        Set(Variable(PC), Candidate);
+        Tail = FindPin(Loop, TEXT("Completed"));
+        Merge(Remote->GetElsePin());
+        return PC;
+    }
+    // Listen servers also have authority over every guest PC. During travel
+    // slot zero may belong to a guest. Resolve through the server PS on
+    // authority, and require a reciprocal, local PC before using either path.
+    UEdGraphPin* ContextPC(UEdGraphPin* GS, UEdGraphPin* Host)
+    {
+        auto* PC = LocalPC();
+        auto* Server = Cache(TEXT("ServerWorld"), Read(AActor::StaticClass(), TEXT("HasAuthority"), GS));
+        auto* Authoritative = Branch(Server);
+        auto* Owner = Cache(TEXT("ServerPC"), Cast(Read(AActor::StaticClass(), TEXT("GetOwner"), Host), AFSDPlayerController::StaticClass()));
+        auto* Owned = Branch(IsValid(Owner));
+        Set(Variable(PC), Owner);
+        Merge(Owned->GetElsePin());
+        Merge(Authoritative->GetElsePin());
+        QuietRequire(IsValid(PC));
+        QuietRequire(Read(AController::StaticClass(), TEXT("IsLocalPlayerController"), PC));
+        auto* PS = Cache(TEXT("LocalState"), Read(AFSDPlayerController::StaticClass(), TEXT("GetFSDPlayerState"), PC));
+        QuietRequire(IsValid(PS));
+        QuietRequire(Same(PS, Field(PC, AController::StaticClass(), TEXT("PlayerState"))));
+        QuietRequire(Contains(Field(GS, AGameStateBase::StaticClass(), TEXT("PlayerArray")), PS));
+        QuietRequire(Or(Not(Server), And(Same(Host, PS), Read(AActor::StaticClass(), TEXT("HasAuthority"), PC))));
+        return PC;
+    }
     UEdGraphPin* NativeKey(UEdGraphPin* PS)
     {auto N=AddDORNetworkIdEncoding(G,PS,++Serial*160,0);return Cache(TEXT("NativeKey"),Join(Str(TEXT("net-v1:")),N.Key));}
     UEdGraphPin* Selected(UClass* C)
@@ -87,7 +126,7 @@ bool BuildDORConnectionProtocol(UBlueprint* Safety,UBlueprint* Master,UBlueprint
     }
     if(!BuildDORDeliveryProbe(Safety,MT))return false;
     {
-        FDORConnectionGraph F(Safety,TEXT("DOR_ConnectionContextValid"),MT);F.QuietRequire(F.Not(F.Get(TEXT("ConnectionClosed"))));F.QuietRequire(F.Same(SelfPin(F.G,0,0),F.Selected(SC)));auto* G=F.Call(UGameFunctionLibrary::StaticClass(),TEXT("GetFSDGameState"));auto* GS=F.Cache(TEXT("GS"),G->GetReturnValuePin());F.QuietRequire(F.IsValid(GS));F.QuietRequire(F.Same(GS,F.Get(TEXT("ConnectionGS"))));auto* Host=F.Cache(TEXT("Host"),F.Read(AFSDGameState::StaticClass(),TEXT("GetServerPlayerState"),GS));F.QuietRequire(F.IsValid(Host));F.QuietRequire(F.Same(Host,F.Get(TEXT("ConnectionHost"))));F.QuietRequire(F.Contains(F.Field(GS,AGameStateBase::StaticClass(),TEXT("PlayerArray")),Host));auto* PC=F.LocalPC();F.QuietRequire(F.IsValid(PC));F.QuietRequire(F.Same(PC,F.Get(TEXT("ConnectionLocalController"))));auto* PS=F.Read(AFSDPlayerController::StaticClass(),TEXT("GetFSDPlayerState"),PC);F.QuietRequire(F.IsValid(PS));F.QuietRequire(F.Same(PS,F.Get(TEXT("ConnectionLocalState"))));auto* NC=F.Self(TEXT("DOR_ConnectionNativeNet"));Connect(PC,FindPin(NC,TEXT("Controller")));F.Return(F.Same(NC->GetReturnValuePin(),F.Get(TEXT("ConnectionLocalNet"))));F.Compile();
+        FDORConnectionGraph F(Safety,TEXT("DOR_ConnectionContextValid"),MT);F.QuietRequire(F.Not(F.Get(TEXT("ConnectionClosed"))));F.QuietRequire(F.Same(SelfPin(F.G,0,0),F.Selected(SC)));auto* G=F.Call(UGameFunctionLibrary::StaticClass(),TEXT("GetFSDGameState"));auto* GS=F.Cache(TEXT("GS"),G->GetReturnValuePin());F.QuietRequire(F.IsValid(GS));F.QuietRequire(F.Same(GS,F.Get(TEXT("ConnectionGS"))));auto* Host=F.Cache(TEXT("Host"),F.Read(AFSDGameState::StaticClass(),TEXT("GetServerPlayerState"),GS));F.QuietRequire(F.IsValid(Host));F.QuietRequire(F.Same(Host,F.Get(TEXT("ConnectionHost"))));F.QuietRequire(F.Contains(F.Field(GS,AGameStateBase::StaticClass(),TEXT("PlayerArray")),Host));auto* PC=F.ContextPC(GS,Host);F.QuietRequire(F.Same(PC,F.Get(TEXT("ConnectionLocalController"))));auto* PS=F.Read(AFSDPlayerController::StaticClass(),TEXT("GetFSDPlayerState"),PC);F.QuietRequire(F.IsValid(PS));F.QuietRequire(F.Same(PS,F.Get(TEXT("ConnectionLocalState"))));auto* NC=F.Self(TEXT("DOR_ConnectionNativeNet"));Connect(PC,FindPin(NC,TEXT("Controller")));F.Return(F.Same(NC->GetReturnValuePin(),F.Get(TEXT("ConnectionLocalNet"))));F.Compile();
     }
     // Forward declarations only; bodies below replace these graphs.
     for(const TCHAR* N:{TEXT("DOR_ConnectionTick"),TEXT("DOR_ConnectionReconcile"),TEXT("DOR_ConnectionClientRetry")}){FDORConnectionGraph F(Safety,N,MT);F.VoidResult=true;F.Done();F.Compile();}
@@ -105,7 +144,7 @@ bool BuildDORConnectionProtocol(UBlueprint* Safety,UBlueprint* Master,UBlueprint
         F.Set(TEXT("ConnectionClientExchange"),F.Str(TEXT("")));F.Set(TEXT("ConnectionClientEndpoint"),nullptr);F.Set(TEXT("ConnectionClientReady"),nullptr,TEXT("false"));F.Set(TEXT("ConnectionClientPreferenceKnown"),nullptr,TEXT("false"));F.Set(TEXT("ConnectionGS"),nullptr);F.Set(TEXT("ConnectionHost"),nullptr);F.Done();F.Compile();
     }
     {
-        FDORConnectionGraph F(Safety,TEXT("DOR_ConnectionEnsureContext"),MT);auto* ProbeContext=F.Branch(F.Self(TEXT("DOR_ConnectionProbeActive"))->GetReturnValuePin());auto* ProbeInvalid=F.Branch(F.Or(F.Get(TEXT("ConnectionClosed")),F.Not(F.Same(SelfPin(F.G,0,0),F.Selected(SC)))));DORDeliveryIdentity(F,TEXT("context-closed-or-selection-invalid"),true);F.Merge(ProbeInvalid->GetElsePin());F.Merge(ProbeContext->GetElsePin());F.QuietRequire(F.Not(F.Get(TEXT("ConnectionClosed"))));F.QuietRequire(F.Same(SelfPin(F.G,0,0),F.Selected(SC)));auto* Good=F.Self(TEXT("DOR_ConnectionContextValid"));auto* Existing=F.Branch(Good->GetReturnValuePin());F.Done();F.Tail=Existing->GetElsePin();DORDeliveryIdentity(F,TEXT("context-replacement"),true);F.Self(TEXT("DOR_ConnectionReset"));auto* G=F.Call(UGameFunctionLibrary::StaticClass(),TEXT("GetFSDGameState"));auto* GS=F.Cache(TEXT("GS"),G->GetReturnValuePin());F.QuietRequire(F.IsValid(GS));auto* Host=F.Cache(TEXT("Host"),F.Read(AFSDGameState::StaticClass(),TEXT("GetServerPlayerState"),GS));F.QuietRequire(F.IsValid(Host));F.QuietRequire(F.Contains(F.Field(GS,AGameStateBase::StaticClass(),TEXT("PlayerArray")),Host));F.QuietRequire(DORPlayerKeyValid(F,F.NativeKey(Host)));auto* PC=F.LocalPC();F.QuietRequire(F.IsValid(PC));auto* PS=F.Cache(TEXT("PS"),F.Read(AFSDPlayerController::StaticClass(),TEXT("GetFSDPlayerState"),PC));F.QuietRequire(F.IsValid(PS));F.QuietRequire(F.Contains(F.Field(GS,AGameStateBase::StaticClass(),TEXT("PlayerArray")),PS));F.QuietRequire(DORPlayerKeyValid(F,F.NativeKey(PS)));
+        FDORConnectionGraph F(Safety,TEXT("DOR_ConnectionEnsureContext"),MT);auto* ProbeContext=F.Branch(F.Self(TEXT("DOR_ConnectionProbeActive"))->GetReturnValuePin());auto* ProbeInvalid=F.Branch(F.Or(F.Get(TEXT("ConnectionClosed")),F.Not(F.Same(SelfPin(F.G,0,0),F.Selected(SC)))));DORDeliveryIdentity(F,TEXT("context-closed-or-selection-invalid"),true);F.Merge(ProbeInvalid->GetElsePin());F.Merge(ProbeContext->GetElsePin());F.QuietRequire(F.Not(F.Get(TEXT("ConnectionClosed"))));F.QuietRequire(F.Same(SelfPin(F.G,0,0),F.Selected(SC)));auto* Good=F.Self(TEXT("DOR_ConnectionContextValid"));auto* Existing=F.Branch(Good->GetReturnValuePin());F.Done();F.Tail=Existing->GetElsePin();DORDeliveryIdentity(F,TEXT("context-replacement"),true);F.Self(TEXT("DOR_ConnectionReset"));auto* G=F.Call(UGameFunctionLibrary::StaticClass(),TEXT("GetFSDGameState"));auto* GS=F.Cache(TEXT("GS"),G->GetReturnValuePin());F.QuietRequire(F.IsValid(GS));auto* Host=F.Cache(TEXT("Host"),F.Read(AFSDGameState::StaticClass(),TEXT("GetServerPlayerState"),GS));F.QuietRequire(F.IsValid(Host));F.QuietRequire(F.Contains(F.Field(GS,AGameStateBase::StaticClass(),TEXT("PlayerArray")),Host));F.QuietRequire(DORPlayerKeyValid(F,F.NativeKey(Host)));auto* PC=F.ContextPC(GS,Host);auto* PS=F.Cache(TEXT("PS"),F.Read(AFSDPlayerController::StaticClass(),TEXT("GetFSDPlayerState"),PC));F.QuietRequire(F.IsValid(PS));F.QuietRequire(F.Contains(F.Field(GS,AGameStateBase::StaticClass(),TEXT("PlayerArray")),PS));F.QuietRequire(DORPlayerKeyValid(F,F.NativeKey(PS)));
         F.Set(TEXT("ConnectionGS"),GS);F.Set(TEXT("ConnectionHost"),Host);F.Set(TEXT("ConnectionLocalController"),PC);F.Set(TEXT("ConnectionLocalState"),PS);auto* NC=F.Self(TEXT("DOR_ConnectionNativeNet"));Connect(PC,FindPin(NC,TEXT("Controller")));F.Set(TEXT("ConnectionLocalNet"),NC->GetReturnValuePin());F.Set(TEXT("ConnectionEpoch"),F.GuidText());
         for(auto P:{TPair<const TCHAR*,const TCHAR*>(TEXT("OnPlayerJoined"),TEXT("DOR_ConnectionJoined")),TPair<const TCHAR*,const TCHAR*>(TEXT("OnPlayerLeave"),TEXT("DOR_ConnectionLeft"))})DORConnectionBind(F,AFSDGameState::StaticClass(),P.Key,GS,P.Value);F.Stage(TEXT("world-context"),F.NativeKey(PS),F.Get(TEXT("ConnectionEpoch")),nullptr,PC,PS,F.Get(TEXT("ConnectionLocalNet")));F.Done();F.Compile();
     }

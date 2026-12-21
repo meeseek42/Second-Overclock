@@ -36,7 +36,7 @@ function collectSelectors(value,consumer,selected,ownership) {
   }else if(Array.isArray(value))for(const x of value)collectSelectors(x,consumer,selected,ownership);
   else if(value && typeof value==='object')for(const x of Object.values(value))collectSelectors(x,consumer,selected,ownership);
 }
-export async function prepareNativeInputs({pak,shippingExe,unrealPak,dotnet,inspector,outputDirectory,publicRoot,reuseReceipt}) {
+export async function prepareNativeInputs({pak,shippingExe,unrealPak,dotnet,inspector,outputDirectory,publicRoot,reuseReceipt,reuseProfile}) {
   const profileFile=path.join(publicRoot,'Authoring/native-compatibility.json'),profile=json(profileFile);
   const source=await checkOriginals(pak,shippingExe,profile);
   const output=path.resolve(outputDirectory);
@@ -53,12 +53,16 @@ export async function prepareNativeInputs({pak,shippingExe,unrealPak,dotnet,insp
   const mirror=json(path.join(publicRoot,'Analysis/config/weapon-mirrors.vertical.json')).weapons[0];
   const mirrorPins=new Map(['Weapon','Bank','ItemId'].flatMap(kind=>[['.uasset','Uasset'],['.uexp','Uexp']].map(([ext,key])=>[mirror['source'+kind+'Package'].slice(6)+ext,mirror['source'+kind+key+'Sha256']])));
   const validatorSources=['Analysis/src/parse/parse-assets.mjs',...['prepare-native-inputs.mjs','prepared-inputs.mjs','native-semantics.mjs'].map(n=>'Analysis/src/authoring/'+n)].map(name=>({path:name,sha256:fileHash(path.join(publicRoot,name))}));
+  requireFact(!reuseProfile || reuseReceipt,'A revised-profile preparation requires a verified previous receipt');
+  const reuseFacts=Boolean(reuseReceipt && !reuseProfile);
   let sourceContent, extraction,cached;
   if(reuseReceipt) {
-    cached=verifySourceReceipt(reuseReceipt,profileFile);sourceContent=path.join(cached.root,'Content');
+    cached=verifySourceReceipt(reuseReceipt,reuseProfile??profileFile);sourceContent=path.join(cached.root,'Content');
     for(const key of ['pak','shippingExe'])requireFact(cached.receipt.source[key].sha256===source[key].sha256,'Cache source changed; run fresh preparation for '+key);
-    requireFact(canonical(cached.receipt.validatorSources)===canonical(validatorSources),'Native semantic validator changed; run fresh preparation');
-    requireFact(cached.receipt.inspector.binarySha256===fileHash(inspector),'Verified cache inspector changed');
+    if(reuseFacts){
+      requireFact(canonical(cached.receipt.validatorSources)===canonical(validatorSources),'Native semantic validator changed; revalidate the cached packages');
+      requireFact(cached.receipt.inspector.binarySha256===fileHash(inspector),'Verified cache inspector changed');
+    }
     for(const p of json(path.join(cached.root,'dependency-inventory.json')).packages)expected.set(p.packagePath,p);
   }else {
     // One disposable copy is the only PAK ever passed to the extractor.
@@ -89,7 +93,7 @@ export async function prepareNativeInputs({pak,shippingExe,unrealPak,dotnet,insp
       if(reuseReceipt)requireFact(expected.has(pkg),'Verified cache lacks required dependency '+pkg);
       packages.push({packagePath:pkg,consumers:[...selected.get(pkg)].sort(),usage:selected.get(pkg).has('weapon mirror source triple')?'mirror-source':'editor-authoring-and-cook',members});
     }
-    if(reuseReceipt){
+    if(reuseFacts){
       for(const pkg of batch){parsed.set(pkg,null);const p=expected.get(pkg);packages.find(x=>x.packagePath===pkg).hardImports=p.hardImports??[];for(const dep of p.hardImports??[])collectSelectors(dep,'hard import of '+pkg,selected,ownership);}
       continue;
     }
@@ -104,7 +108,7 @@ export async function prepareNativeInputs({pak,shippingExe,unrealPak,dotnet,insp
       for(const dep of imports)collectSelectors(dep,'hard import of '+pkg,selected,ownership);
     }
   }
-  const facts=reuseReceipt?cached.facts:deriveNativeFacts(parsed,profile,profileSha256,packages);
+  const facts=reuseFacts?cached.facts:deriveNativeFacts(parsed,profile,profileSha256,packages);
   writeJson(path.join(output,'native-facts.json'),facts);names.push('native-facts.json');
   writeJson(path.join(output,'dependency-inventory.json'),{schema:'dor.native-dependency-inventory.v1',packages:packages.sort((a,b)=>a.packagePath.localeCompare(b.packagePath)),runtimeOnlyExpectations:dependencies.runtimeOnlyExpectations??[],excludedOwnership:dependencies.ownership,historicalMemberChanges});names.push('dependency-inventory.json');
   // Inspector diagnostics and disposable originals are private work material;

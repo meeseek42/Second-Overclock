@@ -1,8 +1,8 @@
 {
   "schema": "dor.contributor.admission.v1",
   "source": "Current native generator seed plus GF01/GF02/GF04/GF03/Remaining contract membership",
-  "catalogPairs": 456,
-  "admittedPairs": 453,
+  "catalogPairs": 604,
+  "admittedPairs": 604,
   "pairs": [
     {
       "pairId": "8798251d6822b038",
@@ -1227,7 +1227,7 @@
     {
       "pairId": "52719af9436041bb",
       "runtimeCode": 245,
-      "admitted": false
+      "admitted": true
     },
     {
       "pairId": "a2386a32ff9adf95",
@@ -1502,7 +1502,7 @@
     {
       "pairId": "d64b7266c5d8d016",
       "runtimeCode": 300,
-      "admitted": false
+      "admitted": true
     },
     {
       "pairId": "f26295ce8359a228",
@@ -1517,7 +1517,7 @@
     {
       "pairId": "9148c82f03e3ff31",
       "runtimeCode": 303,
-      "admitted": false
+      "admitted": true
     },
     {
       "pairId": "67925692c6850803",
@@ -2282,6 +2282,746 @@
     {
       "pairId": "e5423b1218935a31",
       "runtimeCode": 456,
+      "admitted": true
+    },
+    {
+      "pairId": "2908c2269aaba52c",
+      "runtimeCode": 457,
+      "admitted": true
+    },
+    {
+      "pairId": "e259c3f26baf792e",
+      "runtimeCode": 458,
+      "admitted": true
+    },
+    {
+      "pairId": "d56a104bce5258d3",
+      "runtimeCode": 459,
+      "admitted": true
+    },
+    {
+      "pairId": "e2679041c156df59",
+      "runtimeCode": 460,
+      "admitted": true
+    },
+    {
+      "pairId": "fb21158ff7d24c75",
+      "runtimeCode": 461,
+      "admitted": true
+    },
+    {
+      "pairId": "5b1458c0cf8eb6d5",
+      "runtimeCode": 462,
+      "admitted": true
+    },
+    {
+      "pairId": "4915975d094dd1b6",
+      "runtimeCode": 463,
+      "admitted": true
+    },
+    {
+      "pairId": "c3fdafa1e349a844",
+      "runtimeCode": 464,
+      "admitted": true
+    },
+    {
+      "pairId": "350e4907e2264bcb",
+      "runtimeCode": 465,
+      "admitted": true
+    },
+    {
+      "pairId": "3cd99bbae7253380",
+      "runtimeCode": 466,
+      "admitted": true
+    },
+    {
+      "pairId": "cbc220be82a48d22",
+      "runtimeCode": 467,
+      "admitted": true
+    },
+    {
+      "pairId": "6d12fdaa7749f76b",
+      "runtimeCode": 468,
+      "admitted": true
+    },
+    {
+      "pairId": "70b0d008cac57fea",
+      "runtimeCode": 469,
+      "admitted": true
+    },
+    {
+      "pairId": "0791f0de08eda5d8",
+      "runtimeCode": 470,
+      "admitted": true
+    },
+    {
+      "pairId": "cfcbf24f6a0acb50",
+      "runtimeCode": 471,
+      "admitted": true
+    },
+    {
+      "pairId": "8474f7c076766b6e",
+      "runtimeCode": 472,
+      "admitted": true
+    },
+    {
+      "pairId": "e3d0775355c0ba10",
+      "runtimeCode": 473,
+      "admitted": true
+    },
+    {
+      "pairId": "ad8936b3282942e8",
+      "runtimeCode": 474,
+      "admitted": true
+    },
+    {
+      "pairId": "dbf7f6e1bbe35abd",
+      "runtimeCode": 475,
+      "admitted": true
+    },
+    {
+      "pairId": "20c0410e5cd78e3e",
+      "runtimeCode": 476,
+      "admitted": true
+    },
+    {
+      "pairId": "49b8ccdcf11ab197",
+      "runtimeCode": 477,
+      "admitted": true
+    },
+    {
+      "pairId": "297f2392e9b34057",
+      "runtimeCode": 478,
+      "admitted": true
+    },
+    {
+      "pairId": "c021a78014094092",
+      "runtimeCode": 479,
+      "admitted": true
+    },
+    {
+      "pairId": "d8d559f910491e7a",
+      "runtimeCode": 480,
+      "admitted": true
+    },
+    {
+      "pairId": "da0070fdac9bd737",
+      "runtimeCode": 481,
+      "admitted": true
+    },
+    {
+      "pairId": "e4ad37b5c2eb7f3b",
+      "runtimeCode": 482,
+      "admitted": true
+    },
+    {
+      "pairId": "f1392674df27ae0e",
+      "runtimeCode": 483,
+      "admitted": true
+    },
+    {
+      "pairId": "cfe6d2b6502ae097",
+      "runtimeCode": 484,
+      "admitted": true
+    },
+    {
+      "pairId": "41e6431e58df5c9f",
+      "runtimeCode": 485,
+      "admitted": true
+    },
+    {
+      "pairId": "b648f040abe05729",
+      "runtimeCode": 486,
+      "admitted": true
+    },
+    {
+      "pairId": "b6fa487c15c0d288",
+      "runtimeCode": 487,
+      "admitted": true
+    },
+    {
+      "pairId": "12770ed8c8b5e1c7",
+      "runtimeCode": 488,
+      "admitted": true
+    },
+    {
+      "pairId": "fa2e5cfa3917c5e4",
+      "runtimeCode": 489,
+      "admitted": true
+    },
+    {
+      "pairId": "329805070c547e19",
+      "runtimeCode": 490,
+      "admitted": true
+    },
+    {
+      "pairId": "971be582444b7c0e",
+      "runtimeCode": 491,
+      "admitted": true
+    },
+    {
+      "pairId": "ccf1de0b1b2ec3eb",
+      "runtimeCode": 492,
+      "admitted": true
+    },
+    {
+      "pairId": "bf02b9561f3d2ec3",
+      "runtimeCode": 493,
+      "admitted": true
+    },
+    {
+      "pairId": "f1665f63325bb770",
+      "runtimeCode": 494,
+      "admitted": true
+    },
+    {
+      "pairId": "0089390fa0976925",
+      "runtimeCode": 495,
+      "admitted": true
+    },
+    {
+      "pairId": "de73494fe75e9f3a",
+      "runtimeCode": 496,
+      "admitted": true
+    },
+    {
+      "pairId": "fc4ff2b85744ea2d",
+      "runtimeCode": 497,
+      "admitted": true
+    },
+    {
+      "pairId": "913c60138e33442c",
+      "runtimeCode": 498,
+      "admitted": true
+    },
+    {
+      "pairId": "f86911d9f4a7e78c",
+      "runtimeCode": 499,
+      "admitted": true
+    },
+    {
+      "pairId": "762118e88b4790a4",
+      "runtimeCode": 500,
+      "admitted": true
+    },
+    {
+      "pairId": "aba07cfb671ceb15",
+      "runtimeCode": 501,
+      "admitted": true
+    },
+    {
+      "pairId": "69722064c839fe98",
+      "runtimeCode": 502,
+      "admitted": true
+    },
+    {
+      "pairId": "a9ad03a94ec178c1",
+      "runtimeCode": 503,
+      "admitted": true
+    },
+    {
+      "pairId": "2fa4c5421bf4811f",
+      "runtimeCode": 504,
+      "admitted": true
+    },
+    {
+      "pairId": "981c4b9e4f43577e",
+      "runtimeCode": 505,
+      "admitted": true
+    },
+    {
+      "pairId": "b64b9b8173c20569",
+      "runtimeCode": 506,
+      "admitted": true
+    },
+    {
+      "pairId": "2fac1544e89e3807",
+      "runtimeCode": 507,
+      "admitted": true
+    },
+    {
+      "pairId": "4ca9154bab14b12e",
+      "runtimeCode": 508,
+      "admitted": true
+    },
+    {
+      "pairId": "723ef253b84be841",
+      "runtimeCode": 509,
+      "admitted": true
+    },
+    {
+      "pairId": "af54aee0921eacb9",
+      "runtimeCode": 510,
+      "admitted": true
+    },
+    {
+      "pairId": "3a2eb8b240d472f6",
+      "runtimeCode": 511,
+      "admitted": true
+    },
+    {
+      "pairId": "af89cc91ec515670",
+      "runtimeCode": 512,
+      "admitted": true
+    },
+    {
+      "pairId": "384fa8eaa5372be6",
+      "runtimeCode": 513,
+      "admitted": true
+    },
+    {
+      "pairId": "278965f789b44ff9",
+      "runtimeCode": 514,
+      "admitted": true
+    },
+    {
+      "pairId": "fbcc787fce60ec5e",
+      "runtimeCode": 515,
+      "admitted": true
+    },
+    {
+      "pairId": "1967e1f6d60ee62e",
+      "runtimeCode": 516,
+      "admitted": true
+    },
+    {
+      "pairId": "529b9393dfaaa785",
+      "runtimeCode": 517,
+      "admitted": true
+    },
+    {
+      "pairId": "a4411ca8a0d3c8f6",
+      "runtimeCode": 518,
+      "admitted": true
+    },
+    {
+      "pairId": "ca4e0c5a01d8003f",
+      "runtimeCode": 519,
+      "admitted": true
+    },
+    {
+      "pairId": "f0e89c7ba87c4be5",
+      "runtimeCode": 520,
+      "admitted": true
+    },
+    {
+      "pairId": "b3e3c6c716722be0",
+      "runtimeCode": 521,
+      "admitted": true
+    },
+    {
+      "pairId": "47a43a8a2cbf9f9d",
+      "runtimeCode": 522,
+      "admitted": true
+    },
+    {
+      "pairId": "74841bc0aa40b447",
+      "runtimeCode": 523,
+      "admitted": true
+    },
+    {
+      "pairId": "6de9159982f73e55",
+      "runtimeCode": 524,
+      "admitted": true
+    },
+    {
+      "pairId": "46d033a8d8010de7",
+      "runtimeCode": 525,
+      "admitted": true
+    },
+    {
+      "pairId": "57cb5412abd7c5f9",
+      "runtimeCode": 526,
+      "admitted": true
+    },
+    {
+      "pairId": "90da0c066f4df401",
+      "runtimeCode": 527,
+      "admitted": true
+    },
+    {
+      "pairId": "5e0a8ccfb2f423d9",
+      "runtimeCode": 528,
+      "admitted": true
+    },
+    {
+      "pairId": "e2d689d9e2787cab",
+      "runtimeCode": 529,
+      "admitted": true
+    },
+    {
+      "pairId": "b43b8f1a434f177c",
+      "runtimeCode": 530,
+      "admitted": true
+    },
+    {
+      "pairId": "68b09a6aa36c1803",
+      "runtimeCode": 531,
+      "admitted": true
+    },
+    {
+      "pairId": "239b5bf7c131de59",
+      "runtimeCode": 532,
+      "admitted": true
+    },
+    {
+      "pairId": "3a9b0862474b38f3",
+      "runtimeCode": 533,
+      "admitted": true
+    },
+    {
+      "pairId": "c082e5fee6ce0ca6",
+      "runtimeCode": 534,
+      "admitted": true
+    },
+    {
+      "pairId": "4f986c83cee8e8f8",
+      "runtimeCode": 535,
+      "admitted": true
+    },
+    {
+      "pairId": "bc867f3852429f44",
+      "runtimeCode": 536,
+      "admitted": true
+    },
+    {
+      "pairId": "25357231bf3f3d0c",
+      "runtimeCode": 537,
+      "admitted": true
+    },
+    {
+      "pairId": "844489924ced1aa2",
+      "runtimeCode": 538,
+      "admitted": true
+    },
+    {
+      "pairId": "6c5d0ad6512a841b",
+      "runtimeCode": 539,
+      "admitted": true
+    },
+    {
+      "pairId": "9bfa6dda065217e7",
+      "runtimeCode": 540,
+      "admitted": true
+    },
+    {
+      "pairId": "31ff5923e51b7fab",
+      "runtimeCode": 541,
+      "admitted": true
+    },
+    {
+      "pairId": "30a6e9f0d6bcf0f0",
+      "runtimeCode": 542,
+      "admitted": true
+    },
+    {
+      "pairId": "6381e17d94ada57d",
+      "runtimeCode": 543,
+      "admitted": true
+    },
+    {
+      "pairId": "3e8e33264b8aa614",
+      "runtimeCode": 544,
+      "admitted": true
+    },
+    {
+      "pairId": "e68842be9a62e770",
+      "runtimeCode": 545,
+      "admitted": true
+    },
+    {
+      "pairId": "abce8a3e24f56a7e",
+      "runtimeCode": 546,
+      "admitted": true
+    },
+    {
+      "pairId": "432bedd9b057e40f",
+      "runtimeCode": 547,
+      "admitted": true
+    },
+    {
+      "pairId": "3f2c58d2544ff13f",
+      "runtimeCode": 548,
+      "admitted": true
+    },
+    {
+      "pairId": "56aa44e46612287b",
+      "runtimeCode": 549,
+      "admitted": true
+    },
+    {
+      "pairId": "eae503a5d31968dc",
+      "runtimeCode": 550,
+      "admitted": true
+    },
+    {
+      "pairId": "176a47bd620e167c",
+      "runtimeCode": 551,
+      "admitted": true
+    },
+    {
+      "pairId": "98cffdab274abd12",
+      "runtimeCode": 552,
+      "admitted": true
+    },
+    {
+      "pairId": "c2f5a0d437d981fc",
+      "runtimeCode": 553,
+      "admitted": true
+    },
+    {
+      "pairId": "f1474cf31bbae8d8",
+      "runtimeCode": 554,
+      "admitted": true
+    },
+    {
+      "pairId": "879055ffa3709e1e",
+      "runtimeCode": 555,
+      "admitted": true
+    },
+    {
+      "pairId": "8acd3c526d8522b0",
+      "runtimeCode": 556,
+      "admitted": true
+    },
+    {
+      "pairId": "087dce3710de105e",
+      "runtimeCode": 557,
+      "admitted": true
+    },
+    {
+      "pairId": "4386ce00391821d0",
+      "runtimeCode": 558,
+      "admitted": true
+    },
+    {
+      "pairId": "d74edecec00a0665",
+      "runtimeCode": 559,
+      "admitted": true
+    },
+    {
+      "pairId": "64d70d1b339d1b9f",
+      "runtimeCode": 560,
+      "admitted": true
+    },
+    {
+      "pairId": "e2ad29d67efedc3b",
+      "runtimeCode": 561,
+      "admitted": true
+    },
+    {
+      "pairId": "28626bad279586fd",
+      "runtimeCode": 562,
+      "admitted": true
+    },
+    {
+      "pairId": "b44aabc555fa1444",
+      "runtimeCode": 563,
+      "admitted": true
+    },
+    {
+      "pairId": "fd4041a091907d04",
+      "runtimeCode": 564,
+      "admitted": true
+    },
+    {
+      "pairId": "f2c02ad373eed4a4",
+      "runtimeCode": 565,
+      "admitted": true
+    },
+    {
+      "pairId": "4d00d06d71a5ca81",
+      "runtimeCode": 566,
+      "admitted": true
+    },
+    {
+      "pairId": "a1d2eebb5ad23633",
+      "runtimeCode": 567,
+      "admitted": true
+    },
+    {
+      "pairId": "12b8a412f6e5b353",
+      "runtimeCode": 568,
+      "admitted": true
+    },
+    {
+      "pairId": "131b910f9f50f24e",
+      "runtimeCode": 569,
+      "admitted": true
+    },
+    {
+      "pairId": "5911ce47cc37ef8d",
+      "runtimeCode": 570,
+      "admitted": true
+    },
+    {
+      "pairId": "4630f8543d880e07",
+      "runtimeCode": 571,
+      "admitted": true
+    },
+    {
+      "pairId": "f8e094f8d0f5162a",
+      "runtimeCode": 572,
+      "admitted": true
+    },
+    {
+      "pairId": "18c65276b5a8d3a4",
+      "runtimeCode": 573,
+      "admitted": true
+    },
+    {
+      "pairId": "68737c3be3a0f198",
+      "runtimeCode": 574,
+      "admitted": true
+    },
+    {
+      "pairId": "f5f4a4db5d5786cc",
+      "runtimeCode": 575,
+      "admitted": true
+    },
+    {
+      "pairId": "8460777014390a01",
+      "runtimeCode": 576,
+      "admitted": true
+    },
+    {
+      "pairId": "a0183d0be5435ca9",
+      "runtimeCode": 577,
+      "admitted": true
+    },
+    {
+      "pairId": "b0675dd415b1b3dc",
+      "runtimeCode": 578,
+      "admitted": true
+    },
+    {
+      "pairId": "22ec7f29311ba788",
+      "runtimeCode": 579,
+      "admitted": true
+    },
+    {
+      "pairId": "a55a08db6cfe4043",
+      "runtimeCode": 580,
+      "admitted": true
+    },
+    {
+      "pairId": "4cbf17a6c042e966",
+      "runtimeCode": 581,
+      "admitted": true
+    },
+    {
+      "pairId": "8917692f98ed1aca",
+      "runtimeCode": 582,
+      "admitted": true
+    },
+    {
+      "pairId": "9f2c87b6063179b9",
+      "runtimeCode": 583,
+      "admitted": true
+    },
+    {
+      "pairId": "faf015ad0a9229da",
+      "runtimeCode": 584,
+      "admitted": true
+    },
+    {
+      "pairId": "981194b39b2cec03",
+      "runtimeCode": 585,
+      "admitted": true
+    },
+    {
+      "pairId": "95f8d74f14bf17ae",
+      "runtimeCode": 586,
+      "admitted": true
+    },
+    {
+      "pairId": "8caa1adbc1baf59c",
+      "runtimeCode": 587,
+      "admitted": true
+    },
+    {
+      "pairId": "ba00c460400786fa",
+      "runtimeCode": 588,
+      "admitted": true
+    },
+    {
+      "pairId": "f0ef9fc5417cf390",
+      "runtimeCode": 589,
+      "admitted": true
+    },
+    {
+      "pairId": "f75a4a723f97cc2f",
+      "runtimeCode": 590,
+      "admitted": true
+    },
+    {
+      "pairId": "1d1e19312f50a792",
+      "runtimeCode": 591,
+      "admitted": true
+    },
+    {
+      "pairId": "61207721031e8a31",
+      "runtimeCode": 592,
+      "admitted": true
+    },
+    {
+      "pairId": "5500da996ed18da2",
+      "runtimeCode": 593,
+      "admitted": true
+    },
+    {
+      "pairId": "5dd43c2715d8da9c",
+      "runtimeCode": 594,
+      "admitted": true
+    },
+    {
+      "pairId": "fc2ad35f1ae19909",
+      "runtimeCode": 595,
+      "admitted": true
+    },
+    {
+      "pairId": "62c6059a4ec915c9",
+      "runtimeCode": 596,
+      "admitted": true
+    },
+    {
+      "pairId": "3ef654fe336b9df5",
+      "runtimeCode": 597,
+      "admitted": true
+    },
+    {
+      "pairId": "f2555f9e89f7b7ac",
+      "runtimeCode": 598,
+      "admitted": true
+    },
+    {
+      "pairId": "a1b036bb9642ca87",
+      "runtimeCode": 599,
+      "admitted": true
+    },
+    {
+      "pairId": "57b8bbbe45cdb099",
+      "runtimeCode": 600,
+      "admitted": true
+    },
+    {
+      "pairId": "25215db7b8c33e2a",
+      "runtimeCode": 601,
+      "admitted": true
+    },
+    {
+      "pairId": "e936b9ead961ff54",
+      "runtimeCode": 602,
+      "admitted": true
+    },
+    {
+      "pairId": "71b1dd3faca3d85f",
+      "runtimeCode": 603,
+      "admitted": true
+    },
+    {
+      "pairId": "bcb0ac9904f94af0",
+      "runtimeCode": 604,
       "admitted": true
     }
   ]

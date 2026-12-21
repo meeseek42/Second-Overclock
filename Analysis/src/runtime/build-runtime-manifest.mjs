@@ -712,15 +712,26 @@ export function buildRuntimeManifest(outputPaths = {}, publicPrepared = null) {
 // Explicit public route: descriptors retain maintained mechanisms; recipe numeric
 // fields are rebuilt through the same production overlays, never historical inputs.
 function buildPublicPreparedRuntime(outputs, prepared) {
-  const { base, overclocks, families, provenance } = prepared;
+  const { base, overclocks, families, provenance, admittedCodes } = prepared;
   const {gf02,gf03,gf04,remaining}=families;
   const pairs=overlayRemainingRecipes(overlayGF03Recipes(overlayGF04Recipes(overlayGF02Recipes(
     structuredClone(base.pairs),gf02.contract,gf02.evidence),gf04.contract,gf04.evidence),gf03.contract,gf03.evidence),remaining.contract,remaining.evidence)
     .map(({rowHash,...core})=>({...core,rowHash:sha256(stableJson(core))}));
   const core={schema:'dual-overclock-reward.runtime-manifest.v1',source:provenance,
-    policy:base.policy,metadata:{...base.metadata},overclocks,pairs};
+    policy:base.policy,metadata:{...base.metadata,admittedCodes},overclocks,pairs};
   const manifest={...core,manifestHash:sha256(stableJson(core))};
-  assertManifest(manifest);
+  // The frozen baseline uses exact recipe counts. The appended public catalog
+  // must retain it and then validate the extended index and actual emitted totals.
+  assertManifest({pairs:pairs.slice(0,456),overclocks:overclocks.slice(0,160)});
+  const {metadata}=manifest;
+  if (metadata.supportedPairCount!==pairs.length || metadata.overclockCount!==overclocks.length ||
+      new Set(pairs.map(row=>row.pairId)).size!==pairs.length ||
+      new Set(overclocks.map(row=>row.overclockId)).size!==overclocks.length ||
+      pairs.some((row,i)=>row.testIndex!==i+1 || !row.finalLeafObjectPaths.length) ||
+      metadata.numericMergeLeafCount!==pairs.flatMap(row=>row.mergedSharedLeaves).length ||
+      metadata.remainingPreparedPairCount!==remaining.contract.recipes.length) {
+    throw new Error('Public runtime catalog metadata, identities or recipe totals changed');
+  }
   writeJson(outputs.runtimeManifest??files.runtimeManifest,manifest);
   writeText(outputs.runtimePairsCsv??files.runtimePairsCsv,buildRuntimeCsv(pairs));
   writeText(outputs.runtimeTestIndexCsv??files.runtimeTestIndexCsv,buildTestIndexCsv(pairs));

@@ -563,12 +563,12 @@ bool AuditRemote359Predicates(UBlueprint* Master,UBlueprint* Proxy)
     };
     UObject* MC=Master->GeneratedClass->GetDefaultObject();UObject* PC=Proxy->GeneratedClass->GetDefaultObject();
     bool Passed=true;TArray<TSharedPtr<FJsonValue>> Admitted;
-    for(int32 Test=1;Test<=456;++Test)
+    for(int32 Test=1;Test<=DORCatalogPairCount;++Test)
     {
         bool Actual=InvokeBool(MC,TEXT("DOR_IsRuntimePairAdmitted"),Test);Passed&=Actual==DORIsSupportedPairTestIndex(Test);
         if(Actual)Admitted.Add(MakeShared<FJsonValueNumber>(Test));
     }
-    for(int32 Test:{-1,0,457,MAX_int32})Passed&=!InvokeBool(MC,TEXT("DOR_IsRuntimePairAdmitted"),Test);
+    for(int32 Test:{-1,0,DORCatalogPairCount+1,MAX_int32})Passed&=!InvokeBool(MC,TEXT("DOR_IsRuntimePairAdmitted"),Test);
     Report->SetArrayField(TEXT("admittedTestIndices"),Admitted);Report->SetNumberField(TEXT("admittedCount"),Admitted.Num());
     auto* Generation=FindFProperty<FIntProperty>(Proxy->GeneratedClass,TEXT("Probe359Generation"));auto* KeyProperty=FindFProperty<FStrProperty>(Proxy->GeneratedClass,TEXT("Probe359Key"));auto* PhaseProperty=FindFProperty<FIntProperty>(Proxy->GeneratedClass,TEXT("Probe359Phase"));
     if(!Generation||!KeyProperty||!PhaseProperty)return false;

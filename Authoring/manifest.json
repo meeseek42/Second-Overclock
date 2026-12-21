@@ -26,7 +26,7 @@
     {
       "path": "Authoring/recipes/remaining.json",
       "family": "remaining",
-      "rows": 47,
+      "rows": 198,
       "legacySchema": "dor.remaining.batch-recipes.v1",
       "role": "Maintained recipe; optional outputOverride on existing generated numeric leaf; identity/source/order locked"
     }
@@ -81,5 +81,87 @@
       "publicEditingSupported": false
     }
   ],
-  "supportedEdit": "Only optional outputOverride:{value,reason} on existing emitted numeric leaves; native source facts, selections, IDs and ordering remain immutable."
+  "supportedEdit": "Only optional outputOverride:{value,reason} on existing emitted numeric leaves; native source facts, selections, IDs and ordering remain immutable.",
+  "season7Common": {
+    "steamBuild": 27111607,
+    "identityNamespace": "dor:season7-fusion:v1",
+    "catalogPairs": 491,
+    "admittedPairs": 488,
+    "vanillaOverclocks": 182,
+    "runtimeCodes": [
+      457,
+      491
+    ],
+    "formalDisplayNumbers": [
+      462,
+      496
+    ],
+    "approvedPairCount": 35
+  },
+  "season7Targeted": {
+    "steamBuild": 27111607,
+    "assessed": 89,
+    "appended": 81,
+    "unadmitted": 8,
+    "firstRuntimeCode": 492,
+    "lastRuntimeCode": 572,
+    "firstFormalDisplayNumber": 497,
+    "lastFormalDisplayNumber": 577
+  },
+  "season7Custom": {
+    "steamBuild": 27111607,
+    "appended": 27,
+    "firstRuntimeCode": 573,
+    "lastRuntimeCode": 602,
+    "firstFormalDisplayNumber": 578,
+    "lastFormalDisplayNumber": 607
+  },
+  "legacyHurricaneMineFusions": [
+    {
+      "pairId": "61207721031e8a31",
+      "formal": 325,
+      "testIndex": 592,
+      "rootGuid": "61207721031E8A3124F241E93647EE07",
+      "schematicGuid": "61207721031E8A31534348454D413932"
+    },
+    {
+      "pairId": "5500da996ed18da2",
+      "formal": 335,
+      "testIndex": 593,
+      "rootGuid": "5500DA996ED18DA25A173CEC48A29302",
+      "schematicGuid": "5500DA996ED18DA2534348454D413933"
+    }
+  ],
+  "legacySludgeTrailFusions": [
+    {
+      "pairId": "52719af9436041bb",
+      "formal": 247,
+      "testIndex": 245,
+      "rootGuid": "52719AF9436041BB1E4ED71E0CFB78F0",
+      "schematicGuid": "52719AF9436041BB534348454D413435"
+    },
+    {
+      "pairId": "5dd43c2715d8da9c",
+      "formal": 252,
+      "testIndex": 594,
+      "rootGuid": "5DD43C2715D8DA9C37298386259C2C68",
+      "schematicGuid": "5DD43C2715D8DA9C534348454D413934"
+    }
+  ],
+  "legacyFinalFusions": [
+    {
+      "pairId": "71b1dd3faca3d85f",
+      "formal": 137,
+      "testIndex": 603,
+      "rootGuid": "71B1DD3FACA3D85FEC0D5D2FFEB8F2C1",
+      "schematicGuid": "71B1DD3FACA3D85F534348454D413033"
+    },
+    {
+      "pairId": "bcb0ac9904f94af0",
+      "formal": 336,
+      "testIndex": 604,
+      "rootGuid": "BCB0AC9904F94AF02485B10536301EEB",
+      "schematicGuid": "BCB0AC9904F94AF0534348454D413034"
+    }
+  ]
 }

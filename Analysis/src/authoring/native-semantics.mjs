@@ -81,6 +81,19 @@ export function deriveNativeFacts(parsed,profile,profileSha256,packages) {
       sourceIdentity:{packagePath:context.packagePath,members:packages.find(p=>p.packagePath.toLowerCase()===context.packagePath.toLowerCase()).members}};
   });
   const roots=profile.roots.map(root=>validateOriginalRoot(targetExport(parsed,root.sourceObjectPath).document,root));
+  // Shipping-only leaves stay exact soft references. The editor does not load,
+  // clone or interpret them, including classes and enum members absent there.
+  const stockReferences=(profile.stockReferences??[]).map(expected=>{
+    const context=targetExport(parsed,expected.sourceObjectPath);
+    const classPath=objectReference(context.document,context.packagePath,context.export.ClassIndex);
+    requireFact(classPath===expected.classPath,'Stock reference class changed '+expected.sourceObjectPath);
+    for(const [field,value] of Object.entries(expected.fields)){
+      const observation=consumedField(parsed,context,field);
+      requireFact(observation.state==='observed-serialized' && canonical(observation.value)===canonical(value),
+        'Stock reference field changed '+expected.sourceObjectPath+'.'+field);
+    }
+    return expected;
+  });
   const carrierSources=profile.carrierSources.map(expected=>{
     const context=targetExport(parsed,expected.sourceObjectPath),superClassPath=objectReference(context.document,context.packagePath,context.export.SuperIndex);
     requireFact(superClassPath===expected.superClassPath,'Carrier superclass changed '+expected.sourceObjectPath+': '+superClassPath);
@@ -94,5 +107,5 @@ export function deriveNativeFacts(parsed,profile,profileSha256,packages) {
       requireFact((current===relation.baseClassPath)===relation.isA,'Carrier class relation changed '+relation.classPath+' -> '+relation.baseClassPath);
     }
   }
-  return {schema:'dor.prepared-native-facts.v2',profileSha256,inputs,roots,carrierSources,carriers:profile.carriers,carrierFieldObservations:observed,pendingLoadedObjectChecks:pending,shippingDefaultsCertified:false};
+  return {schema:'dor.prepared-native-facts.v2',profileSha256,inputs,roots,stockReferences,carrierSources,carriers:profile.carriers,carrierFieldObservations:observed,pendingLoadedObjectChecks:pending,shippingDefaultsCertified:false};
 }

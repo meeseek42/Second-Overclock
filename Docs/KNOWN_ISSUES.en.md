@@ -1,4 +1,4 @@
-# Known issues, technical boundaries, and unimplemented combinations (v0.93.14)
+# Known issues, technical boundaries, and custom combinations (v0.93.15)
 
 [Back to README](../README.en.md) · [中文](KNOWN_ISSUES.zh-CN.md)
 
@@ -20,20 +20,9 @@
 - **Reconnects and channel lifetime:** Deep Dives retain native joining restrictions: same-stage reconnects and restoration across stages are supported, not unrestricted late joining. Communication channels are rebuilt between the Space Rig and missions, and between Deep Dive stages.
 - **High-load combination filter:** The default-off list of 37 combinations is AI-assisted and based on mechanisms such as multiple projectiles and persistent effects. It is precautionary filtering, not a per-combination performance benchmark.
 
-## Eight unimplemented combinations
+## Custom combinations
 
-These 8 are not included in the 453 available combinations. Ideas that preserve both original Overclocks' characteristics while controlling projectile and persistent-effect counts are welcome:
-
-| Combination | Why it is unimplemented | Potential custom design (undecided) |
-| --- | --- | --- |
-| **Cryo Bolt + Fire Bolt** | Conflicting effects. | Repeated, delayed temperature shocks, although this differs substantially from the original effects. |
-| **Disperser Compound + Goo Bomber Special** | Goo Bomber Special lacks impacts, while Disperser Compound is an impact effect. | Increase the density along the bombing trail, although that differs from the original dispersal effect. |
-| **Goo Bomber Special + Sludge Blast** | No clear combined interaction has been designed. | No idea yet. |
-| **Roll Control + Spinning Death** | Overlapping rotation effects make a direct combination less meaningful. | Hold the fire button after firing to steer a slow projectile; release it to leave the projectile stationary. |
-| **Smart Trigger OS + Neuro-Lasso** | One requires locking, while the other removes it. | No idea yet. |
-| **Minelayer System + Plasma Burster Missiles** | Leaving mines on repeated terrain penetrations could create severe performance and balance problems. | Limit the number of mines per projectile; the limit is undecided. |
-| **Cluster Charges + Minelayer System** | Mines from every child projectile could create severe performance and balance problems. | Small mines from children and normal mines from the parent, or retain a direct combination; undecided. |
-| **Cluster Charges + Plasma Burster Missiles** | A direct combination lacks a clear purpose. | Allow the parent missile to split more than once, although this differs substantially from Plasma Burster Missiles. |
+Version 0.93.15 includes 35 custom combinations among the 604 supported pairs, including all eight previously deferred pairs. Hosts can disable these combinations in ModHub’s advanced settings. They are enabled by default. The setting affects future drafts and manual assignments and leaves active pairs intact.
 
 ## Older-save residue (fixed in 0.93.14)
 
