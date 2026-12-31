@@ -11,7 +11,7 @@ const FName Installed(TEXT("DOR_InstalledStuck"));
 const FName Before(TEXT("DOR_PreviousStuck"));
 const FName StuckSlot(TEXT("BasicSpawnableStuckProjectile"));
 // Absolute times from each application keep a late frame from shifting later pulses.
-constexpr float PulseAges[] = {1.00f, 2.10f, 3.30f, 4.60f, 6.00f, 7.50f};
+constexpr float PulseAges[] = {1.00f, 2.25f, 3.75f, 5.50f, 7.50f};
 
 UBlueprint* Make(const TCHAR* Name, UClass* Parent)
 {

@@ -14,8 +14,8 @@ $staging = if($StagingDirectory){[IO.Path]::GetFullPath($StagingDirectory)}else{
 $builds = if($OutputDirectory){[IO.Path]::GetFullPath($OutputDirectory)}else{Join-Path $script:DORRoot 'Builds'}
 $responseFile = Join-Path $staging 'DOR-pak-response.txt'
 # Historical diagnostics artifact is retained and must never be overwritten: DualOverclockReward-alpha86-apply001-diagnostics.pak
-$buildTag='0.93.15'
-$pakFile = Join-Path $builds 'SecondOverclock-0.93.15.pak'
+$buildTag='0.93.16'
+$pakFile = Join-Path $builds 'SecondOverclock-0.93.16.pak'
 New-Item -ItemType Directory -Path $staging -Force | Out-Null
 New-Item -ItemType Directory -Path $builds -Force | Out-Null
 if (Test-Path -LiteralPath $pakFile) {

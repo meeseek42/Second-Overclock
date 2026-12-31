@@ -18,13 +18,12 @@ This repository does not include original game assets, Unreal Engine, third-part
 
 - **Requirements:** Windows, PowerShell 7, Node.js 22, .NET 8 SDK, Unreal Engine 4.27.2, and a compatible FSD template at the pinned version.
 - **Build entry point:** For a new environment, prepare inputs through `PUBLIC-TOOLCHAIN.md` and explicitly select `-StartAt Generate`. `Build-DORMod.ps1` defaults to Cook, Mirror and Package from matching saved assets; missing prerequisites stop the build.
-- **Version** The source targets **0.93.15**. See mod.io for the published build.
+- **Version** The source targets **0.93.16**. See mod.io for the published build.
 
 ## Development plans (TODO)
 
 - Random starting original Overclocks, and single-Overclock drafts for weapons with none equipped.
 - Validate the implemented file/log naming and settings migration. Existing full first-install backups remain in their original location and continue to be used; players need no script.
-- Investigate connection reuse across maps and reduce visible initial handshake messages while maintaining multiplayer reliability.
 - Automatically enable detailed diagnostics after a failure, until game exit, replacing the current manual switch.
 - Add an “All” scope to Debug batch testing.
 

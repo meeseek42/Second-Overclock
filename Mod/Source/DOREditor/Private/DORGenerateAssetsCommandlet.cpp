@@ -192,7 +192,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogDORGenerateAssets, Log, All);
 namespace
 {
 constexpr TCHAR RuntimeRoot[] = TEXT("/Game/DualOverclockReward");
-constexpr TCHAR DORResearchBuildTag[] = TEXT("0.93.15");
+constexpr TCHAR DORResearchBuildTag[] = TEXT("0.93.16");
 
 struct FDORBuildTiming
 {
@@ -369,7 +369,8 @@ FString DORRuntimeRouteIdentity()
 
 FString DORHandshakeEnvelopePrefix(const TCHAR* Action)
 {
-    return *Action?FString::Printf(TEXT("[DOR-HS3]|%s|"), Action):TEXT("[DOR-HS3]|");
+    if(!*Action)return TEXT("D4:");
+    return FString(TEXT("D4:"))+(FString(Action)==TEXT("HELLO")?TEXT("H"):FString(Action)==TEXT("CAPE")?TEXT("E"):TEXT("D"));
 }
 
 // Each distributed candidate has a unique frozen version. Catalog/build
@@ -28700,6 +28701,8 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
             TEXT("Usage: -run=DORGenerateAssets -Manifest=<runtime-pairs.json> -Csv=<runtime-pairs.csv> -GF01Contract=<pair-contract.json> -GF02Contract=<gf02-recipes.json> -GF02ResolvedInputs=<resolved-native-inputs.json>"));
         return 1;
     }
+    auto* TravelProof=DORBuildTravelProof();
+    if(!TravelProof){UE_LOG(LogTemp,Error,TEXT("DOR186 travel proof construction or isolated VM validation failed"));return 2;}
     FPaths::NormalizeFilename(ManifestFilename);
     FPaths::NormalizeFilename(CsvFilename);
     FPaths::NormalizeFilename(GF01ContractFilename);
@@ -29070,7 +29073,7 @@ int32 UDORGenerateAssetsCommandlet::Main(const FString& Params)
     if (!BuildDOROrdinarySources(Master, MenuHost, ManualSettings, Safety)) return 5;
     UE_LOG(LogTemp, Display, TEXT("DOR-ORDINARY-GENERATE stage=Capability"));
     UBlueprint* ConnectionEndpoint=nullptr;
-    if (!BuildDORConnectionProtocol(Safety, Master, LocalPreferences, ConnectionEndpoint)) return 5;
+    if (!BuildDORConnectionProtocol(Safety, Master, LocalPreferences, ConnectionEndpoint, TravelProof)) return 5;
     if (!BuildDOROrdinaryCapability(Master, Safety)) return 5;
     UE_LOG(LogTemp, Display, TEXT("DOR-ORDINARY-GENERATE stage=Supply"));
     if (!BuildDOROrdinarySupply(Master, Proxy, RewardReceipt, ChoiceWidget)) return 5;

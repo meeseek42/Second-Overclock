@@ -1,4 +1,4 @@
-# Known issues, technical boundaries, and custom combinations (v0.93.15)
+# Known issues, technical boundaries, and custom combinations (v0.93.16)
 
 [Back to README](../README.en.md) · [中文](KNOWN_ISSUES.zh-CN.md)
 
@@ -7,13 +7,14 @@
 | Issue | Behavior and current workaround |
 | --- | --- |
 | `!dor clear` debug command fails | It may fail to remove an active fusion, and application failures have been recorded after a failed clear. Do not use this command; use the Space Rig's `Maintenance` page for uninstall cleanup. |
-| Initial handshake protocol text is visible | Initial `DOR-HS3` compatibility messages may appear in the host's chat. Subsequent normal equipment queries use a hidden channel. A client joining an unmodded host remains silent. |
+| Handshake messages in chat | By default, you may see messages beginning with `D4:` when joining, reconnecting or recovering from a failed silent handshake. On map changes and between Deep Dive stages, the mod first tries to reconnect silently if the same network connection is still active. |
 | LOK-1 lock display mismatch | Smart Trigger OS + Executioner has an actual maximum of 1 lock, while the UI may still show 3 segments. The underlying mechanism works; the display issue is deferred. |
 | Projectiles missing for unmodded spectators | With a host using Cluster Charges + Salvo Module, a client without this mod loaded cannot see some charged Salvo projectiles. This is a visual issue for unmodded clients. |
 
 ## Current architectural and feature boundaries
 
 - **Matching builds:** Host and client must use the same build for client fusion effects and the draft UI. With only the host modded, unmodded clients receive resupply during squad reward rounds.
+- **Private lobbies** — Hosts can enable “I confirm everyone has the same Mod version” in ModHub’s advanced settings on the Space Rig. This option defaults to off and persists across lobbies. It skips chat discovery even on timeout. Players with missing or mismatched versions may disconnect. Turn it off before hosting a public game.
 - **Promotion requirement:** An unpromoted class cannot receive a fusion; its automatic reward becomes resupply. A promoted class not owning a particular original Overclock is not itself a reason for rejection.
 - **Automatic drafts versus manual loadouts:** Automatic drafts build fusion candidates from weapons with a base Overclock equipped, with resupply when candidates are insufficient. The host can manually assign a combination even without a base Overclock equipped.
 - **AI suspension and protection:** Late-join catch-up in ordinary missions protects only the recipient. Squad-draft AI suspension covers objects managed by this mod; native environmental and other mods' logic may continue.
@@ -22,7 +23,7 @@
 
 ## Custom combinations
 
-Version 0.93.15 includes 35 custom combinations among the 604 supported pairs, including all eight previously deferred pairs. Hosts can disable these combinations in ModHub’s advanced settings. They are enabled by default. The setting affects future drafts and manual assignments and leaves active pairs intact.
+Version 0.93.16 includes 35 custom combinations among the 604 supported pairs, including all eight previously deferred pairs. Hosts can disable these combinations in ModHub’s advanced settings. They are enabled by default. The setting affects future drafts and manual assignments and leaves active pairs intact.
 
 ## Older-save residue (fixed in 0.93.14)
 

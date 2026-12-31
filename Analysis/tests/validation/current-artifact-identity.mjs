@@ -1,5 +1,5 @@
 // Single intentional update point for the accepted current artifact identity.
-export const ACCEPTED_BUILD_TAG = "0.93.15";
+export const ACCEPTED_BUILD_TAG = "0.93.16";
 export const EXPECTED_PACKAGE_FILENAME =
   `SecondOverclock-${ACCEPTED_BUILD_TAG}.pak`;
 
